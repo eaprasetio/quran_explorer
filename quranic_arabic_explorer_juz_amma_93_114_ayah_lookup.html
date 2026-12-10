@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quranic Arabic Explorer — Juz Amma (93–114) &amp; Ayah Lookup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            canvas: '#f6f9f7',
+            surfaceAlt: '#eff4f1',
+            borderSoft: '#dce5e0',
+            ink: '#13221b',
+            inkMuted: '#586d63',
+            emeraldBrand: '#0f766e',
+            emeraldTint: '#e6f4f1',
+            emeraldEdge: '#99d5cc',
+            goldBrand: '#b87908',
+            goldTint: '#fffbeb',
+            goldEdge: '#f3d28f',
+            amberBrand: '#b45309',
+            amberTint: '#fef3c7',
+            amberEdge: '#fcd34d',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f6f9f7;
+      color: #13221b;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+    .quran-word {
+      font-family: 'Amiri', serif;
+      line-height: 1.85;
+    }
+    .ayah-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 9999px;
+      border: 1.5px solid #99d5cc;
+      background: #e6f4f1;
+      color: #0f766e;
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .word-chip {
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+    }
+    .word-chip:active { transform: scale(0.97); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide { animation: fadeSlide 180ms ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emeraldTint selection:text-emeraldBrand">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="bg-white/95 backdrop-blur border-b border-borderSoft sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBrand to-teal-800 text-white flex items-center justify-center shadow-xs shrink-0">
+            <span class="font-arabic text-2xl font-bold leading-none pt-1">ق</span>
+          </div>
+          <div>
+            <h1 id="ui-title" class="text-base sm:text-lg font-bold tracking-tight text-ink leading-tight">Quranic Arabic Explorer</h1>
+            <p id="ui-subtitle" class="text-xs text-inkMuted">Juz Amma (93–114) + Al-Fatihah &amp; Ayah Lookup</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+          <nav class="inline-flex p-1 rounded-xl bg-surfaceAlt border border-borderSoft flex-wrap" aria-label="Learning Modes">
+            <button id="tab-surahs" onclick="switchTab('surahs')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">Short Surahs (23)</button>
+            <button id="tab-lookup" onclick="switchTab('lookup')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">Ayah Lookup</button>
+            <button id="tab-roots" onclick="switchTab('roots')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">Root Explorer</button>
+            <button id="tab-quiz" onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">Quick Quiz</button>
+          </nav>
+
+          <div class="inline-flex items-center p-1 rounded-xl bg-surfaceAlt border border-borderSoft" role="group" aria-label="Language selector">
+            <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">EN</button>
+            <button id="lang-id" onclick="setLanguage('id')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">ID</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <section class="bg-white border border-borderSoft rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="dash-active-title" class="text-sm font-bold text-ink">1. Al-Fatihah (7 verses)</span>
+          <span id="dash-active-ar" dir="rtl" class="font-arabic text-lg font-bold text-emeraldBrand">الفاتحة</span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldTint border border-goldEdge text-xs font-semibold text-goldBrand">
+            <span id="lbl-overall-short">23 Surahs Mastery</span>:
+            <span id="stat-overall-pct" class="font-bold tabular-nums">0%</span>
+          </div>
+          <button type="button" onclick="openResetModal()" id="btn-reset-open" class="px-2.5 py-1 rounded-xl border border-borderSoft hover:border-red-300 hover:bg-red-50 hover:text-red-700 text-xs font-semibold text-inkMuted transition-colors cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3.5">
+        <div class="bg-surfaceAlt rounded-xl px-3.5 py-2.5">
+          <div id="lbl-known" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Unique Words Known</div>
+          <div id="stat-known" class="text-lg sm:text-xl font-bold text-emeraldBrand tabular-nums mt-0.5">0</div>
+        </div>
+        <div class="bg-surfaceAlt rounded-xl px-3.5 py-2.5">
+          <div id="lbl-learning" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Learning</div>
+          <div id="stat-learning" class="text-lg sm:text-xl font-bold text-amberBrand tabular-nums mt-0.5">0</div>
+        </div>
+        <div class="bg-surfaceAlt rounded-xl px-3.5 py-2.5">
+          <div id="lbl-saved" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Saved Ayahs</div>
+          <div id="stat-saved" class="text-lg sm:text-xl font-bold text-ink tabular-nums mt-0.5">1</div>
+        </div>
+        <div class="bg-surfaceAlt rounded-xl px-3.5 py-2.5">
+          <div id="lbl-comp" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Surah Comprehension</div>
+          <div id="stat-percent" class="text-lg sm:text-xl font-bold text-emeraldBrand tabular-nums mt-0.5">0%</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-inkMuted mb-1.5">
+          <span id="lbl-progress">Current Surah Progress</span>
+          <span id="progress-detail" class="tabular-nums">0% known · 0% learning</span>
+        </div>
+        <div class="w-full h-2.5 bg-surfaceAlt rounded-full overflow-hidden flex border border-borderSoft/70" role="progressbar">
+          <div id="bar-known" class="h-full bg-emeraldBrand transition-all duration-300 ease-out" style="width: 0%"></div>
+          <div id="bar-learning" class="h-full bg-amber-500 transition-all duration-300 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHARED WORKSPACE: READER + INSPECTOR ==================== -->
+    <div id="workspace-main" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Column: Short Surahs Reader (All 23 Surahs, Every Verse Complete) -->
+      <section id="view-surahs" class="lg:col-span-7 xl:col-span-8 bg-white border border-borderSoft rounded-2xl shadow-xs overflow-hidden animate-fade-slide">
+        <div class="bg-surfaceAlt/60 border-b border-borderSoft px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="surah-select" aria-label="Select Surah" class="px-3 py-2 text-xs sm:text-sm font-bold bg-white text-ink border border-borderSoft rounded-xl focus:outline-none focus:ring-2 focus:ring-emeraldBrand/30 focus:border-emeraldBrand cursor-pointer"></select>
+            <div class="inline-flex items-center gap-1">
+              <button type="button" id="btn-prev-surah" onclick="stepSurah(-1)" class="px-2.5 py-2 rounded-xl bg-white border border-borderSoft hover:border-emeraldBrand text-xs font-semibold text-ink disabled:opacity-40 cursor-pointer" title="Previous Surah">←</button>
+              <button type="button" id="btn-next-surah" onclick="stepSurah(1)" class="px-2.5 py-2 rounded-xl bg-white border border-borderSoft hover:border-emeraldBrand text-xs font-semibold text-ink disabled:opacity-40 cursor-pointer" title="Next Surah">→</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3.5 text-xs sm:text-sm font-medium text-ink">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" class="gloss-toggle w-4 h-4 rounded accent-emeraldBrand cursor-pointer" checked />
+              <span class="lbl-gloss">Word glosses</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" class="trans-toggle w-4 h-4 rounded accent-emeraldBrand cursor-pointer" checked />
+              <span class="lbl-trans">Translation</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="surah-verses-container" class="divide-y divide-borderSoft/80 px-4 sm:px-6 py-1"></div>
+      </section>
+
+      <!-- Left Column: Ayah Lookup + Saved Verses Deck -->
+      <section id="view-lookup" class="hidden lg:col-span-7 xl:col-span-8 bg-white border border-borderSoft rounded-2xl shadow-xs overflow-hidden animate-fade-slide">
+        <div class="bg-surfaceAlt/60 border-b border-borderSoft px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <strong id="lbl-lookup-heading" class="text-sm font-bold text-ink">Lookup Any Ayah or Passage</strong>
+          <div class="flex flex-wrap items-center gap-3.5 text-xs sm:text-sm font-medium text-ink">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" class="gloss-toggle w-4 h-4 rounded accent-emeraldBrand cursor-pointer" checked />
+              <span class="lbl-gloss">Word glosses</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" class="trans-toggle w-4 h-4 rounded accent-emeraldBrand cursor-pointer" checked />
+              <span class="lbl-trans">Translation</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6">
+          <form id="lookup-form" class="flex gap-2 mb-3">
+            <input type="text" id="lookup-input" class="flex-1 px-3.5 py-2.5 text-sm bg-canvas border border-borderSoft rounded-xl focus:outline-none focus:ring-2 focus:ring-emeraldBrand/30 focus:border-emeraldBrand" placeholder="e.g. 6:162, 6:1-3, 2:255, or keyword..." />
+            <button type="submit" id="btn-lookup" class="px-4 py-2.5 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-sm font-semibold cursor-pointer shrink-0">Lookup</button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-1.5 mb-4 text-xs text-inkMuted">
+            <span id="lbl-presets" class="font-semibold">Try:</span>
+            <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-surfaceAlt hover:bg-emeraldTint border border-borderSoft hover:border-emeraldEdge text-ink font-semibold cursor-pointer" data-ref="6:162">6:162 (Al-An'am)</button>
+            <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-surfaceAlt hover:bg-emeraldTint border border-borderSoft hover:border-emeraldEdge text-ink font-semibold cursor-pointer" data-ref="6:1-3">6:1–3 (Al-An'am)</button>
+            <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-surfaceAlt hover:bg-emeraldTint border border-borderSoft hover:border-emeraldEdge text-ink font-semibold cursor-pointer" data-ref="6:59">6:59 (Al-An'am)</button>
+            <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-surfaceAlt hover:bg-emeraldTint border border-borderSoft hover:border-emeraldEdge text-ink font-semibold cursor-pointer" data-ref="2:255">2:255 (Al-Kursi)</button>
+            <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-surfaceAlt hover:bg-emeraldTint border border-borderSoft hover:border-emeraldEdge text-ink font-semibold cursor-pointer" data-ref="3:190-191">3:190–191</button>
+          </div>
+
+          <div id="lookup-status" class="text-xs sm:text-sm text-inkMuted mb-2"></div>
+          <div id="lookup-results" class="divide-y divide-borderSoft/80"></div>
+
+          <div class="mt-6 pt-5 border-t border-borderSoft flex items-center justify-between">
+            <h3 id="lbl-saved-deck" class="text-sm font-bold text-ink">My Saved Ayahs Deck</h3>
+            <span id="saved-count-badge" class="text-xs font-semibold text-inkMuted"></span>
+          </div>
+          <div id="saved-deck-container" class="divide-y divide-borderSoft/80 mt-2"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Sticky Word Inspector -->
+      <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-[82px]">
+        <div id="inspector-panel" class="bg-white border border-borderSoft rounded-2xl shadow-xs overflow-hidden"></div>
+      </aside>
+    </div>
+
+    <!-- ==================== VIEW 3: ROOT EXPLORER ==================== -->
+    <section id="view-roots" class="hidden animate-fade-slide">
+      <div class="bg-white border border-borderSoft rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 id="lbl-roots-title" class="text-lg font-bold text-ink">Root Explorer</h2>
+            <p id="lbl-roots-desc" class="text-xs sm:text-sm text-inkMuted mt-0.5">Click any Arabic word pill to jump straight to its surah and verse in the Reader.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-surfaceAlt border border-borderSoft">
+              <button id="roots-scope-current" onclick="setRootsScope('current')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Current Surah</button>
+              <button id="roots-scope-all" onclick="setRootsScope('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">All 23 Surahs</button>
+            </div>
+            <input id="root-search" type="text" placeholder="Search root or meaning..." class="px-3.5 py-2 text-xs sm:text-sm bg-surfaceAlt border border-borderSoft rounded-xl focus:outline-none focus:ring-2 focus:ring-emeraldBrand/30 focus:border-emeraldBrand w-full sm:w-56" />
+          </div>
+        </div>
+        <div id="roots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: QUICK QUIZ ==================== -->
+    <section id="view-quiz" class="hidden animate-fade-slide max-w-2xl mx-auto">
+      <div class="bg-white border border-borderSoft rounded-2xl shadow-xs overflow-hidden">
+        <div class="bg-surfaceAlt/70 border-b border-borderSoft px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="lbl-quiz-title" class="text-base sm:text-lg font-bold text-ink">Quick Vocabulary Quiz</h2>
+            <p id="lbl-quiz-desc" class="text-xs text-inkMuted">Correct answers mark the word as Known across all surahs.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-white border border-borderSoft">
+              <button id="quiz-scope-current" onclick="setQuizScope('current')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">Current Surah</button>
+              <button id="quiz-scope-all" onclick="setQuizScope('all')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">All Surahs + Saved</button>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-emeraldTint border border-emeraldEdge text-emeraldBrand text-xs font-bold tabular-nums">
+              <span id="quiz-score">Score: 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 text-center">
+          <div id="quiz-ref-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surfaceAlt border border-borderSoft text-xs font-semibold text-inkMuted mb-3"></div>
+          <div id="quiz-arabic" dir="rtl" class="font-arabic text-5xl sm:text-6xl text-ink leading-relaxed my-1"></div>
+          <div id="quiz-translit" class="text-sm font-semibold text-inkMuted"></div>
+          <div id="quiz-root-badge" class="mt-2.5 mb-5"></div>
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left"></div>
+          <div id="quiz-feedback" class="min-h-[24px] text-sm font-bold mt-4 mb-3"></div>
+          <button type="button" id="quiz-next" class="px-5 py-2.5 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">Next Word →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
+    <div class="bg-white border border-borderSoft rounded-2xl max-w-sm w-full p-6 shadow-xl animate-fade-slide">
+      <h3 id="modal-reset-title" class="text-lg font-bold text-ink">Reset Learning Progress?</h3>
+      <p id="modal-reset-body" class="text-sm text-inkMuted mt-2">This will reset all word mastery progress back to New.</p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" id="modal-cancel" onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-inkMuted hover:bg-surfaceAlt border border-borderSoft cursor-pointer">Cancel</button>
+        <button type="button" id="modal-confirm" onclick="confirmReset()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-lg whitespace-nowrap"></div>
+  </div>
+
+<script>
+/* =========================================================================
+ * 1. BILINGUAL UI LABELS (EN & ID)
+ * ========================================================================= */
+const UI_TEXT = {
+  en: {
+    title: 'Quranic Arabic Explorer',
+    subtitle: 'Juz Amma (93–114) + Al-Fatihah & Ayah Lookup',
+    tabSurahs: 'Short Surahs (23)',
+    tabLookup: 'Ayah Lookup',
+    tabRoots: 'Root Explorer',
+    tabQuiz: 'Quick Quiz',
+    overallShort: '23 Surahs Mastery',
+    reset: 'Reset',
+    known: 'Unique Words Known',
+    learning: 'Learning',
+    savedAyahs: 'Saved Ayahs',
+    surahComp: 'Surah Comprehension',
+    progress: 'Current Surah Progress',
+    progressDetail: (k, l) => `${k}% known · ${l}% learning`,
+    glossToggle: 'Word glosses',
+    transToggle: 'Translation',
+    lookupHeading: 'Lookup Any Ayah or Passage',
+    lookupPlaceholder: 'e.g. 6:162, 6:1-3, 2:255, or keyword...',
+    lookupBtn: 'Lookup',
+    presets: 'Try:',
+    savedDeck: 'My Saved Ayahs Deck',
+    saveVerse: '+ Save to Deck',
+    savedVerse: 'Saved ✓',
+    removeVerse: 'Remove',
+    loadWordByWord: 'Inspect Word-by-Word',
+    fetching: 'Fetching from Quran.com API...',
+    notFound: 'No matching ayahs found. Try 6:162 or 6:1-3.',
+    rangeCapped: 'Showing first 10 verses of the requested range.',
+    loadingSurah: 'Loading complete surah verses from Quran.com API...',
+    offlineSurahError: 'Could not reach Quran.com API to load this surah. Check connection and retry.',
+    retryBtn: 'Retry',
+    rootLabel: 'Arabic Root',
+    particleLabel: 'Particle / Pronoun',
+    unmappedRoot: 'Contextual Word',
+    posLabel: 'Part of Speech',
+    verseRefLabel: 'Verse Reference',
+    coreMeaning: 'Root Core Meaning',
+    morphology: 'Morphological Breakdown',
+    masteryStatus: 'Mastery Status (Syncs Everywhere)',
+    statusNew: 'New',
+    statusLearning: 'Learning',
+    statusKnown: 'Known ✓',
+    markRootKnown: (r, n) => `Mark all ${n} words with root (${r}) as Known`,
+    listen: 'Listen',
+    playing: 'Playing...',
+    rootsTitle: 'Root Explorer',
+    rootsDesc: 'Click any Arabic word pill to jump straight to its surah and verse in the Reader.',
+    scopeCurrent: 'Current Surah',
+    scopeAllSurahs: 'All 23 Surahs',
+    scopeAllQuiz: 'All Surahs + Saved',
+    searchPlaceholder: 'Search root, Arabic, or meaning...',
+    noRoots: 'No roots match your search.',
+    quizTitle: 'Quick Vocabulary Quiz',
+    quizDesc: 'Correct answers mark the word as Known across all surahs.',
+    score: 'Score',
+    rootHint: 'Root',
+    correctMsg: 'Correct! Marked as Known everywhere.',
+    wrongMsg: 'Not quite — correct meaning:',
+    nextWord: 'Next Word →',
+    modalResetTitle: 'Reset Learning Progress?',
+    modalResetBody: 'This will reset all word mastery progress back to New.',
+    modalCancel: 'Cancel',
+    modalConfirm: 'Reset All',
+    versesWord: 'verses',
+    toastRoot: (r, n) => `Mastered root (${r}) — ${n} words marked Known`,
+    toastReset: 'Progress reset to 0%',
+  },
+  id: {
+    title: 'Quranic Arabic Explorer',
+    subtitle: 'Juz Amma (93–114) + Al-Fatihah & Cari Ayat',
+    tabSurahs: 'Surah Pendek (23)',
+    tabLookup: 'Cari Ayat',
+    tabRoots: 'Akar Kata',
+    tabQuiz: 'Kuis Cepat',
+    overallShort: 'Penguasaan 23 Surah',
+    reset: 'Atur Ulang',
+    known: 'Kosakata Dikuasai',
+    learning: 'Dipelajari',
+    savedAyahs: 'Ayat Tersimpan',
+    surahComp: 'Pemahaman Surah',
+    progress: 'Progres Surah Ini',
+    progressDetail: (k, l) => `${k}% dikuasai · ${l}% dipelajari`,
+    glossToggle: 'Arti per kata',
+    transToggle: 'Terjemahan',
+    lookupHeading: 'Cari Ayat atau Rangkaian Ayat',
+    lookupPlaceholder: 'mis. 6:162, 6:1-3, 2:255, atau kata kunci...',
+    lookupBtn: 'Cari',
+    presets: 'Coba:',
+    savedDeck: 'Daftar Ayat Tersimpan Saya',
+    saveVerse: '+ Simpan Ayat',
+    savedVerse: 'Tersimpan ✓',
+    removeVerse: 'Hapus',
+    loadWordByWord: 'Pelajari Per Kata',
+    fetching: 'Mengambil data dari Quran.com API...',
+    notFound: 'Ayat tidak ditemukan. Coba format 6:162 atau 6:1-3.',
+    rangeCapped: 'Menampilkan 10 ayat pertama dari rentang yang diminta.',
+    loadingSurah: 'Memuat seluruh ayat surah dari Quran.com API...',
+    offlineSurahError: 'Tidak dapat terhubung ke Quran.com API untuk memuat surah ini. Periksa koneksi lalu coba lagi.',
+    retryBtn: 'Coba Lagi',
+    rootLabel: 'Akar Kata Arab',
+    particleLabel: 'Huruf / Kata Ganti',
+    unmappedRoot: 'Kata Kontekstual',
+    posLabel: 'Jenis Kata',
+    verseRefLabel: 'Referensi Ayat',
+    coreMeaning: 'Makna Dasar Akar',
+    morphology: 'Rincian Morfologi',
+    masteryStatus: 'Status Penguasaan (Sinkron Otomatis)',
+    statusNew: 'Baru',
+    statusLearning: 'Dipelajari',
+    statusKnown: 'Dikuasai ✓',
+    markRootKnown: (r, n) => `Tandai ${n} kata berakar (${r}) sebagai Dikuasai`,
+    listen: 'Dengarkan',
+    playing: 'Memutar...',
+    rootsTitle: 'Penjelajah Akar Kata',
+    rootsDesc: 'Klik kata Arab mana saja untuk langsung melompat ke surah & ayatnya di Pembaca.',
+    scopeCurrent: 'Surah Ini',
+    scopeAllSurahs: 'Semua 23 Surah',
+    scopeAllQuiz: 'Semua Surah + Tersimpan',
+    searchPlaceholder: 'Cari akar kata, Arab, atau arti...',
+    noRoots: 'Tidak ada akar kata yang cocok.',
+    quizTitle: 'Kuis Kosakata Cepat',
+    quizDesc: 'Jawaban benar otomatis menandai kata sebagai Dikuasai.',
+    score: 'Skor',
+    rootHint: 'Akar',
+    correctMsg: 'Benar! Ditandai Dikuasai di semua surah.',
+    wrongMsg: 'Kurang tepat — arti yang benar:',
+    nextWord: 'Kata Berikutnya →',
+    modalResetTitle: 'Atur Ulang Progres Belajar?',
+    modalResetBody: 'Semua status penguasaan kata akan dikembalikan ke Baru.',
+    modalCancel: 'Batal',
+    modalConfirm: 'Atur Ulang',
+    versesWord: 'ayat',
+    toastRoot: (r, n) => `Akar (${r}) dikuasai — ${n} kata ditandai Dikuasai`,
+    toastReset: 'Progres diatur ulang ke 0%',
+  },
+};
+
+/* =========================================================================
+ * 2. COMPREHENSIVE JUZ AMMA ROOTS DICTIONARY (EN & ID)
+ * ========================================================================= */
+const ROOTS = {
+  'س م و': { en: 'to be high, elevated; name', id: 'tinggi, mulia; nama' },
+  'أ ل ه': { en: 'to worship; deity, God (Allah)', id: 'menyembah; sesembahan, Allah' },
+  'ر ح م': { en: 'mercy, compassion, tenderness', id: 'rahmat, kasih sayang' },
+  'ح م د': { en: 'praise, gratitude, commendation', id: 'pujian, syukur' },
+  'ر ب ب': { en: 'lord, nurturer, sustainer, master', id: 'tuhan, pemelihara, pendidik' },
+  'ع ل م': { en: 'to know; sign, worlds/creation', id: 'mengetahui; tanda, alam semesta' },
+  'م ل ك': { en: 'to own, possess, rule, king', id: 'memiliki, menguasai, raja' },
+  'ي و م': { en: 'day, era, appointed time', id: 'hari, masa' },
+  'د ي ن': { en: 'recompense, judgment, religion', id: 'pembalasan, agama, ketundukan' },
+  'ع ب د': { en: 'to worship, serve humbly', id: 'menyembah, mengabdi' },
+  'ع و ن': { en: 'to help, assist, support', id: 'menolong, membantu' },
+  'ه د ي': { en: 'to guide, show the way', id: 'memberi petunjuk, membimbing' },
+  'ص ر ط': { en: 'clear, straight path', id: 'jalan yang jelas dan lurus' },
+  'ق و م': { en: 'to stand upright, establish, people', id: 'berdiri tegak, lurus, kaum' },
+  'ن ع م': { en: 'blessing, favor, grace, ease', id: 'nikmat, karunia' },
+  'غ ي ر': { en: 'other than, different, not', id: 'selain, bukan' },
+  'غ ض ب': { en: 'anger, wrath, displeasure', id: 'murka, marah' },
+  'ض ل ل': { en: 'to go astray, lose the way', id: 'sesat, kehilangan arah' },
+  'ض ح و': { en: 'morning brightness, forenoon', id: 'waktu dhuha, cahaya pagi' },
+  'ل ي ل': { en: 'night, nighttime', id: 'malam' },
+  'س ج و': { en: 'to be calm, still, cover with darkness', id: 'tenang, sunyi, gelap gulita' },
+  'و د ع': { en: 'to leave, forsake, bid farewell', id: 'meninggalkan, membiarkan' },
+  'ق ل ي': { en: 'to hate, detest, be displeased', id: 'membenci, murka' },
+  'أ خ ر': { en: 'after, last, Hereafter', id: 'akhir, akhirat, kemudian' },
+  'خ ي ر': { en: 'good, better, best, wealth', id: 'kebaikan, lebih baik, harta' },
+  'أ و ل': { en: 'first, beginning, prior', id: 'pertama, permulaan' },
+  'ع ط و': { en: 'to give, grant, bestow', id: 'memberi, mengaruniakan' },
+  'ر ض ي': { en: 'to be pleased, satisfied, content', id: 'ridha, puas, senang' },
+  'ج د د': { en: 'to find, discover (وَجَدَ)', id: 'mendapati, menemukan' },
+  'ي ت م': { en: 'orphan, solitary', id: 'yatim' },
+  'أ و ي': { en: 'to shelter, give refuge', id: 'melindungi, memberi tempat' },
+  'ع و ل': { en: 'to be poor, needy, dependent', id: 'kekurangan, miskin' },
+  'غ ن ي': { en: 'to enrich, be self-sufficient', id: 'mencukupkan, kaya' },
+  'ق ه ر': { en: 'to overpower, oppress, subdue', id: 'menindas, memaksa, berkuasa' },
+  'س أ ل': { en: 'to ask, beg, question', id: 'meminta, bertanya' },
+  'ن ه ر': { en: 'to rebuke, repulse; river, daytime', id: 'menghardik; sungai, siang' },
+  'ح د ث': { en: 'to speak of, proclaim, narrate', id: 'menceritakan, menyebut-nyebut' },
+  'ش ر ح': { en: 'to expand, open wide, relieve', id: 'melapangkan, membuka' },
+  'ص د ر': { en: 'chest, breast, heart', id: 'dada, lubuk hati' },
+  'و ض ع': { en: 'to put down, remove, relieve', id: 'meletakkan, menghilangkan' },
+  'و ز ر': { en: 'heavy burden, load', id: 'beban berat' },
+  'ن ق ض': { en: 'to weigh down, break, violate', id: 'memberatkan, merusak' },
+  'ظ ه ر': { en: 'back; to appear, manifest', id: 'punggung; tampak' },
+  'ر ف ع': { en: 'to raise, elevate, exalt', id: 'meninggikan, mengangkat' },
+  'ذ ك ر': { en: 'mention, remembrance, honor', id: 'sebutan, mengingat, peringatan' },
+  'ع س ر': { en: 'hardship, difficulty', id: 'kesulitan, kesukaran' },
+  'ي س ر': { en: 'ease, relief, facility', id: 'kemudahan, kelapangan' },
+  'ف ر غ': { en: 'to finish, complete, be free', id: 'selesai dari urusan' },
+  'ن ص ب': { en: 'to strive hard, stand up in worship', id: 'bekerja keras, bersungguh-sungguh' },
+  'ر غ ب': { en: 'to turn with longing, desire', id: 'berharap, condong dengan cinta' },
+  'ت ي ن': { en: 'fig, fig tree', id: 'buah tin' },
+  'ز ي ت': { en: 'olive, oil', id: 'buah zaitun, minyak' },
+  'ط و ر': { en: 'Mount Sinai, mountain', id: 'Gunung Sinai' },
+  'ب ل د': { en: 'city, land, territory', id: 'negeri, kota' },
+  'أ م ن': { en: 'safe, secure; to believe, trust', id: 'aman; beriman, percaya' },
+  'خ ل ق': { en: 'to create, shape, fashion', id: 'menciptakan, membentuk' },
+  'أ ن س': { en: 'mankind, human being', id: 'manusia' },
+  'ح س ن': { en: 'best, most beautiful, excellence', id: 'terbaik, paling indah, kebaikan' },
+  'ت ق م': { en: 'form, stature, mold', id: 'bentuk, struktur' },
+  'ر د د': { en: 'to return, reduce, send back', id: 'mengembalikan' },
+  'س ف ل': { en: 'lowest, bottom, down', id: 'paling rendah, bawah' },
+  'ع م ل': { en: 'to do, work, perform deeds', id: 'berbuat, beramal' },
+  'ص ل ح': { en: 'righteous, good, sound', id: 'saleh, baik' },
+  'أ ج ر': { en: 'reward, wage, recompense', id: 'pahala, ganjaran' },
+  'م ن ن': { en: 'to cut off, diminish; favor', id: 'terputus; karunia' },
+  'ك ذ ب': { en: 'to deny, lie, reject as false', id: 'mendustakan, berdusta' },
+  'ح ك م': { en: 'judge, wisdom, rule', id: 'hakim, hikmah, hukum' },
+  'ق ر أ': { en: 'to read, recite, proclaim', id: 'membaca' },
+  'ع ل ق': { en: 'clinging clot, attachment', id: 'segumpal darah yang melekat' },
+  'ك ر م': { en: 'Most Generous, noble, honored', id: 'Maha Pemurah, mulia' },
+  'ق ل م': { en: 'pen', id: 'pena' },
+  'ط غ ي': { en: 'to transgress, exceed bounds', id: 'melampaui batas' },
+  'ر أ ي': { en: 'to see, consider, perceive', id: 'melihat, memandang' },
+  'ر ج ع': { en: 'to return, go back', id: 'kembali' },
+  'ن ه ي': { en: 'to forbid, prohibit', id: 'melarang' },
+  'ص ل و': { en: 'prayer, salah, worship', id: 'sholat, doa' },
+  'ت ق و': { en: 'righteousness, taqwa, mindfulness', id: 'takwa, menjaga diri' },
+  'ت و ل': { en: 'to turn away', id: 'berpaling' },
+  'س ف ع': { en: 'to drag, seize by forelock', id: 'menarik dengan keras' },
+  'ن ص ي': { en: 'forelock, brow', id: 'ubun-ubun' },
+  'خ ط أ': { en: 'sinful, erring, mistake', id: 'berdosa, salah' },
+  'د ع و': { en: 'to call, summon, supplicate', id: 'memanggil, berdoa' },
+  'ن د و': { en: 'council, assembly, associates', id: 'golongan, perkumpulan' },
+  'ز ب ن': { en: 'angels of punishment (Zabaniyah)', id: 'malaikat Zabaniyah' },
+  'ط و ع': { en: 'to obey, comply willingly', id: 'menaati, patuh' },
+  'س ج د': { en: 'to prostrate in worship', id: 'bersujud' },
+  'ق ر ب': { en: 'to draw near, close', id: 'mendekatkan diri, dekat' },
+  'ن ز ل': { en: 'to send down, descend, reveal', id: 'menurunkan, turun' },
+  'ق د ر': { en: 'decree, power, majesty, measure', id: 'kemuliaan, takdir, kuasa' },
+  'د ر ي': { en: 'to know, comprehend', id: 'mengetahui' },
+  'أ ل ف': { en: 'thousand', id: 'seribu' },
+  'ش ه ر': { en: 'month', id: 'bulan' },
+  'م ل أ': { en: 'angels (Mala\'ikah)', id: 'malaikat' },
+  'ر و ح': { en: 'Spirit (Jibril), soul', id: 'Ruh (Jibril), jiwa' },
+  'أ ذ ن': { en: 'permission, leave; ear', id: 'izin; telinga' },
+  'أ م ر': { en: 'command, affair, matter', id: 'perintah, urusan' },
+  'س ل م': { en: 'peace, safety, soundness', id: 'kesejahteraan, kedamaian' },
+  'ط ل ع': { en: 'rising, emergence, dawn', id: 'terbit, muncul' },
+  'ف ج ر': { en: 'dawn, daybreak', id: 'fajar' },
+  'ك ف ر': { en: 'to disbelieve, cover truth, ungrateful', id: 'kafir, ingkar' },
+  'أ ه ل': { en: 'people, family, folk', id: 'ahli, keluarga, penduduk' },
+  'ك ت ب': { en: 'scripture, book, to write', id: 'kitab, menulis' },
+  'ش ر ك': { en: 'polytheists, associate partners', id: 'orang musyrik, menyekutukan' },
+  'ف ك ك': { en: 'to cease, desist, leave off', id: 'meninggalkan, berhenti' },
+  'ب ي ن': { en: 'clear proof, evidence', id: 'bukti yang nyata' },
+  'ر س ل': { en: 'messenger, to send', id: 'rasul, mengutus' },
+  'ت ل و': { en: 'to recite, read aloud', id: 'membacakan' },
+  'ص ح ف': { en: 'scriptures, pages, scrolls', id: 'lembaran-lembaran suci' },
+  'ط ه ر': { en: 'purified, pure, clean', id: 'yang disucikan' },
+  'ف ر ق': { en: 'to become divided, separate', id: 'terpecah belah' },
+  'خ ل ص': { en: 'sincere, pure devotion', id: 'ikhlas, memurnikan' },
+  'ح ن ف': { en: 'inclining to truth, upright monotheist', id: 'lurus, condong pada kebenaran' },
+  'ز ك و': { en: 'zakah, purity, growth', id: 'zakat, kesucian' },
+  'ج ه ن م': { en: 'Hellfire (Jahannam)', id: 'neraka Jahanam' },
+  'خ ل د': { en: 'abiding eternally, immortal', id: 'kekal selama-lamanya' },
+  'ش ر ر': { en: 'worst, evil, harm', id: 'seburuk-buruk, kejahatan' },
+  'ب ر أ': { en: 'creation, creatures; to create', id: 'makhluk; menciptakan' },
+  'ج ز ي': { en: 'recompense, reward', id: 'balasan' },
+  'ج ن ن': { en: 'Gardens (Paradise), hidden, jinn', id: 'surga, tersembunyi, jin' },
+  'ع د ن': { en: 'perpetual residence (Eden)', id: 'tempat tinggal abadi (\'Adn)' },
+  'ج ر ي': { en: 'to flow, run', id: 'mengalir' },
+  'ت ح ت': { en: 'beneath, under', id: 'bawah' },
+  'خ ش ي': { en: 'to fear with awe and reverence', id: 'takut dengan penuh hormat' },
+  'ز ل ز ل': { en: 'to shake violently, earthquake', id: 'berguncang dahsyat, gempa' },
+  'خ ر ج': { en: 'to bring forth, expel, come out', id: 'mengeluarkan, keluar' },
+  'ث ق ل': { en: 'heavy burdens, loads', id: 'beban-beban berat' },
+  'ق و ل': { en: 'to say, speak', id: 'berkata' },
+  'خ ب ر': { en: 'news, tidings, reports', id: 'berita, kabar' },
+  'و ح ي': { en: 'to inspire, reveal', id: 'mewahyukan, mengilhamkan' },
+  'ص د ر': { en: 'to proceed, issue forth; chest', id: 'keluar berbondong; dada' },
+  'ش ت ت': { en: 'scattered, separate groups', id: 'bermacam-macam golongan' },
+  'م ث ل': { en: 'weight, likeness, equivalent', id: 'seberat, perumpamaan' },
+  'ذ ر ر': { en: 'atom, tiny speck, ant', id: 'biji zarah, butiran kecil' },
+  'ع د و': { en: 'to run, charge, gallop', id: 'berlari kencang' },
+  'ض ب ح': { en: 'panting, snorting breath', id: 'terengah-engah' },
+  'و ر ي': { en: 'to strike sparks of fire', id: 'memercikkan api' },
+  'ق د ح': { en: 'striking (sparks)', id: 'pukulan kuku kuda' },
+  'غ و ر': { en: 'to raid at dawn', id: 'menyerang di waktu subuh' },
+  'ص ب ح': { en: 'morning, dawn', id: 'waktu subuh / pagi' },
+  'أ ث ر': { en: 'to raise up (dust), trace', id: 'menerbangkan (debu), jejak' },
+  'ن ق ع': { en: 'cloud of dust', id: 'debu yang mengepul' },
+  'و س ط': { en: 'center, midst', id: 'tengah-tengah' },
+  'ج م ع': { en: 'throng, host, gathering', id: 'kumpulan, pasukan' },
+  'ك ن د': { en: 'ungrateful, thankless', id: 'sangat ingkar (tidak bersyukur)' },
+  'ش ه د': { en: 'witness, to testify', id: 'saksi, menyaksikan' },
+  'ح ب ب': { en: 'love, strong attachment', id: 'cinta' },
+  'ش د د': { en: 'intense, strong, severe', id: 'sangat kuat, keras' },
+  'ب ع ث': { en: 'to scatter, raise up, resurrect', id: 'dibangkitkan, dikeluarkan' },
+  'ق ب ر': { en: 'graves, tombs', id: 'kubur' },
+  'ح ص ل': { en: 'to make apparent, bring out', id: 'ditampakkan, dilahirkan' },
+  'ق ر ع': { en: 'Striking Calamity (Al-Qari\'ah)', id: 'hari kiamat yang menggetarkan' },
+  'ف ر ش': { en: 'moths, scattered insects', id: 'anai-anai, laron' },
+  'ب ث ث': { en: 'scattered, dispersed', id: 'bertebaran' },
+  'ج ب ل': { en: 'mountains', id: 'gunung-gunung' },
+  'ع ه ن': { en: 'dyed wool', id: 'bulu yang dihambur-hamburkan' },
+  'ن ف ش': { en: 'carded, fluffed up', id: 'berhamburan' },
+  'و ز ن': { en: 'scales, balance, weight', id: 'timbangan' },
+  'ع ي ش': { en: 'life, living', id: 'kehidupan' },
+  'خ ف ف': { en: 'light (in weight)', id: 'ringan' },
+  'أ م م': { en: 'mother, abode, destination', id: 'ibu, tempat kembali' },
+  'ه و ي': { en: 'abyss, deep pit (Hawiyah)', id: 'jurang yang dalam (Hawiyah)' },
+  'ح م ي': { en: 'blazing hot', id: 'sangat panas' },
+  'ن و ر': { en: 'fire; light', id: 'api; cahaya' },
+  'ل ه و': { en: 'to divert, distract', id: 'melalaikan' },
+  'ك ث ر': { en: 'competition for more, abundance', id: 'bermegah-megahan, banyak' },
+  'ز و ر': { en: 'to visit', id: 'mengunjungi, masuk' },
+  'ك ل ل': { en: 'no! nay! (كَلَّا)', id: 'sekali-kali tidak!' },
+  'س و ف': { en: 'soon, eventually', id: 'kelak' },
+  'ي ق ن': { en: 'certainty', id: 'keyakinan' },
+  'ج ح م': { en: 'Hellfire (Al-Jahim)', id: 'neraka Jahim' },
+  'ع ي ن': { en: 'eye, sight; spring', id: 'mata, penglihatan; mata air' },
+  'ع ص ر': { en: 'time, era, afternoon', id: 'waktu, masa' },
+  'خ س ر': { en: 'loss, ruin', id: 'kerugian' },
+  'و ص ي': { en: 'to advise, enjoin mutually', id: 'berwasiat, saling menasihati' },
+  'ح ق ق': { en: 'truth, reality, right', id: 'kebenaran, hak' },
+  'ص ب ر': { en: 'patience, steadfastness', id: 'sabar, keteguhan' },
+  'و ي ل': { en: 'woe, destruction', id: 'celakalah' },
+  'ه م ز': { en: 'scorner, backbiter, slanderer', id: 'pengumpat' },
+  'ل م ز': { en: 'defamer, fault-finder', id: 'pencela' },
+  'م و ل': { en: 'wealth, property', id: 'harta benda' },
+  'ع د د': { en: 'to count, tally', id: 'menghitung-hitung' },
+  'ح س ب': { en: 'to think, suppose, reckon', id: 'mengira, menyangka' },
+  'ن ب ذ': { en: 'to be thrown, flung', id: 'dilemparkan' },
+  'ح ط م': { en: 'Crusher (Al-Hutamah)', id: 'neraka Hutamah' },
+  'و ق د': { en: 'kindled, blazing', id: 'yang dinyalakan' },
+  'ط ل ع': { en: 'to mount up, reach', id: 'naik sampai ke' },
+  'ف أ د': { en: 'hearts, inner cores', id: 'hati' },
+  'أ ص د': { en: 'closed in, vaulted over', id: 'ditutup rapat' },
+  'ع م د': { en: 'columns, pillars', id: 'tiang-tiang' },
+  'م د د': { en: 'outstretched, extended', id: 'yang panjang' },
+  'ف ع ل': { en: 'to do, act, deal with', id: 'berbuat, bertindak' },
+  'ص ح ب': { en: 'companions, people of', id: 'pasukan, pemilik' },
+  'ف ي ل': { en: 'elephant', id: 'gajah' },
+  'ك ي د': { en: 'plot, scheme, plan', id: 'tipu daya' },
+  'ت ض ل': { en: 'astray, ruin', id: 'sia-sia, sesat' },
+  'ط ي ر': { en: 'birds, flock', id: 'burung' },
+  'أ ب ل': { en: 'flocks, swarms (Ababil)', id: 'berbondong-bondong (Ababil)' },
+  'ر م ي': { en: 'to pelt, throw', id: 'melempari' },
+  'ح ج ر': { en: 'stones', id: 'batu' },
+  'س ج ل': { en: 'baked clay (Sijjil)', id: 'tanah liat yang terbakar' },
+  'ج ع ل': { en: 'to make, render', id: 'menjadikan' },
+  'ع ص ف': { en: 'chaff, straw, leaves', id: 'daun-daun' },
+  'أ ك ل': { en: 'eaten, devoured', id: 'yang dimakan (ulat)' },
+  'أ ل ف': { en: 'familiarity, security, accord', id: 'kebiasaan, keamanan' },
+  'ق ر ش': { en: 'Quraysh tribe', id: 'suku Quraisy' },
+  'ر ح ل': { en: 'journey, caravan', id: 'perjalanan' },
+  'ش ت و': { en: 'winter', id: 'musim dingin' },
+  'ص ي ف': { en: 'summer', id: 'musim panas' },
+  'ب ي ت': { en: 'house (Ka\'bah)', id: 'rumah (Ka\'bah)' },
+  'ط ع م': { en: 'to feed, food', id: 'memberi makan' },
+  'ج و ع': { en: 'hunger', id: 'kelaparan' },
+  'خ و ف': { en: 'fear, danger', id: 'ketakutan' },
+  'ي ت م': { en: 'orphan', id: 'anak yatim' },
+  'د ع ع': { en: 'to push away, repulse harshly', id: 'menghardik, mendorong' },
+  'ح ض ض': { en: 'to encourage, urge', id: 'menganjurkan' },
+  'م س ك': { en: 'poor, needy (Miskin)', id: 'orang miskin' },
+  'س ه و': { en: 'heedless, neglectful', id: 'lalai' },
+  'ر أ ي': { en: 'to show off (Yura\'un)', id: 'riya, pamer' },
+  'م ن ع': { en: 'to withhold, refuse', id: 'enggan memberikan' },
+  'م ع ن': { en: 'small kindnesses, necessities', id: 'bantuan yang berguna' },
+  'ك و ث ر': { en: 'abundance, Al-Kawthar', id: 'nikmat melimpah, Al-Kautsar' },
+  'ن ح ر': { en: 'to sacrifice', id: 'berkurban' },
+  'ش ن أ': { en: 'enemy, hater', id: 'yang membenci' },
+  'ب ت ر': { en: 'cut off', id: 'terputus' },
+  'ن ص ر': { en: 'help, victory', id: 'pertolongan' },
+  'ف ت ح': { en: 'conquest, opening', id: 'kemenangan' },
+  'ن و س': { en: 'people, mankind', id: 'manusia' },
+  'د خ ل': { en: 'to enter', id: 'masuk' },
+  'ف و ج': { en: 'multitudes, crowds', id: 'berbondong-bondong' },
+  'س ب ح': { en: 'to glorify', id: 'bertasbih' },
+  'غ ف ر': { en: 'to forgive', id: 'mengampuni' },
+  'ت و ب': { en: 'repentance, relenting', id: 'tobat, penerima tobat' },
+  'ت ب ب': { en: 'to perish, be ruined', id: 'binasa' },
+  'ي د ي': { en: 'hands', id: 'kedua tangan' },
+  'ل ه ب': { en: 'flame, Abu Lahab', id: 'gejolak api, Abu Lahab' },
+  'ك س ب': { en: 'to earn, acquire', id: 'mengusahakan' },
+  'ص ل ي': { en: 'to burn in fire', id: 'masuk ke dalam api' },
+  'ح م ل': { en: 'carrier, to carry', id: 'pembawa' },
+  'ح ط ب': { en: 'firewood', id: 'kayu bakar' },
+  'ج ي د': { en: 'neck', id: 'leher' },
+  'ح ب ل': { en: 'rope, cord', id: 'tali' },
+  'م س د': { en: 'twisted palm-fiber', id: 'sabut yang dipintal' },
+  'أ ح د': { en: 'one, unique', id: 'esa, satu' },
+  'ص م د': { en: 'eternal refuge', id: 'tempat bergantung' },
+  'و ل د': { en: 'to beget, be born', id: 'beranak, diperanakkan' },
+  'ك و ن': { en: 'to be, exist', id: 'ada, menjadi' },
+  'ك ف أ': { en: 'equivalent, equal', id: 'setara' },
+  'ع و ذ': { en: 'to seek refuge', id: 'berlindung' },
+  'ف ل ق': { en: 'daybreak, dawn', id: 'waktu subuh' },
+  'غ س ق': { en: 'darkness', id: 'malam yang gelap' },
+  'و ق ب': { en: 'to overspread, settle', id: 'gelap gulita' },
+  'ن ف ث': { en: 'to blow', id: 'meniup' },
+  'ع ق د': { en: 'knots', id: 'buhul-buhul' },
+  'ح س د': { en: 'to envy', id: 'dengki' },
+  'و س و س': { en: 'to whisper', id: 'membisikkan' },
+  'خ ن س': { en: 'retreating, sneaking', id: 'yang bersembunyi' },
+  'ص ل و': { en: 'prayer', id: 'sholat' },
+  'ن س ك': { en: 'sacrifice, devotion', id: 'ibadah, kurban' },
+  'ح ي ي': { en: 'living, life', id: 'hidup' },
+  'م و ت': { en: 'dying, death', id: 'mati' },
+};
+
+/* =========================================================================
+ * 3. NORMALIZED ARABIC ROOT & MORPHOLOGY LEXICON (Covers all 23 Surahs!)
+ * ========================================================================= */
+function normAr(str) {
+  return (str || '')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .trim();
+}
+
+// Comprehensive lexical lookup by normalized Arabic word so EVERY word in Surahs 1 & 93–114 gets accurate root, POS, and morphology!
+const LEXICON = {
+  // Al-Fatihah (1)
+  'بسم': { r: 'س م و', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/with', 'dengan'], ['اسْمِ', 'name', 'nama']] },
+  'الله': { r: 'أ ل ه', pos: ['Proper Noun', 'Isim Alam'], m: [['اللَّهِ', 'Allah', 'Allah']] },
+  'لله': { r: 'أ ل ه', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['لِـ', 'for', 'bagi'], ['اللَّهِ', 'Allah', 'Allah']] },
+  'بالله': { r: 'أ ل ه', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by/in', 'dengan'], ['اللَّهِ', 'Allah', 'Allah']] },
+  'الرحمن': { r: 'ر ح م', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['الـ', 'The', 'Yang'], ['رَحْمَٰنِ', 'Entirely Merciful', 'Maha Pengasih']] },
+  'الرحيم': { r: 'ر ح م', pos: ['Permanent Adjective', 'Sifat Musyabbahah'], m: [['الـ', 'The', 'Yang'], ['رَحِيمِ', 'Especially Merciful', 'Maha Penyayang']] },
+  'الحمد': { r: 'ح م د', pos: ['Noun', 'Isim'], m: [['الْـ', 'All/The', 'Segala'], ['حَمْدُ', 'praise', 'puji']] },
+  'بحمد': { r: 'ح م د', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'with', 'dengan'], ['حَمْدِ', 'praise', 'memuji']] },
+  'رب': { r: 'ر ب ب', pos: ['Noun', 'Isim'], m: [['رَبِّ', 'Lord, Sustainer', 'Tuhan, Pemelihara']] },
+  'ربك': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['كَ', 'your', 'mu']] },
+  'لربك': { r: 'ر ب ب', pos: ['Prep + Noun + Pron', 'Jar + Isim + Dhamir'], m: [['لِـ', 'to/for', 'karena'], ['رَبِّ', 'Lord', 'Tuhan'], ['كَ', 'your', 'mu']] },
+  'برب': { r: 'ر ب ب', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/with', 'kepada'], ['رَبِّ', 'Lord', 'Tuhan']] },
+  'ربهم': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['هِمْ', 'their', 'mereka']] },
+  'ربه': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['هِ', 'his', 'Nya']] },
+  'العالمين': { r: 'ع ل م', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْـ', 'the', 'seluruh'], ['عَالَمِينَ', 'worlds', 'alam']] },
+  'مالك': { r: 'م ل ك', pos: ['Active Participle', 'Isim Fa\'il'], m: [['مَالِكِ', 'Master/Owner', 'Pemilik']] },
+  'ملك': { r: 'م ل ك', pos: ['Noun', 'Isim'], m: [['مَلِكِ', 'King/Sovereign', 'Raja']] },
+  'يوم': { r: 'ي و م', pos: ['Noun', 'Isim'], m: [['يَوْمِ', 'Day', 'Hari']] },
+  'يومئذ': { r: 'ي و م', pos: ['Noun + Adverb', 'Isim + Zharaf'], m: [['يَوْمَ', 'Day', 'Pada hari'], ['ئِذٍ', 'that', 'itu']] },
+  'الدين': { r: 'د ي ن', pos: ['Noun', 'Isim'], m: [['الـ', 'the', 'hari'], ['دِّينِ', 'Recompense/Religion', 'Pembalasan/Agama']] },
+  'بالدين': { r: 'د ي ن', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/about', 'terhadap'], ['الدِّينِ', 'Judgment/Religion', 'Hari Pembalasan']] },
+  'دين': { r: 'د ي ن', pos: ['Noun', 'Isim'], m: [['دِينِ', 'religion', 'agama']] },
+  'دينكم': { r: 'د ي ن', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['دِينُ', 'religion', 'agama'], ['كُمْ', 'your', 'kalian']] },
+  'ديني': { r: 'د ي ن', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['دِينِ', 'religion', 'agama'], ['ي', 'my', 'ku']] },
+  'اياك': { r: null, pos: ['Detached Pronoun', 'Dhamir Munfashil'], m: [['إِيَّا', 'alone', 'hanya kepada'], ['كَ', 'You', 'Engkau']] },
+  'واياك': { r: null, pos: ['Conj + Pronoun', 'Athaf + Dhamir'], m: [['وَ', 'and', 'dan'], ['إِيَّاكَ', 'You alone', 'hanya kepada-Mu']] },
+  'نعبد': { r: 'ع ب د', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['نَـ', 'we', 'kami'], ['عْبُدُ', 'worship', 'menyembah']] },
+  'اعبد': { r: 'ع ب د', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['أَ', 'I', 'aku'], ['عْبُدُ', 'worship', 'menyembah']] },
+  'تعبدون': { r: 'ع ب د', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَـ', 'you', 'kamu'], ['عْبُدُونَ', 'worship', 'sembah']] },
+  'عابد': { r: 'ع ب د', pos: ['Active Participle', 'Isim Fa\'il'], m: [['عَابِدٌ', 'worshipper', 'penyembah']] },
+  'عابدون': { r: 'ع ب د', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['عَابِدُونَ', 'worshippers', 'para penyembah']] },
+  'عبدتم': { r: 'ع ب د', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['عَبَدْ', 'worshipped', 'sembah'], ['تُمْ', 'you', 'kalian']] },
+  'ليعبدوا': { r: 'ع ب د', pos: ['Subjunctive Verb', 'Fi\'il Mudhari\''], m: [['لِـ', 'to', 'untuk'], ['يَعْبُدُوا', 'worship', 'menyembah']] },
+  'عبدا': { r: 'ع ب د', pos: ['Noun', 'Isim'], m: [['عَبْدًا', 'servant', 'seorang hamba']] },
+  'نستعين': { r: 'ع و ن', pos: ['Present Verb (Form X)', 'Fi\'il Mudhari\''], m: [['نَسْتَـ', 'we seek', 'kami memohon'], ['عِينُ', 'help', 'pertolongan']] },
+  'اهدنا': { r: 'ه د ي', pos: ['Imperative Verb + Pron', 'Fi\'il Amr + Dhamir'], m: [['اهْدِ', 'Guide!', 'Tunjukilah'], ['نَا', 'us', 'kami']] },
+  'هدي': { r: 'ه د ي', pos: ['Noun / Verb', 'Isim / Fi\'il'], m: [['هُدًى', 'guidance', 'petunjuk']] },
+  'الصراط': { r: 'ص ر ط', pos: ['Noun', 'Isim'], m: [['الـ', 'the', 'itu'], ['صِّرَاطَ', 'path', 'jalan']] },
+  'صراط': { r: 'ص ر ط', pos: ['Noun', 'Isim'], m: [['صِرَاطَ', 'path', 'jalan']] },
+  'المستقيم': { r: 'ق و م', pos: ['Active Participle', 'Isim Fa\'il'], m: [['الْـ', 'the', 'yang'], ['مُسْتَقِيمَ', 'straight', 'lurus']] },
+  'تقويم': { r: 'ق و م', pos: ['Verbal Noun', 'Mashdar'], m: [['تَقْوِيمٍ', 'form/stature', 'bentuk']] },
+  'القيمه': { r: 'ق و م', pos: ['Adjective', 'Sifat'], m: [['الْقَيِّمَةِ', 'upright/correct', 'yang lurus']] },
+  'يقيموا': { r: 'ق و م', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُقِيمُوا', 'establish', 'mendirikan']] },
+  'انعمت': { r: 'ن ع م', pos: ['Past Verb (Form IV)', 'Fi\'il Madhi'], m: [['أَنْعَمْ', 'bestowed favor', 'memberi nikmat'], ['تَ', 'You', 'Engkau']] },
+  'النعيم': { r: 'ن ع م', pos: ['Noun', 'Isim'], m: [['النَّعِيمِ', 'bliss/delight', 'kenikmatan']] },
+  'غير': { r: 'غ ي ر', pos: ['Noun', 'Isim'], m: [['غَيْرِ', 'other than / not', 'bukan / selain']] },
+  'المغضوب': { r: 'غ ض ب', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['الْمَغْضُوبِ', 'angered upon', 'yang dimurkai']] },
+  'الضالين': { r: 'ض ل ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['الضَّالِّينَ', 'astray', 'yang sesat']] },
+  'ضالا': { r: 'ض ل ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['ضَالًّا', 'lost/unaware', 'bingung/sesat']] },
+  'تضليل': { r: 'ض ل ل', pos: ['Verbal Noun', 'Mashdar'], m: [['تَضْلِيلٍ', 'astray/ruin', 'sia-sia']] },
+
+  // Ad-Duha (93)
+  'والضحي': { r: 'ض ح و', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['الضُّحَىٰ', 'morning brightness', 'waktu dhuha']] },
+  'والليل': { r: 'ل ي ل', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['اللَّيْلِ', 'the night', 'malam']] },
+  'ليله': { r: 'ل ي ل', pos: ['Noun', 'Isim'], m: [['لَيْلَةِ', 'Night', 'Malam']] },
+  'سجي': { r: 'س ج و', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['سَجَىٰ', 'covers with stillness', 'telah sunyi/gelap']] },
+  'ودعك': { r: 'و د ع', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['وَدَّعَ', 'forsaken', 'meninggalkan'], ['كَ', 'you', 'mu']] },
+  'قلي': { r: 'ق ل ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['قَلَىٰ', 'detested/displeased', 'membenci']] },
+  'وللاخره': { r: 'أ خ ر', pos: ['Conj + Prep + Noun', 'Athaf + Jar + Isim'], m: [['وَ', 'and', 'dan'], ['لَلْآخِرَةُ', 'surely the Hereafter', 'sungguh akhirat']] },
+  'خير': { r: 'خ ي ر', pos: ['Comparative Noun', 'Isim Tafdhil'], m: [['خَيْرٌ', 'better', 'lebih baik']] },
+  'الخير': { r: 'خ ي ر', pos: ['Noun', 'Isim'], m: [['الْخَيْرِ', 'wealth/good', 'harta benda']] },
+  'خيرا': { r: 'خ ي ر', pos: ['Noun', 'Isim'], m: [['خَيْرًا', 'good', 'kebaikan']] },
+  'الاولي': { r: 'أ و ل', pos: ['Noun/Adjective', 'Isim'], m: [['الْأُولَىٰ', 'the first/worldly life', 'permulaan/dunia']] },
+  'ولسوف': { r: 'س و ف', pos: ['Conj + Future', 'Athaf + Istiqbal'], m: [['وَ', 'and', 'dan'], ['لَسَوْفَ', 'surely soon', 'sungguh kelak']] },
+  'يعطيك': { r: 'ع ط و', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يُعْطِي', 'will give', 'akan memberi'], ['كَ', 'you', 'mu']] },
+  'اعطيناك': { r: 'ع ط و', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَعْطَيْ', 'gave', 'memberi'], ['نَا', 'We', 'Kami'], ['كَ', 'you', 'mu']] },
+  'فترضي': { r: 'ر ض ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['فَـ', 'so', 'maka'], ['تَرْضَىٰ', 'you will be pleased', 'engkau menjadi puas']] },
+  'رضي': { r: 'ر ض ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['رَضِيَ', 'is pleased', 'ridha']] },
+  'ورضوا': { r: 'ر ض ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['رَضُوا', 'they are pleased', 'mereka ridha']] },
+  'راضيه': { r: 'ر ض ي', pos: ['Active Participle', 'Isim Fa\'il'], m: [['رَاضِيَةٍ', 'pleasant/satisfying', 'yang memuaskan']] },
+  'يجدك': { r: 'ج د د', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يَجِدْ', 'He found', 'Dia mendapati'], ['كَ', 'you', 'mu']] },
+  'ووجدك': { r: 'ج د د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['وَجَدَ', 'found', 'mendapati'], ['كَ', 'you', 'mu']] },
+  'يتيما': { r: 'ي ت م', pos: ['Noun', 'Isim'], m: [['يَتِيمًا', 'an orphan', 'seorang yatim']] },
+  'اليتيم': { r: 'ي ت م', pos: ['Noun', 'Isim'], m: [['الْيَتِيمَ', 'the orphan', 'anak yatim']] },
+  'فاوي': { r: 'أ و ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَـ', 'so', 'lalu'], ['آوَىٰ', 'gave shelter', 'melindungi']] },
+  'فهدي': { r: 'ه د ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَـ', 'so', 'lalu'], ['هَدَىٰ', 'guided', 'memberi petunjuk']] },
+  'عائلا': { r: 'ع و ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['عَائِلًا', 'poor/needy', 'kekurangan']] },
+  'فاغني': { r: 'غ ن ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَـ', 'so', 'lalu'], ['أَغْنَىٰ', 'enriched', 'mencukupkan']] },
+  'استغني': { r: 'غ ن ي', pos: ['Past Verb (Form X)', 'Fi\'il Madhi'], m: [['اسْتَغْنَىٰ', 'sees himself self-sufficient', 'merasa serba cukup']] },
+  'تقهر': { r: 'ق ه ر', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَقْهَرْ', 'oppress/humiliate', 'berlaku sewenang-wenang']] },
+  'السائل': { r: 'س أ ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['السَّائِلَ', 'the petitioner/asker', 'orang yang meminta']] },
+  'تنهر': { r: 'ن ه ر', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَنْهَرْ', 'repulse/scold', 'menghardik']] },
+  'الانهار': { r: 'ن ه ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْأَنْهَارُ', 'the rivers', 'sungai-sungai']] },
+  'بنعمه': { r: 'ن ع م', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'about', 'terhadap'], ['نِعْمَةِ', 'favor/blessing', 'nikmat']] },
+  'فحدث': { r: 'ح د ث', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['حَدِّثْ', 'proclaim/speak of', 'nyatakanlah']] },
+  'تحدث': { r: 'ح د ث', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تُحَدِّثُ', 'will report', 'menceritakan']] },
+
+  // Ash-Sharh (94)
+  'نشرح': { r: 'ش ر ح', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['نَشْرَحْ', 'We expanded', 'Kami melapangkan']] },
+  'صدرك': { r: 'ص د ر', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['صَدْرَ', 'breast/chest', 'dada'], ['كَ', 'your', 'mu']] },
+  'صدور': { r: 'ص د ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['صُدُورِ', 'breasts/hearts', 'dada']] },
+  'الصدور': { r: 'ص د ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الصُّدُورِ', 'the breasts', 'dada']] },
+  'ووضعنا': { r: 'و ض ع', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['وَضَعْ', 'removed', 'menghilangkan'], ['نَا', 'We', 'Kami']] },
+  'وزرك': { r: 'و ز ر', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['وِزْرَ', 'burden', 'beban'], ['كَ', 'your', 'mu']] },
+  'انقض': { r: 'ن ق ض', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَنْقَضَ', 'weighed down', 'memberatkan']] },
+  'ظهرك': { r: 'ظ ه ر', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['ظَهْرَ', 'back', 'punggung'], ['كَ', 'your', 'mu']] },
+  'ورفعنا': { r: 'ر ف ع', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['رَفَعْ', 'raised', 'meninggikan'], ['نَا', 'We', 'Kami']] },
+  'ذكرك': { r: 'ذ ك ر', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['ذِكْرَ', 'mention/renown', 'sebutan'], ['كَ', 'your', 'mu']] },
+  'العسر': { r: 'ع س ر', pos: ['Noun', 'Isim'], m: [['الْعُسْرِ', 'hardship', 'kesulitan']] },
+  'يسرا': { r: 'ي س ر', pos: ['Noun', 'Isim'], m: [['يُسْرًا', 'ease', 'kemudahan']] },
+  'فرغت': { r: 'ف ر غ', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَرَغْ', 'finished', 'selesai'], ['تَ', 'you', 'engkau']] },
+  'فانصب': { r: 'ن ص ب', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'then', 'maka'], ['انْصَبْ', 'strive hard', 'bersungguh-sungguhlah']] },
+  'فارغب': { r: 'ر غ ب', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['ارْغَبْ', 'turn with longing', 'berharaplah']] },
+
+  // At-Tin (95)
+  'والتين': { r: 'ت ي ن', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['التِّينِ', 'the fig', 'buah tin']] },
+  'والزيتون': { r: 'ز ي ت', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الزَّيْتُونِ', 'the olive', 'buah zaitun']] },
+  'وطور': { r: 'ط و ر', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['طُورِ', 'Mount', 'Gunung']] },
+  'سينين': { r: null, pos: ['Proper Noun', 'Isim Alam'], m: [['سِينِينَ', 'Sinai', 'Sinai']] },
+  'البلد': { r: 'ب ل د', pos: ['Noun', 'Isim'], m: [['الْبَلَدِ', 'the city', 'negeri']] },
+  'الامين': { r: 'أ م ن', pos: ['Adjective', 'Sifat'], m: [['الْأَمِينِ', 'safe/secure', 'yang aman']] },
+  'امنوا': { r: 'أ م ن', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['آمَنُ', 'believed', 'beriman'], ['وا', 'they', 'mereka']] },
+  'خلقنا': { r: 'خ ل ق', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['خَلَقْ', 'created', 'menciptakan'], ['نَا', 'We', 'Kami']] },
+  'خلق': { r: 'خ ل ق', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['خَلَقَ', 'He created', 'Dia menciptakan']] },
+  'الانسان': { r: 'أ ن س', pos: ['Noun', 'Isim'], m: [['الْإِنْسَانَ', 'mankind/man', 'manusia']] },
+  'احسن': { r: 'ح س ن', pos: ['Superlative Noun', 'Isim Tafdhil'], m: [['أَحْسَنِ', 'the best', 'sebaik-baik']] },
+  'رددناه': { r: 'ر د د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['رَدَدْ', 'returned', 'mengembalikan'], ['نَا', 'We', 'Kami'], ['هُ', 'him', 'nya']] },
+  'اسفل': { r: 'س ف ل', pos: ['Superlative Noun', 'Isim Tafdhil'], m: [['أَسْفَلَ', 'lowest', 'serendah-rendah']] },
+  'سافلين': { r: 'س ف ل', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['سَافِلِينَ', 'the low', 'yang rendah']] },
+  'وعملوا': { r: 'ع م ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['عَمِلُ', 'did/worked', 'mengerjakan'], ['وا', 'they', 'mereka']] },
+  'عمل': { r: 'ع م ل', pos: ['Noun', 'Isim'], m: [['عَمَلٍ', 'deed', 'amal']] },
+  'يعمل': { r: 'ع م ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَعْمَلْ', 'does', 'mengerjakan']] },
+  'الصالحات': { r: 'ص ل ح', pos: ['Plural Noun', 'Isim Jamak'], m: [['الصَّالِحَاتِ', 'righteous deeds', 'amal saleh']] },
+  'اجر': { r: 'أ ج ر', pos: ['Noun', 'Isim'], m: [['أَجْرٌ', 'reward', 'pahala']] },
+  'ممنون': { r: 'م ن ن', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مَمْنُونٍ', 'cut off/diminished', 'terputus']] },
+  'يكذبك': { r: 'ك ذ ب', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يُكَذِّبُ', 'causes to deny', 'mendustakan'], ['كَ', 'you', 'mu']] },
+  'كذب': { r: 'ك ذ ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['كَذَّبَ', 'denied', 'mendustakan']] },
+  'يكذب': { r: 'ك ذ ب', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُكَذِّبُ', 'denies', 'mendustakan']] },
+  'كاذبه': { r: 'ك ذ ب', pos: ['Active Participle', 'Isim Fa\'il'], m: [['كَاذِبَةٍ', 'lying/sinful', 'yang berdusta']] },
+  'باحكم': { r: 'ح ك م', pos: ['Prep + Superlative', 'Jar + Isim Tafdhil'], m: [['بِـ', 'indeed', 'bukankah'], ['أَحْكَمِ', 'Most Just/Wisest', 'paling adil']] },
+  'الحاكمين': { r: 'ح ك م', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['الْحَاكِمِينَ', 'the judges', 'para hakim']] },
+
+  // Al-Alaq (96)
+  'اقرا': { r: 'ق ر أ', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['اقْرَأْ', 'Read / Recite!', 'Bacalah!']] },
+  'علق': { r: 'ع ل ق', pos: ['Noun', 'Isim'], m: [['عَلَقٍ', 'a clinging clot', 'segumpal darah']] },
+  'الاكرم': { r: 'ك ر م', pos: ['Superlative Adjective', 'Isim Tafdhil'], m: [['الْأَكْرَمُ', 'the Most Generous', 'Yang Maha Pemurah']] },
+  'علم': { r: 'ع ل م', pos: ['Past Verb (Form II)', 'Fi\'il Madhi'], m: [['عَلَّمَ', 'taught', 'mengajarkan']] },
+  'بالقلم': { r: 'ق ل م', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by/with', 'dengan'], ['الْقَلَمِ', 'the pen', 'pena']] },
+  'يعلم': { r: 'ع ل م', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَعْلَمْ', 'know', 'mengetahui']] },
+  'ليطغي': { r: 'ط غ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَـ', 'surely', 'benar-benar'], ['يَطْغَىٰ', 'transgresses', 'melampaui batas']] },
+  'راه': { r: 'ر أ ي', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['رَآ', 'saw', 'melihat'], ['هُ', 'himself', 'dirinya']] },
+  'ارايت': { r: 'ر أ ي', pos: ['Interrogative + Verb', 'Istifham + Fi\'il'], m: [['أَ', 'Have', 'Bagaimana'], ['رَأَيْتَ', 'you seen', 'pendapatmu']] },
+  'ورايت': { r: 'ر أ ي', pos: ['Conj + Past Verb', 'Athaf + Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['رَأَيْتَ', 'you see', 'engkau melihat']] },
+  'ير': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَرَ', 'sees', 'melihat']] },
+  'الرجعي': { r: 'ر ج ع', pos: ['Verbal Noun', 'Mashdar'], m: [['الرُّجْعَىٰ', 'the return', 'tempat kembali']] },
+  'ينهي': { r: 'ن ه ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَنْهَىٰ', 'forbids/prevents', 'melarang']] },
+  'صلي': { r: 'ص ل و', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['صَلَّىٰ', 'he prays', 'dia sholat']] },
+  'فصل': { r: 'ص ل و', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['صَلِّ', 'pray!', 'sholatlah']] },
+  'صلاتهم': { r: 'ص ل و', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['صَلَاتِ', 'prayer', 'sholat'], ['هِمْ', 'their', 'mereka']] },
+  'للمصلين': { r: 'ص ل و', pos: ['Prep + Participle', 'Jar + Isim Fa\'il'], m: [['لِـ', 'for', 'bagi'], ['لْمُصَلِّينَ', 'those who pray', 'orang yang sholat']] },
+  'بالتقوي': { r: 'ت ق و', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'for', 'kepada'], ['التَّقْوَىٰ', 'righteousness', 'ketakwaan']] },
+  'وتولي': { r: 'ت و ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['تَوَلَّىٰ', 'turned away', 'berpaling']] },
+  'لنسفعا': { r: 'س ف ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَـ', 'surely', 'sungguh'], ['نَسْفَعًا', 'We will drag', 'Kami akan menarik']] },
+  'بالناصيه': { r: 'ن ص ي', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by', 'pada'], ['النَّاصِيَةِ', 'the forelock', 'ubun-ubun']] },
+  'ناصيه': { r: 'ن ص ي', pos: ['Noun', 'Isim'], m: [['نَاصِيَةٍ', 'a forelock', 'ubun-ubun']] },
+  'خاطئه': { r: 'خ ط أ', pos: ['Active Participle', 'Isim Fa\'il'], m: [['خَاطِئَةٍ', 'sinful/erring', 'yang durhaka']] },
+  'فليدع': { r: 'د ع و', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَلْيَدْعُ', 'let him call', 'biarlah dia memanggil']] },
+  'ناديه': { r: 'ن د و', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['نَادِيَ', 'associates/council', 'golongan'], ['هُ', 'his', 'nya']] },
+  'سندع': { r: 'د ع و', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['سَـ', 'We will', 'Kami akan'], ['نَدْعُ', 'call', 'memanggil']] },
+  'الزبانيه': { r: 'ز ب ن', pos: ['Plural Noun', 'Isim Jamak'], m: [['الزَّبَانِيَةَ', 'angels of Hell', 'malaikat Zabaniyah']] },
+  'تطعه': { r: 'ط و ع', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['تُطِعْ', 'obey', 'turuti'], ['هُ', 'him', 'dia']] },
+  'واسجد': { r: 'س ج د', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['وَ', 'and', 'dan'], ['اسْجُدْ', 'prostrate!', 'sujudlah']] },
+  'واقترب': { r: 'ق ر ب', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['وَ', 'and', 'dan'], ['اقْتَرِبْ', 'draw near!', 'dekatkanlah diri']] },
+
+  // Al-Qadr (97)
+  'انزلناه': { r: 'ن ز ل', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَنْزَلْ', 'sent down', 'menurunkan'], ['نَا', 'We', 'Kami'], ['هُ', 'it', 'nya']] },
+  'القدر': { r: 'ق د ر', pos: ['Noun', 'Isim'], m: [['الْقَدْرِ', 'Decree / Majesty', 'Kemuliaan / Qadar']] },
+  'ادراك': { r: 'د ر ي', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَدْرَا', 'can make know', 'memberitahukan'], ['كَ', 'you', 'mu']] },
+  'الف': { r: 'أ ل ف', pos: ['Number Noun', 'Isim Adad'], m: [['أَلْفِ', 'a thousand', 'seribu']] },
+  'شهر': { r: 'ش ه ر', pos: ['Noun', 'Isim'], m: [['شَهْرٍ', 'months', 'bulan']] },
+  'تنزل': { r: 'ن ز ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَنَزَّلُ', 'descend', 'turun']] },
+  'الملائكه': { r: 'م ل أ', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْمَلَائِكَةُ', 'the angels', 'para malaikat']] },
+  'والروح': { r: 'ر و ح', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الرُّوحُ', 'the Spirit (Jibril)', 'Ruh (Jibril)']] },
+  'باذن': { r: 'أ ذ ن', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by', 'dengan'], ['إِذْنِ', 'permission', 'izin']] },
+  'امر': { r: 'أ م ر', pos: ['Noun', 'Isim'], m: [['أَمْرٍ', 'matter/command', 'urusan']] },
+  'سلام': { r: 'س ل م', pos: ['Noun', 'Isim'], m: [['سَلَامٌ', 'Peace', 'Sejahtera']] },
+  'مطلع': { r: 'ط ل ع', pos: ['Noun of Time', 'Isim Zaman'], m: [['مَطْلَعِ', 'rising/emergence', 'terbit']] },
+  'الفجر': { r: 'ف ج ر', pos: ['Noun', 'Isim'], m: [['الْفَجْرِ', 'the dawn', 'fajar']] },
+
+  // Al-Bayyinah (98)
+  'كفروا': { r: 'ك ف ر', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['كَفَرُ', 'disbelieved', 'kafir'], ['وا', 'they', 'mereka']] },
+  'الكافرون': { r: 'ك ف ر', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['الْكَافِرُونَ', 'disbelievers', 'orang kafir']] },
+  'اهل': { r: 'أ ه ل', pos: ['Noun', 'Isim'], m: [['أَهْلِ', 'People', 'Ahli']] },
+  'الكتاب': { r: 'ك ت ب', pos: ['Noun', 'Isim'], m: [['الْكِتَابِ', 'the Scripture', 'Kitab']] },
+  'والمشركين': { r: 'ش ر ك', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['الْمُشْرِكِينَ', 'polytheists', 'orang musyrik']] },
+  'منفكين': { r: 'ف ك ك', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['مُنْفَكِّينَ', 'ceasing/desisting', 'meninggalkan']] },
+  'تاتيهم': { r: 'أ ت ي', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['تَأْتِيَ', 'comes', 'datang'], ['هِمُ', 'to them', 'kepada mereka']] },
+  'البينه': { r: 'ب ي ن', pos: ['Noun', 'Isim'], m: [['الْبَيِّنَةُ', 'clear proof', 'bukti nyata']] },
+  'رسول': { r: 'ر س ل', pos: ['Noun', 'Isim'], m: [['رَسُولٌ', 'a Messenger', 'seorang Rasul']] },
+  'يتلو': { r: 'ت ل و', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَتْلُو', 'reciting', 'membacakan']] },
+  'صحفا': { r: 'ص ح ف', pos: ['Plural Noun', 'Isim Jamak'], m: [['صُحُفًا', 'scriptures/scrolls', 'lembaran suci']] },
+  'مطهره': { r: 'ط ه ر', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُطَهَّرَةً', 'purified', 'yang disucikan']] },
+  'كتب': { r: 'ك ت ب', pos: ['Plural Noun', 'Isim Jamak'], m: [['كُتُبٌ', 'writings/laws', 'kitab-kitab']] },
+  'تفرق': { r: 'ف ر ق', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['تَفَرَّقَ', 'became divided', 'berpecah belah']] },
+  'اوتوا': { r: 'أ ت ي', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['أُوتُوا', 'were given', 'diberi']] },
+  'جاءتهم': { r: 'ج ي أ', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['جَاءَتْ', 'came', 'datang'], ['هُمُ', 'to them', 'kepada mereka']] },
+  'جاء': { r: 'ج ي أ', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['جَاءَ', 'came', 'telah datang']] },
+  'امروا': { r: 'أ م ر', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['أُمِرُوا', 'they were commanded', 'mereka diperintah']] },
+  'مخلصين': { r: 'خ ل ص', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['مُخْلِصِينَ', 'being sincere', 'mengikhlaskan']] },
+  'حنفاء': { r: 'ح ن ف', pos: ['Plural Adjective', 'Sifat Jamak'], m: [['حُنَفَاءَ', 'upright in faith', 'lurus']] },
+  'الصلاه': { r: 'ص ل و', pos: ['Noun', 'Isim'], m: [['الصَّلَاةَ', 'the prayer', 'sholat']] },
+  'ويؤتوا': { r: 'أ ت ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُؤْتُوا', 'give', 'menunaikan']] },
+  'الزكاه': { r: 'ز ك و', pos: ['Noun', 'Isim'], m: [['الزَّكَاةَ', 'zakah', 'zakat']] },
+  'نار': { r: 'ن و ر', pos: ['Noun', 'Isim'], m: [['نَارِ', 'Fire', 'neraka']] },
+  'جهنم': { r: 'ج ه ن م', pos: ['Proper Noun', 'Isim Alam'], m: [['جَهَنَّمَ', 'Hellfire', 'Jahanam']] },
+  'خالدين': { r: 'خ ل د', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['خَالِدِينَ', 'abiding eternally', 'kekal']] },
+  'شر': { r: 'ش ر ر', pos: ['Noun', 'Isim'], m: [['شَرُّ', 'worst / evil', 'seburuk-buruk / kejahatan']] },
+  'البريه': { r: 'ب ر أ', pos: ['Noun', 'Isim'], m: [['الْبَرِيَّةِ', 'creation/creatures', 'makhluk']] },
+  'جزاؤهم': { r: 'ج ز ي', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['جَزَاؤُ', 'reward', 'balasan'], ['هُمْ', 'their', 'mereka']] },
+  'جنات': { r: 'ج ن ن', pos: ['Plural Noun', 'Isim Jamak'], m: [['جَنَّاتُ', 'Gardens', 'surga-surga']] },
+  'عدن': { r: 'ع د ن', pos: ['Proper Noun', 'Isim Alam'], m: [['عَدْنٍ', 'perpetual residence', '\'Adn']] },
+  'تجري': { r: 'ج ر ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَجْرِي', 'flowing', 'mengalir']] },
+  'تحتها': { r: 'ت ح ت', pos: ['Adverb + Pronoun', 'Zharaf + Dhamir'], m: [['تَحْتِ', 'beneath', 'bawah'], ['هَا', 'them', 'nya']] },
+  'خشي': { r: 'خ ش ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['خَشِيَ', 'feared/revered', 'takut']] },
+
+  // Az-Zalzalah (99)
+  'زلزلت': { r: 'ز ل ز ل', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['زُلْزِلَتِ', 'is shaken', 'diguncangkan']] },
+  'الارض': { r: 'أ ر ض', pos: ['Noun', 'Isim'], m: [['الْأَرْضُ', 'the earth', 'bumi']] },
+  'زلزالها': { r: 'ز ل ز ل', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['زِلْزَالَ', 'earthquake', 'guncangan'], ['هَا', 'its', 'nya']] },
+  'واخرجت': { r: 'خ ر ج', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَخْرَجَتِ', 'brings forth', 'mengeluarkan']] },
+  'اثقالها': { r: 'ث ق ل', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['أَثْقَالَ', 'heavy burdens', 'beban berat'], ['هَا', 'its', 'nya']] },
+  'وقال': { r: 'ق و ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['قَالَ', 'says', 'berkata']] },
+  'قل': { r: 'ق و ل', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['قُلْ', 'Say!', 'Katakanlah!']] },
+  'اخبارها': { r: 'خ ب ر', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['أَخْبَارَ', 'news/reports', 'berita'], ['هَا', 'its', 'nya']] },
+  'اوحي': { r: 'و ح ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَوْحَىٰ', 'inspired/commanded', 'mewahyukan']] },
+  'يصدر': { r: 'ص د ر', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَصْدُرُ', 'will proceed', 'keluar']] },
+  'الناس': { r: 'ن و س', pos: ['Collective Noun', 'Isim Jamak'], m: [['النَّاسُ', 'mankind', 'manusia']] },
+  'اشتاتا': { r: 'ش ت ت', pos: ['Plural Noun', 'Isim Jamak'], m: [['أَشْتَاتًا', 'in scattered groups', 'bermacam-macam golongan']] },
+  'ليروا': { r: 'ر أ ي', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لِـ', 'to', 'untuk'], ['يُرَوْا', 'be shown', 'diperlihatkan']] },
+  'اعمالهم': { r: 'ع م ل', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['أَعْمَالَ', 'deeds', 'amal'], ['هُمْ', 'their', 'mereka']] },
+  'مثقال': { r: 'ث ق ل', pos: ['Noun', 'Isim'], m: [['مِثْقَالَ', 'weight of', 'seberat']] },
+  'ذره': { r: 'ذ ر ر', pos: ['Noun', 'Isim'], m: [['ذَرَّةٍ', 'an atom/speck', 'biji zarah']] },
+  'يره': { r: 'ر أ ي', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يَرَ', 'will see', 'akan melihat'], ['هُ', 'it', 'nya']] },
+  'شرا': { r: 'ش ر ر', pos: ['Noun', 'Isim'], m: [['شَرًّا', 'evil', 'kejahatan']] },
+
+  // Al-Adiyat (100)
+  'والعاديات': { r: 'ع د و', pos: ['Oath + Participle', 'Qasam + Isim Fa\'il'], m: [['وَ', 'By', 'Demi'], ['الْعَادِيَاتِ', 'charging steeds', 'kuda perang yang berlari']] },
+  'ضبحا': { r: 'ض ب ح', pos: ['Verbal Noun', 'Mashdar'], m: [['ضَبْحًا', 'panting', 'terengah-engah']] },
+  'فالموريات': { r: 'و ر ي', pos: ['Participle', 'Isim Fa\'il'], m: [['فَالْمُورِيَاتِ', 'striking sparks', 'memercikkan api']] },
+  'قدحا': { r: 'ق د ح', pos: ['Verbal Noun', 'Mashdar'], m: [['قَدْحًا', 'with hooves', 'pukulan kuku']] },
+  'فالمغيرات': { r: 'غ و ر', pos: ['Participle', 'Isim Fa\'il'], m: [['فَالْمُغِيرَاتِ', 'raiding', 'menyerang']] },
+  'صبحا': { r: 'ص ب ح', pos: ['Noun of Time', 'Isim Zaman'], m: [['صُبْحًا', 'at dawn', 'di waktu subuh']] },
+  'فاثرن': { r: 'أ ث ر', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَأَثَرْنَ', 'stirring up', 'menerbangkan']] },
+  'نقعا': { r: 'ن ق ع', pos: ['Noun', 'Isim'], m: [['نَقْعًا', 'clouds of dust', 'debu']] },
+  'فوسطن': { r: 'و س ط', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَوَسَطْنَ', 'penetrating midst', 'menyerbu ke tengah']] },
+  'جمعا': { r: 'ج م ع', pos: ['Noun', 'Isim'], m: [['جَمْعًا', 'of a throng', 'kumpulan musuh']] },
+  'لكند': { r: 'ك ن د', pos: ['Adjective', 'Sifat'], m: [['لَكَنُودٌ', 'surely ungrateful', 'sangat ingkar']] },
+  'لكنود': { r: 'ك ن د', pos: ['Adjective', 'Sifat'], m: [['لَكَنُودٌ', 'surely ungrateful', 'sangat ingkar']] },
+  'لشهيد': { r: 'ش ه د', pos: ['Noun', 'Isim'], m: [['لَشَهِيدٌ', 'surely a witness', 'benar-benar menyaksikan']] },
+  'لحب': { r: 'ح ب ب', pos: ['Prep + Noun', 'Jar + Isim'], m: [['لِـ', 'in', 'pada'], ['حُبِّ', 'love of', 'cinta']] },
+  'لشديد': { r: 'ش د د', pos: ['Adjective', 'Sifat'], m: [['لَشَدِيدٌ', 'intense/strong', 'sangat kuat']] },
+  'بعثر': { r: 'ب ع ث', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['بُعْثِرَ', 'is scattered/raised', 'dibangkitkan']] },
+  'القبور': { r: 'ق ب ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْقُبُورِ', 'the graves', 'kubur']] },
+  'وحصل': { r: 'ح ص ل', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['حُصِّلَ', 'is made apparent', 'ditampakkan']] },
+  'لخبير': { r: 'خ ب ر', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['لَخَبِيرٌ', 'All-Aware', 'Maha Mengetahui']] },
+
+  // Al-Qari'ah (101)
+  'القارعه': { r: 'ق ر ع', pos: ['Noun', 'Isim'], m: [['الْقَارِعَةُ', 'The Striking Calamity', 'Hari Kiamat']] },
+  'كالفراش': { r: 'ف ر ش', pos: ['Prep + Noun', 'Jar + Isim'], m: [['كَـ', 'like', 'seperti'], ['الْفَرَاشِ', 'moths', 'laron']] },
+  'المبثوث': { r: 'ب ث ث', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['الْمَبْثُوثِ', 'scattered', 'yang bertebaran']] },
+  'الجبال': { r: 'ج ب ل', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْجِبَالُ', 'the mountains', 'gunung-gunung']] },
+  'كالعهن': { r: 'ع ه ن', pos: ['Prep + Noun', 'Jar + Isim'], m: [['كَـ', 'like', 'seperti'], ['الْعِهْنِ', 'dyed wool', 'bulu']] },
+  'المنفوش': { r: 'ن ف ش', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['الْمَنْفُوشِ', 'fluffed up', 'yang dihambur-hamburkan']] },
+  'ثقلت': { r: 'ث ق ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['ثَقُلَتْ', 'are heavy', 'berat']] },
+  'موازينه': { r: 'و ز ن', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['مَوَازِينُ', 'scales', 'timbangan'], ['هُ', 'his', 'nya']] },
+  'عيشه': { r: 'ع ي ش', pos: ['Noun', 'Isim'], m: [['عِيشَةٍ', 'a life', 'kehidupan']] },
+  'خفت': { r: 'خ ف ف', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['خَفَّتْ', 'are light', 'ringan']] },
+  'فامه': { r: 'أ م م', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['فَأُمُّ', 'his abode/refuge', 'tempat kembalinya'], ['هُ', 'his', 'nya']] },
+  'هاويه': { r: 'ه و ي', pos: ['Proper Noun', 'Isim Alam'], m: [['هَاوِيَةٌ', 'an abyss (Hawiyah)', 'neraka Hawiyah']] },
+  'حاميه': { r: 'ح م ي', pos: ['Adjective', 'Sifat'], m: [['حَامِيَةٌ', 'blazing hot', 'yang sangat panas']] },
+
+  // At-Takathur (102)
+  'الهاكم': { r: 'ل ه و', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَلْهَا', 'diverted/distracted', 'melalaikan'], ['كُمُ', 'you', 'kalian']] },
+  'التكاثر': { r: 'ك ث ر', pos: ['Verbal Noun', 'Mashdar'], m: [['التَّكَاثُرُ', 'competition for more', 'bermegah-megahan']] },
+  'زرتم': { r: 'ز و ر', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['زُرْ', 'visited', 'masuk'], ['تُمُ', 'you', 'kalian']] },
+  'المقابر': { r: 'ق ب ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْمَقَابِرَ', 'the graves', 'liang kubur']] },
+  'كلا': { r: 'ك ل ل', pos: ['Particle of Reproof', 'Harf Rad\''], m: [['كَلَّا', 'No! / Nay!', 'Sekali-kali tidak!']] },
+  'سوف': { r: 'س و ف', pos: ['Future Particle', 'Harf Istiqbal'], m: [['سَوْفَ', 'soon', 'kelak']] },
+  'تعلمون': { r: 'ع ل م', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَعْلَمُونَ', 'you will know', 'kalian akan mengetahui']] },
+  'اليقين': { r: 'ي ق ن', pos: ['Noun', 'Isim'], m: [['الْيَقِينِ', 'certainty', 'keyakinan']] },
+  'لترون': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَتَرَوُنَّ', 'you will surely see', 'sungguh kalian akan melihat']] },
+  'الجحيم': { r: 'ج ح م', pos: ['Noun', 'Isim'], m: [['الْجَحِيمَ', 'Hellfire', 'neraka Jahim']] },
+  'عين': { r: 'ع ي ن', pos: ['Noun', 'Isim'], m: [['عَيْنَ', 'eye/sight of', 'penglihatan']] },
+  'لتسالن': { r: 'س أ ل', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لَتُسْأَلُنَّ', 'you will be questioned', 'sungguh kalian akan ditanya']] },
+  'النعيم': { r: 'ن ع م', pos: ['Noun', 'Isim'], m: [['النَّعِيمِ', 'the blessings', 'kenikmatan']] },
+
+  // Al-Asr (103)
+  'والعصر': { r: 'ع ص ر', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['الْعَصْرِ', 'time/era', 'masa']] },
+  'خسر': { r: 'خ س ر', pos: ['Noun', 'Isim'], m: [['خُسْرٍ', 'loss', 'kerugian']] },
+  'وتواصوا': { r: 'و ص ي', pos: ['Past Verb (Form VI)', 'Fi\'il Madhi'], m: [['تَوَاصَوْا', 'advise each other', 'saling menasihati']] },
+  'بالحق': { r: 'ح ق ق', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'to', 'untuk'], ['الْحَقِّ', 'the truth', 'kebenaran']] },
+  'بالصبر': { r: 'ص ب ر', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'to', 'untuk'], ['الصَّبْرِ', 'patience', 'kesabaran']] },
+
+  // Al-Humazah (104)
+  'ويل': { r: 'و ي ل', pos: ['Noun', 'Isim'], m: [['وَيْلٌ', 'Woe', 'Celakalah']] },
+  'همزه': { r: 'ه م ز', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['هُمَزَةٍ', 'scorner/backbiter', 'pengumpat']] },
+  'لمزه': { r: 'ل م ز', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['لُمَزَةٍ', 'defamer/fault-finder', 'pencela']] },
+  'جمع': { r: 'ج م ع', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['جَمَعَ', 'gathers', 'mengumpulkan']] },
+  'مالا': { r: 'م و ل', pos: ['Noun', 'Isim'], m: [['مَالًا', 'wealth', 'harta']] },
+  'وعدده': { r: 'ع د د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['عَدَّدَ', 'counts', 'menghitung-hitung'], ['هُ', 'it', 'nya']] },
+  'يحسب': { r: 'ح س ب', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَحْسَبُ', 'thinks/supposes', 'mengira']] },
+  'ماله': { r: 'م و ل', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['مَالَ', 'wealth', 'harta'], ['هُ', 'his', 'nya']] },
+  'اخلده': { r: 'خ ل د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَخْلَدَ', 'will make immortal', 'mengekalkan'], ['هُ', 'him', 'nya']] },
+  'لينبذن': { r: 'ن ب ذ', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لَيُنْبَذَنَّ', 'he will be thrown', 'sungguh dia akan dilemparkan']] },
+  'الحطمه': { r: 'ح ط م', pos: ['Proper Noun', 'Isim Alam'], m: [['الْحُطَمَةِ', 'the Crusher', 'neraka Hutamah']] },
+  'الموقده': { r: 'و ق د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['الْمُوقَدَةُ', 'kindled/blazing', 'yang dinyalakan']] },
+  'تطلع': { r: 'ط ل ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَطَّلِعُ', 'mounts up/reaches', 'naik sampai ke']] },
+  'الافئده': { r: 'ف أ د', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْأَفْئِدَةِ', 'the hearts', 'hati']] },
+  'مؤصده': { r: 'أ ص د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُؤْصَدَةٌ', 'closed in/vaulted', 'ditutup rapat']] },
+  'عمد': { r: 'ع م د', pos: ['Plural Noun', 'Isim Jamak'], m: [['عَمَدٍ', 'columns/pillars', 'tiang-tiang']] },
+  'ممدده': { r: 'م د د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُمَدَّدَةٍ', 'outstretched', 'yang panjang']] },
+
+  // Al-Fil (105)
+  'تر': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَرَ', 'you seen', 'engkau perhatikan']] },
+  'فعل': { r: 'ف ع ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَعَلَ', 'dealt/did', 'bertindak']] },
+  'باصحاب': { r: 'ص ح ب', pos: ['Prep + Plural Noun', 'Jar + Isim Jamak'], m: [['بِـ', 'with', 'terhadap'], ['أَصْحَابِ', 'companions/army', 'pasukan']] },
+  'الفيل': { r: 'ف ي ل', pos: ['Noun', 'Isim'], m: [['الْفِيلِ', 'the elephant', 'gajah']] },
+  'يجعل': { r: 'ج ع ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَجْعَلْ', 'He make', 'Dia menjadikan']] },
+  'كيدهم': { r: 'ك ي د', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['كَيْدَ', 'plot/plan', 'tipu daya'], ['هُمْ', 'their', 'mereka']] },
+  'وارسل': { r: 'ر س ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَرْسَلَ', 'He sent', 'Dia mengirimkan']] },
+  'طيرا': { r: 'ط ي ر', pos: ['Collective Noun', 'Isim Jamak'], m: [['طَيْرًا', 'birds', 'burung']] },
+  'ابابيل': { r: 'أ ب ل', pos: ['Plural Noun', 'Isim Jamak'], m: [['أَبَابِيلَ', 'in flocks', 'berbondong-bondong']] },
+  'ترميهم': { r: 'ر م ي', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['تَرْمِي', 'pelting', 'melempari'], ['هِمْ', 'them', 'mereka']] },
+  'بحجاره': { r: 'ح ج ر', pos: ['Prep + Plural Noun', 'Jar + Isim Jamak'], m: [['بِـ', 'with', 'dengan'], ['حِجَارَةٍ', 'stones', 'batu']] },
+  'سجيل': { r: 'س ج ل', pos: ['Noun', 'Isim'], m: [['سِجِّيلٍ', 'baked clay', 'tanah liat terbakar']] },
+  'فجعلهم': { r: 'ج ع ل', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['جَعَلَ', 'made', 'menjadikan'], ['هُمْ', 'them', 'mereka']] },
+  'كعصف': { r: 'ع ص ف', pos: ['Prep + Noun', 'Jar + Isim'], m: [['كَـ', 'like', 'seperti'], ['عَصْفٍ', 'chaff/leaves', 'daun-daun']] },
+  'ماكول': { r: 'أ ك ل', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مَأْكُولٍ', 'eaten/devoured', 'yang dimakan ulat']] },
+
+  // Quraysh (106)
+  'لايلاف': { r: 'أ ل ف', pos: ['Prep + Verbal Noun', 'Jar + Mashdar'], m: [['لِـ', 'For', 'Karena'], ['إِيلَافِ', 'familiarity/security', 'kebiasaan']] },
+  'قريش': { r: 'ق ر ش', pos: ['Proper Noun', 'Isim Alam'], m: [['قُرَيْشٍ', 'Quraysh', 'suku Quraisy']] },
+  'ايلافهم': { r: 'أ ل ف', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['إِيلَافِ', 'familiarity', 'kebiasaan'], ['هِمْ', 'their', 'mereka']] },
+  'رحله': { r: 'ر ح ل', pos: ['Noun', 'Isim'], m: [['رِحْلَةَ', 'journey/caravan', 'perjalanan']] },
+  'الشتاء': { r: 'ش ت و', pos: ['Noun', 'Isim'], m: [['الشِّتَاءِ', 'winter', 'musim dingin']] },
+  'والصيف': { r: 'ص ي ف', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الصَّيْفِ', 'summer', 'musim panas']] },
+  'فليعبدوا': { r: 'ع ب د', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَلْيَعْبُدُوا', 'let them worship', 'hendaklah mereka menyembah']] },
+  'البيت': { r: 'ب ي ت', pos: ['Noun', 'Isim'], m: [['الْبَيْتِ', 'the House (Ka\'bah)', 'rumah (Ka\'bah)']] },
+  'اطعمهم': { r: 'ط ع م', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَطْعَمَ', 'fed', 'memberi makan'], ['هُمْ', 'them', 'mereka']] },
+  'جوع': { r: 'ج و ع', pos: ['Noun', 'Isim'], m: [['جُوعٍ', 'hunger', 'kelaparan']] },
+  'وامنهم': { r: 'أ م ن', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['آمَنَ', 'made safe', 'mengamankan'], ['هُمْ', 'them', 'mereka']] },
+  'خوف': { r: 'خ و ف', pos: ['Noun', 'Isim'], m: [['خَوْفٍ', 'fear', 'ketakutan']] },
+
+  // Al-Ma'un (107)
+  'يدع': { r: 'د ع ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَدُعُّ', 'repulses harshly', 'menghardik']] },
+  'يحض': { r: 'ح ض ض', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَحُضُّ', 'encourages', 'menganjurkan']] },
+  'طعام': { r: 'ط ع م', pos: ['Noun', 'Isim'], m: [['طَعَامِ', 'feeding', 'memberi makan']] },
+  'المسكين': { r: 'م س ك', pos: ['Noun', 'Isim'], m: [['الْمِسْكِينِ', 'the poor', 'orang miskin']] },
+  'ساهون': { r: 'س ه و', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['سَاهُونَ', 'heedless/neglectful', 'lalai']] },
+  'يراءون': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُرَاءُونَ', 'show off', 'berbuat riya']] },
+  'ويمنعون': { r: 'م ن ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَمْنَعُونَ', 'withhold', 'enggan memberikan']] },
+  'الماعون': { r: 'م ع ن', pos: ['Noun', 'Isim'], m: [['الْمَاعُونَ', 'small kindnesses', 'bantuan berguna']] },
+
+  // Al-Kawthar (108)
+  'الكوثر': { r: 'ك و ث ر', pos: ['Noun', 'Isim'], m: [['الْكَوْثَرَ', 'abundance / Al-Kawthar', 'nikmat melimpah']] },
+  'وانحر': { r: 'ن ح ر', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['وَ', 'and', 'dan'], ['انْحَرْ', 'sacrifice!', 'berkurbanlah']] },
+  'شانئك': { r: 'ش ن أ', pos: ['Participle + Pron', 'Isim Fa\'il + Dhamir'], m: [['شَانِئَ', 'hater/enemy', 'yang membenci'], ['كَ', 'your', 'mu']] },
+  'الابتر': { r: 'ب ت ر', pos: ['Adjective', 'Sifat'], m: [['الْأَبْتَرُ', 'cut off', 'yang terputus']] },
+
+  // An-Nasr (110)
+  'نصر': { r: 'ن ص ر', pos: ['Noun', 'Isim'], m: [['نَصْرُ', 'help/victory', 'pertolongan']] },
+  'والفتح': { r: 'ف ت ح', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الْفَتْحُ', 'the conquest', 'kemenangan']] },
+  'يدخلون': { r: 'د خ ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَدْخُلُونَ', 'entering', 'masuk']] },
+  'افواجا': { r: 'ف و ج', pos: ['Plural Noun', 'Isim Jamak'], m: [['أَفْوَاجًا', 'in crowds', 'berbondong-bondong']] },
+  'فسبح': { r: 'س ب ح', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'then', 'maka'], ['سَبِّحْ', 'glorify!', 'bertasbihlah']] },
+  'واستغفره': { r: 'غ ف ر', pos: ['Imperative + Pron', 'Fi\'il Amr + Dhamir'], m: [['اسْتَغْفِرْ', 'seek forgiveness', 'mohon ampun'], ['هُ', 'His', 'Nya']] },
+  'توابا': { r: 'ت و ب', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['تَوَّابًا', 'Accepting of repentance', 'Maha Penerima tobat']] },
+
+  // Al-Masad (111)
+  'تبت': { r: 'ت ب ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['تَبَّتْ', 'perished', 'binasalah']] },
+  'يدا': { r: 'ي د ي', pos: ['Dual Noun', 'Isim Mutsanna'], m: [['يَدَا', 'both hands of', 'kedua tangan']] },
+  'لهب': { r: 'ل ه ب', pos: ['Proper Noun', 'Isim Alam'], m: [['لَهَبٍ', 'Lahab (flame)', 'Lahab (gejolak api)']] },
+  'وتب': { r: 'ت ب ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['تَبَّ', 'he perished', 'dia binasa']] },
+  'اغني': { r: 'غ ن ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَغْنَىٰ', 'availed/benefited', 'berguna']] },
+  'كسب': { r: 'ك س ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['كَسَبَ', 'he earned', 'dia usahakan']] },
+  'سيصلي': { r: 'ص ل ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['سَـ', 'will', 'kelak'], ['يَصْلَىٰ', 'burn in', 'masuk ke']] },
+  'نارا': { r: 'ن و ر', pos: ['Noun', 'Isim'], m: [['نَارًا', 'a Fire', 'api']] },
+  'وامراته': { r: 'م ر أ', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['امْرَأَتُ', 'wife', 'istrinya'], ['هُ', 'his', 'nya']] },
+  'حماله': { r: 'ح م ل', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['حَمَّالَةَ', 'carrier of', 'pembawa']] },
+  'الحطب': { r: 'ح ط ب', pos: ['Noun', 'Isim'], m: [['الْحَطَبِ', 'firewood', 'kayu bakar']] },
+  'جيدها': { r: 'ج ي د', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['جِيدِ', 'neck', 'leher'], ['هَا', 'her', 'nya']] },
+  'حبل': { r: 'ح ب ل', pos: ['Noun', 'Isim'], m: [['حَبْلٌ', 'a rope', 'tali']] },
+  'مسد': { r: 'م س د', pos: ['Noun', 'Isim'], m: [['مَسَدٍ', 'palm-fiber', 'sabut']] },
+
+  // Al-Ikhlas (112), Al-Falaq (113), An-Nas (114)
+  'احد': { r: 'أ ح د', pos: ['Noun', 'Isim'], m: [['أَحَدٌ', 'One / Unique', 'Esa / Satu']] },
+  'الصمد': { r: 'ص م د', pos: ['Definite Noun', 'Isim Ma\'rifah'], m: [['الصَّمَدُ', 'Eternal Refuge', 'Tempat bergantung']] },
+  'يلد': { r: 'و ل د', pos: ['Jussive Verb', 'Fi\'il Mudhari\''], m: [['يَلِدْ', 'begets', 'beranak']] },
+  'يولد': { r: 'و ل د', pos: ['Passive Verb', 'Fi\'il Majhul'], m: [['يُولَدْ', 'is born', 'diperanakkan']] },
+  'يكن': { r: 'ك و ن', pos: ['Jussive Verb', 'Fi\'il Mudhari\''], m: [['يَكُنْ', 'is/exists', 'ada']] },
+  'كفوا': { r: 'ك ف أ', pos: ['Noun', 'Isim'], m: [['كُفُوًا', 'equivalent', 'setara']] },
+  'اعوذ': { r: 'ع و ذ', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['أَ', 'I', 'Aku'], ['عُوذُ', 'seek refuge', 'berlindung']] },
+  'الفلق': { r: 'ف ل ق', pos: ['Noun', 'Isim'], m: [['الْفَلَقِ', 'daybreak', 'waktu subuh']] },
+  'غاسق': { r: 'غ س ق', pos: ['Active Participle', 'Isim Fa\'il'], m: [['غَاسِقٍ', 'darkness', 'malam yang gelap']] },
+  'وقب': { r: 'و ق ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَقَبَ', 'settles/overspreads', 'telah gelap gulita']] },
+  'النفاثات': { r: 'ن ف ث', pos: ['Plural Noun', 'Isim Jamak'], m: [['النَّفَّاثَاتِ', 'blowers (of spells)', 'peniup sihir']] },
+  'العقد': { r: 'ع ق د', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْعُقَدِ', 'the knots', 'buhul-buhul']] },
+  'حاسد': { r: 'ح س د', pos: ['Active Participle', 'Isim Fa\'il'], m: [['حَاسِدٍ', 'an envier', 'orang yang dengki']] },
+  'حسد': { r: 'ح س د', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['حَسَدَ', 'envies', 'dia dengki']] },
+  'اله': { r: 'أ ل ه', pos: ['Noun', 'Isim'], m: [['إِلَٰهِ', 'God / Deity', 'Sembahan']] },
+  'الوسواس': { r: 'و س و س', pos: ['Noun', 'Isim'], m: [['الْوَسْوَاسِ', 'the whisperer', 'pembisik']] },
+  'الخناس': { r: 'خ ن س', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['الْخَنَّاسِ', 'who retreats', 'yang bersembunyi']] },
+  'يوسوس': { r: 'و س و س', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُوَسْوِسُ', 'whispers', 'membisikkan']] },
+  'الجنه': { r: 'ج ن ن', pos: ['Collective Noun', 'Isim Jamak'], m: [['الْجِنَّةِ', 'the jinn', 'golongan jin']] },
+  'والناس': { r: 'ن و س', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['النَّاسِ', 'mankind', 'manusia']] },
+
+  // Al-An'am 6:162 saved ayah
+  'صلاتي': { r: 'ص ل و', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['صَلَاتِ', 'prayer', 'sholat'], ['ي', 'my', 'ku']] },
+  'ونسكي': { r: 'ن س ك', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['نُسُكِ', 'sacrifice/devotion', 'ibadah'], ['ي', 'my', 'ku']] },
+  'ومحياي': { r: 'ح ي ي', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['مَحْيَا', 'living/life', 'hidup'], ['يَ', 'my', 'ku']] },
+  'ومماتي': { r: 'م و ت', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['مَمَاتِ', 'dying/death', 'mati'], ['ي', 'my', 'ku']] },
+};
+
+function enrichWordMetadata(arText, enGloss, idGloss) {
+  const norm = normAr(arText);
+  const entry = LEXICON[norm];
+  if (entry) {
+    return {
+      root: entry.r,
+      pos: { en: entry.pos[0], id: entry.pos[1] },
+      morph: entry.m.map(([segAr, segEn, segId]) => ({ ar: segAr, en: segEn, id: segId })),
+    };
+  }
+  // Fallback for particles / prepositions / pronouns
+  return {
+    root: null,
+    pos: { en: 'Particle / Pronoun', id: 'Huruf / Kata Ganti' },
+    morph: [{ ar: arText, en: enGloss || '—', id: idGloss || enGloss || '—' }],
+  };
+}
+
+/* =========================================================================
+ * 4. ALL 23 SURAHS METADATA (Surah 1 + All 22 Final Surahs 93–114)
+ * ========================================================================= */
+const SURAH_LIST = [
+  { id: 1,   name: 'Al-Fatihah',  meaningEn: 'The Opening',          meaningId: 'Pembukaan',              ar: 'الفاتحة',   verseCount: 7  },
+  { id: 93,  name: 'Ad-Duha',     meaningEn: 'The Morning Hours',    meaningId: 'Waktu Dhuha',            ar: 'الضحى',     verseCount: 11 },
+  { id: 94,  name: 'Ash-Sharh',   meaningEn: 'The Relief',           meaningId: 'Kelapangan',             ar: 'الشرح',     verseCount: 8  },
+  { id: 95,  name: 'At-Tin',      meaningEn: 'The Fig',              meaningId: 'Buah Tin',               ar: 'التين',     verseCount: 8  },
+  { id: 96,  name: "Al-'Alaq",    meaningEn: 'The Clot',             meaningId: 'Segumpal Darah',         ar: 'العلق',     verseCount: 19 },
+  { id: 97,  name: 'Al-Qadr',     meaningEn: 'The Power / Decree',   meaningId: 'Kemuliaan',              ar: 'القدر',     verseCount: 5  },
+  { id: 98,  name: 'Al-Bayyinah', meaningEn: 'The Clear Proof',      meaningId: 'Bukti yang Nyata',       ar: 'البينة',    verseCount: 8  },
+  { id: 99,  name: 'Az-Zalzalah', meaningEn: 'The Earthquake',       meaningId: 'Guncangan',              ar: 'الزلزلة',   verseCount: 8  },
+  { id: 100, name: "Al-'Adiyat",  meaningEn: 'The Courser',          meaningId: 'Kuda Perang',            ar: 'العاديات',  verseCount: 11 },
+  { id: 101, name: "Al-Qari'ah",  meaningEn: 'The Calamity',         meaningId: 'Hari Kiamat',            ar: 'القارعة',   verseCount: 11 },
+  { id: 102, name: 'At-Takathur', meaningEn: 'The Rivalry',          meaningId: 'Bermegah-megahan',       ar: 'التكاثر',   verseCount: 8  },
+  { id: 103, name: "Al-'Asr",     meaningEn: 'The Declining Day',    meaningId: 'Masa',                   ar: 'العصر',     verseCount: 3  },
+  { id: 104, name: 'Al-Humazah',  meaningEn: 'The Traducer',         meaningId: 'Pengumpat',              ar: 'الهمزة',    verseCount: 9  },
+  { id: 105, name: 'Al-Fil',      meaningEn: 'The Elephant',         meaningId: 'Gajah',                  ar: 'الفيل',     verseCount: 5  },
+  { id: 106, name: 'Quraysh',     meaningEn: 'Quraysh',              meaningId: 'Suku Quraisy',           ar: 'قريش',      verseCount: 4  },
+  { id: 107, name: "Al-Ma'un",    meaningEn: 'The Small Kindnesses', meaningId: 'Barang yang Berguna',    ar: 'الماعون',   verseCount: 7  },
+  { id: 108, name: 'Al-Kawthar',  meaningEn: 'The Abundance',        meaningId: 'Nikmat yang Banyak',     ar: 'الكوثر',    verseCount: 3  },
+  { id: 109, name: 'Al-Kafirun',  meaningEn: 'The Disbelievers',     meaningId: 'Orang-Orang Kafir',      ar: 'الكافرون',  verseCount: 6  },
+  { id: 110, name: 'An-Nasr',     meaningEn: 'The Divine Support',   meaningId: 'Pertolongan',            ar: 'النصر',     verseCount: 3  },
+  { id: 111, name: 'Al-Masad',    meaningEn: 'The Palm Fiber',       meaningId: 'Gejolak Api',            ar: 'المسد',     verseCount: 5  },
+  { id: 112, name: 'Al-Ikhlas',   meaningEn: 'The Sincerity',        meaningId: 'Kemurnian Keesaan',      ar: 'الإخلاص',   verseCount: 4  },
+  { id: 113, name: 'Al-Falaq',    meaningEn: 'The Daybreak',         meaningId: 'Waktu Subuh',            ar: 'الفلق',     verseCount: 5  },
+  { id: 114, name: 'An-Nas',      meaningEn: 'Mankind',              meaningId: 'Manusia',                ar: 'الناس',     verseCount: 6  },
+];
+
+// Pre-seeded Saved Ayah from Surah Al-An'am (6:162)
+const DEFAULT_SAVED_VERSES = [
+  {
+    key: '6:162',
+    en: 'Say, "Indeed, my prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds."',
+    id: 'Katakanlah, "Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan seluruh alam."',
+    words: [
+      { ar: 'قُلْ', tr: 'Qul', en: 'Say', idm: 'Katakanlah', ...enrichWordMetadata('قُلْ', 'Say', 'Katakanlah') },
+      { ar: 'إِنَّ', tr: 'Inna', en: 'Indeed', idm: 'Sesungguhnya', ...enrichWordMetadata('إِنَّ', 'Indeed', 'Sesungguhnya') },
+      { ar: 'صَلَاتِي', tr: 'Ṣalātī', en: 'my prayer', idm: 'sholatku', ...enrichWordMetadata('صَلَاتِي', 'my prayer', 'sholatku') },
+      { ar: 'وَنُسُكِي', tr: 'Wa-nusukī', en: 'and my sacrifice', idm: 'dan ibadahku', ...enrichWordMetadata('وَنُسُكِي', 'and my sacrifice', 'dan ibadahku') },
+      { ar: 'وَمَحْيَايَ', tr: 'Wa-maḥyāya', en: 'and my living', idm: 'dan hidupku', ...enrichWordMetadata('وَمَحْيَايَ', 'and my living', 'dan hidupku') },
+      { ar: 'وَمَمَاتِي', tr: 'Wa-mamātī', en: 'and my dying', idm: 'dan matiku', ...enrichWordMetadata('وَمَمَاتِي', 'and my dying', 'dan matiku') },
+      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'are for Allah', idm: 'untuk Allah', ...enrichWordMetadata('لِلَّهِ', 'are for Allah', 'untuk Allah') },
+      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ', 'Lord', 'Tuhan') },
+      { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', ...enrichWordMetadata('الْعَالَمِينَ', 'of the worlds', 'seluruh alam') },
+    ],
+  },
+];
+
+// Offline fallback verses for Surah 1 (Al-Fatihah 1:1–7) so first render is instant even offline
+const OFFLINE_FATIHAH = [
+  { key: '1:1', en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.', id: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.',
+    words: [
+      { ar: 'بِسْمِ', tr: 'Bismi', en: 'In the name', idm: 'Dengan nama', ...enrichWordMetadata('بِسْمِ') },
+      { ar: 'اللَّهِ', tr: 'Allāhi', en: 'of Allah', idm: 'Allah', ...enrichWordMetadata('اللَّهِ') },
+      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'the Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
+      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
+    ] },
+  { key: '1:2', en: 'All praise is due to Allah, Lord of the worlds.', id: 'Segala puji bagi Allah, Tuhan seluruh alam.',
+    words: [
+      { ar: 'الْحَمْدُ', tr: 'Al-ḥamdu', en: 'All praise', idm: 'Segala puji', ...enrichWordMetadata('الْحَمْدُ') },
+      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'is for Allah', idm: 'bagi Allah', ...enrichWordMetadata('لِلَّهِ') },
+      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ') },
+      { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', ...enrichWordMetadata('الْعَالَمِينَ') },
+    ] },
+  { key: '1:3', en: 'The Entirely Merciful, the Especially Merciful.', id: 'Yang Maha Pengasih, Maha Penyayang.',
+    words: [
+      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'The Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
+      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
+    ] },
+  { key: '1:4', en: 'Sovereign of the Day of Recompense.', id: 'Pemilik Hari Pembalasan.',
+    words: [
+      { ar: 'مَالِكِ', tr: 'Māliki', en: 'Master', idm: 'Pemilik', ...enrichWordMetadata('مَالِكِ') },
+      { ar: 'يَوْمِ', tr: 'Yawmi', en: 'of the Day', idm: 'Hari', ...enrichWordMetadata('يَوْمِ') },
+      { ar: 'الدِّينِ', tr: 'Ad-dīni', en: 'of Recompense', idm: 'Pembalasan', ...enrichWordMetadata('الدِّينِ') },
+    ] },
+  { key: '1:5', en: 'It is You we worship and You we ask for help.', id: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.',
+    words: [
+      { ar: 'إِيَّاكَ', tr: 'Iyyāka', en: 'You alone', idm: 'Hanya kepada-Mu', ...enrichWordMetadata('إِيَّاكَ') },
+      { ar: 'نَعْبُدُ', tr: 'Naʿbudu', en: 'we worship', idm: 'kami menyembah', ...enrichWordMetadata('نَعْبُدُ') },
+      { ar: 'وَإِيَّاكَ', tr: 'Wa-iyyāka', en: 'and You alone', idm: 'dan hanya kepada-Mu', ...enrichWordMetadata('وَإِيَّاكَ') },
+      { ar: 'نَسْتَعِينُ', tr: 'Nastaʿīnu', en: 'we ask for help', idm: 'kami mohon pertolongan', ...enrichWordMetadata('نَسْتَعِينُ') },
+    ] },
+  { key: '1:6', en: 'Guide us to the straight path.', id: 'Tunjukilah kami jalan yang lurus.',
+    words: [
+      { ar: 'اهْدِنَا', tr: 'Ihdinā', en: 'Guide us', idm: 'Tunjukilah kami', ...enrichWordMetadata('اهْدِنَا') },
+      { ar: 'الصِّرَاطَ', tr: 'Aṣ-ṣirāṭa', en: 'to the path', idm: 'jalan', ...enrichWordMetadata('الصِّرَاطَ') },
+      { ar: 'الْمُسْتَقِيمَ', tr: 'Al-mustaqīma', en: 'the straight', idm: 'yang lurus', ...enrichWordMetadata('الْمُسْتَقِيمَ') },
+    ] },
+  { key: '1:7', en: 'The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray.', id: '(Yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.',
+    words: [
+      { ar: 'صِرَاطَ', tr: 'Ṣirāṭa', en: 'The path', idm: 'Jalan', ...enrichWordMetadata('صِرَاطَ') },
+      { ar: 'الَّذِينَ', tr: 'Alladhīna', en: 'of those who', idm: 'orang-orang yang', ...enrichWordMetadata('الَّذِينَ') },
+      { ar: 'أَنْعَمْتَ', tr: 'Anʿamta', en: 'You bestowed favor', idm: 'Engkau beri nikmat', ...enrichWordMetadata('أَنْعَمْتَ') },
+      { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'kepada mereka', ...enrichWordMetadata('عَلَيْهِمْ') },
+      { ar: 'غَيْرِ', tr: 'Ghayri', en: 'not [of]', idm: 'bukan', ...enrichWordMetadata('غَيْرِ') },
+      { ar: 'الْمَغْضُوبِ', tr: 'Al-maghḍūbi', en: 'those who earned anger', idm: 'yang dimurkai', ...enrichWordMetadata('الْمَغْضُوبِ') },
+      { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'atas mereka', ...enrichWordMetadata('عَلَيْهِمْ') },
+      { ar: 'وَلَا', tr: 'Wa-lā', en: 'and not', idm: 'dan bukan', ...enrichWordMetadata('وَلَا') },
+      { ar: 'الضَّالِّينَ', tr: 'Aḍ-ḍāllīna', en: 'those who go astray', idm: 'yang sesat', ...enrichWordMetadata('الضَّالِّينَ') },
+    ] },
+];
+
+/* =========================================================================
+ * 5. STATE, CACHE & QURAN.COM API v4 LOADER (All 23 Surahs Complete!)
+ * ========================================================================= */
+const STORAGE_MASTERY = 'qae_juzamma_mastery_v1';
+const STORAGE_SAVED   = 'qae_juzamma_saved_v1';
+const STORAGE_CACHE   = 'qae_juzamma_surah_cache_v1';
+const STORAGE_PREFS   = 'qae_juzamma_prefs_v1';
+
+let state = {
+  lang: 'en',
+  tab: 'surahs',           // 'surahs' | 'lookup' | 'roots' | 'quiz'
+  surahId: 1,
+  surahCache: { 1: OFFLINE_FATIHAH }, // { [surahId]: Verse[] }
+  loadingSurahId: null,
+  surahErrorId: null,
+  mastery: {},              // { [normAr]: 'learning' | 'known' }
+  savedVerses: DEFAULT_SAVED_VERSES,
+  lookupResults: [],
+  selectedWord: null,       // { ...word, verseKey, idx, surahId }
+  prefs: { showGloss: true, showTrans: true },
+  rootsScope: 'current',    // 'current' | 'all'
+  quizScope: 'current',     // 'current' | 'all'
+  quiz: { score: 0, currentWord: null, options: [], answered: false, chosen: null },
+};
+
+let activeAudio = null;
+let playingWordKey = null;
+
+function loadStorage() {
+  try {
+    const m = localStorage.getItem(STORAGE_MASTERY);
+    if (m) state.mastery = JSON.parse(m) || {};
+    const s = localStorage.getItem(STORAGE_SAVED);
+    if (s) state.savedVerses = JSON.parse(s) || DEFAULT_SAVED_VERSES;
+    const c = localStorage.getItem(STORAGE_CACHE);
+    if (c) state.surahCache = { 1: OFFLINE_FATIHAH, ...(JSON.parse(c) || {}) };
+    const p = localStorage.getItem(STORAGE_PREFS);
+    if (p) {
+      const parsed = JSON.parse(p);
+      if (parsed.lang === 'en' || parsed.lang === 'id') state.lang = parsed.lang;
+      if (SURAH_LIST.some((x) => x.id === parsed.surahId)) state.surahId = parsed.surahId;
+      if (typeof parsed.showGloss === 'boolean') state.prefs.showGloss = parsed.showGloss;
+      if (typeof parsed.showTrans === 'boolean') state.prefs.showTrans = parsed.showTrans;
+    }
+  } catch (e) {}
+}
+
+function persistStorage() {
+  try {
+    localStorage.setItem(STORAGE_MASTERY, JSON.stringify(state.mastery));
+    localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedVerses));
+    localStorage.setItem(STORAGE_CACHE, JSON.stringify(state.surahCache));
+    localStorage.setItem(
+      STORAGE_PREFS,
+      JSON.stringify({
+        lang: state.lang,
+        surahId: state.surahId,
+        showGloss: state.prefs.showGloss,
+        showTrans: state.prefs.showTrans,
+      })
+    );
+  } catch (e) {}
+}
+
+function cleanHtml(str) {
+  return (str || '').replace(/<sup[^>]*>.*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function parseApiVersePair(vEn, vId) {
+  const enWords = (vEn.words || []).filter((w) => w.char_type_name === 'word');
+  const idWords = ((vId && vId.words) || []).filter((w) => w.char_type_name === 'word');
+  const transList = vEn.translations || [];
+  const enTrans = transList.find((tr) => tr.resource_id === 131) || transList[0];
+  const idTrans = (vId && vId.translations && vId.translations[0]) || transList.find((tr) => tr.resource_id === 33);
+
+  const words = enWords.map((wEn, idx) => {
+    const ar = wEn.text_uthmani || '';
+    const enG = (wEn.translation && wEn.translation.text) || '—';
+    const idG = (idWords[idx] && idWords[idx].translation && idWords[idx].translation.text) || enG;
+    const tr = (wEn.transliteration && wEn.transliteration.text) || '';
+    const audioUrl = wEn.audio_url ? `https://audio.qurancdn.com/${wEn.audio_url}` : null;
+    return {
+      ar,
+      tr,
+      en: enG,
+      idm: idG,
+      audioUrl,
+      ...enrichWordMetadata(ar, enG, idG),
+    };
+  });
+
+  return {
+    key: vEn.verse_key,
+    en: cleanHtml(enTrans ? enTrans.text : ''),
+    id: cleanHtml(idTrans ? idTrans.text : (enTrans ? enTrans.text : '')),
+    words,
+  };
+}
+
+// Fetch ALL verses of any Surah (1 or 93–114) cleanly in one call (max 19 verses in Al-Alaq, per_page=50 gets 100% of every verse!)
+async function ensureSurahLoaded(surahId, forceRefresh = false) {
+  const meta = SURAH_LIST.find((s) => s.id === surahId);
+  if (!meta) return;
+
+  // Check if cached AND has the full verse count + audioUrl
+  const cached = state.surahCache[surahId];
+  if (!forceRefresh && cached && cached.length === meta.verseCount && (surahId !== 1 || cached[0]?.words[0]?.audioUrl)) {
+    state.surahErrorId = null;
+    selectFirstWordOfSurah(surahId);
+    renderAll();
+    return;
+  }
+
+  // If Surah 1 is offline-cached, keep rendering it immediately while upgrading with audio URLs in background
+  if (surahId !== 1 || !cached) {
+    state.loadingSurahId = surahId;
+    state.surahErrorId = null;
+    renderAll();
+  }
+
+  const enUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=en&words=true&word_fields=text_uthmani&translations=131&per_page=50`;
+  const idUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=id&words=true&word_fields=text_uthmani&translations=33&per_page=50`;
+
+  try {
+    const [enRes, idRes] = await Promise.all([fetch(enUrl), fetch(idUrl)]);
+    if (!enRes.ok) throw new Error('Failed to load surah');
+    const [enData, idData] = await Promise.all([enRes.json(), idRes.ok ? idRes.json() : Promise.resolve({ verses: [] })]);
+
+    const idMap = new Map((idData.verses || []).map((v) => [v.verse_key, v]));
+    const verses = (enData.verses || []).map((vEn) => parseApiVersePair(vEn, idMap.get(vEn.verse_key)));
+
+    if (verses.length > 0) {
+      state.surahCache[surahId] = verses;
+      persistStorage();
+    }
+    state.loadingSurahId = null;
+    state.surahErrorId = null;
+    selectFirstWordOfSurah(surahId);
+    renderAll();
+    if (state.tab === 'quiz' && state.quizScope === 'current') initQuizQuestion();
+  } catch (err) {
+    state.loadingSurahId = null;
+    if (!state.surahCache[surahId]) {
+      state.surahErrorId = surahId;
+    }
+    selectFirstWordOfSurah(surahId);
+    renderAll();
+  }
+}
+
+function selectFirstWordOfSurah(surahId) {
+  const verses = state.surahCache[surahId];
+  if (!verses || !verses.length || !verses[0].words.length) return;
+  if (state.selectedWord && state.selectedWord.surahId === surahId) return;
+  state.selectedWord = { ...verses[0].words[0], verseKey: verses[0].key, idx: 0, surahId };
+}
+
+/* =========================================================================
+ * 6. HELPERS & POOL ACCESSORS
+ * ========================================================================= */
+const t = () => UI_TEXT[state.lang];
+const getSurahMeta = (id = state.surahId) => SURAH_LIST.find((s) => s.id === id) || SURAH_LIST[0];
+const getMeaning = (w) => (state.lang === 'id' ? (w.idm || w.en) : (w.en || w.idm)) || '—';
+const getStatus = (ar) => state.mastery[normAr(ar)] || 'new';
+
+function getCurrentSurahWords() {
+  const verses = state.surahCache[state.surahId] || [];
+  return verses.flatMap((v) =>
+    v.words.map((w, idx) => ({ ...w, verseKey: v.key, idx, surahId: state.surahId }))
+  );
+}
+
+function getAllLoadedSurahWords() {
+  return SURAH_LIST.flatMap((s) => {
+    const verses = state.surahCache[s.id] || [];
+    return verses.flatMap((v) =>
+      v.words.map((w, idx) => ({ ...w, verseKey: v.key, idx, surahId: s.id }))
+    );
+  });
+}
+
+function getAllStudyPoolWords() {
+  const surahWords = getAllLoadedSurahWords();
+  const savedWords = state.savedVerses.flatMap((v) =>
+    v.words.map((w, idx) => ({ ...w, verseKey: v.key, idx, surahId: null }))
+  );
+  return [...surahWords, ...savedWords];
+}
+
+function toArabicIndic(num) {
+  return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+/* =========================================================================
+ * 7. RENDERING: HEADER, DASHBOARD, SHORT SURAHS, AYAH LOOKUP, INSPECTOR
+ * ========================================================================= */
+function renderHeaderAndLabels() {
+  const txt = t();
+  document.documentElement.lang = state.lang;
+
+  document.getElementById('ui-title').textContent = txt.title;
+  document.getElementById('ui-subtitle').textContent = txt.subtitle;
+  document.getElementById('tab-surahs').textContent = txt.tabSurahs;
+  document.getElementById('tab-lookup').textContent = txt.tabLookup;
+  document.getElementById('tab-roots').textContent = txt.tabRoots;
+  document.getElementById('tab-quiz').textContent = txt.tabQuiz;
+
+  document.getElementById('lbl-overall-short').textContent = txt.overallShort;
+  document.getElementById('btn-reset-open').textContent = txt.reset;
+  document.getElementById('lbl-known').textContent = txt.known;
+  document.getElementById('lbl-learning').textContent = txt.learning;
+  document.getElementById('lbl-saved').textContent = txt.savedAyahs;
+  document.getElementById('lbl-comp').textContent = txt.surahComp;
+  document.getElementById('lbl-progress').textContent = txt.progress;
+
+  document.getElementById('lbl-lookup-heading').textContent = txt.lookupHeading;
+  document.getElementById('lookup-input').placeholder = txt.lookupPlaceholder;
+  document.getElementById('btn-lookup').textContent = txt.lookupBtn;
+  document.getElementById('lbl-presets').textContent = txt.presets;
+  document.getElementById('lbl-saved-deck').textContent = txt.savedDeck;
+
+  document.querySelectorAll('.lbl-gloss').forEach((el) => (el.textContent = txt.glossToggle));
+  document.querySelectorAll('.lbl-trans').forEach((el) => (el.textContent = txt.transToggle));
+  document.querySelectorAll('.gloss-toggle').forEach((el) => (el.checked = state.prefs.showGloss));
+  document.querySelectorAll('.trans-toggle').forEach((el) => (el.checked = state.prefs.showTrans));
+
+  document.getElementById('lbl-roots-title').textContent = txt.rootsTitle;
+  document.getElementById('lbl-roots-desc').textContent = txt.rootsDesc;
+  document.getElementById('roots-scope-current').textContent = txt.scopeCurrent;
+  document.getElementById('roots-scope-all').textContent = txt.scopeAllSurahs;
+  document.getElementById('root-search').placeholder = txt.searchPlaceholder;
+
+  document.getElementById('lbl-quiz-title').textContent = txt.quizTitle;
+  document.getElementById('lbl-quiz-desc').textContent = txt.quizDesc;
+  document.getElementById('quiz-scope-current').textContent = txt.scopeCurrent;
+  document.getElementById('quiz-scope-all').textContent = txt.scopeAllQuiz;
+  document.getElementById('quiz-next').textContent = txt.nextWord;
+
+  document.getElementById('modal-reset-title').textContent = txt.modalResetTitle;
+  document.getElementById('modal-reset-body').textContent = txt.modalResetBody;
+  document.getElementById('modal-cancel').textContent = txt.modalCancel;
+  document.getElementById('modal-confirm').textContent = txt.modalConfirm;
+
+  // Populate all 23 Surahs dropdown
+  const select = document.getElementById('surah-select');
+  select.innerHTML = SURAH_LIST.map((s) => {
+    const verses = state.surahCache[s.id];
+    let badge = '';
+    if (verses && verses.length) {
+      const k = verses.flatMap((v) => v.words).filter((w) => getStatus(w.ar) === 'known').length;
+      const tot = verses.flatMap((v) => v.words).length;
+      const pct = Math.round((k / Math.max(1, tot)) * 100);
+      if (pct > 0) badge = ` · ${pct}%`;
+    }
+    return `<option value="${s.id}" ${s.id === state.surahId ? 'selected' : ''}>${s.id}. ${s.name} (${s.verseCount} ${txt.versesWord}${badge})</option>`;
+  }).join('');
+
+  const curIdx = SURAH_LIST.findIndex((s) => s.id === state.surahId);
+  document.getElementById('btn-prev-surah').disabled = curIdx <= 0;
+  document.getElementById('btn-next-surah').disabled = curIdx >= SURAH_LIST.length - 1;
+
+  // Sync EN/ID buttons
+  ['en', 'id'].forEach((l) => {
+    document.getElementById(`lang-${l}`).className =
+      l === state.lang
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-emeraldBrand text-white shadow-2xs'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-inkMuted hover:text-ink';
+  });
+
+  // Sync Tabs
+  ['surahs', 'lookup', 'roots', 'quiz'].forEach((tb) => {
+    document.getElementById(`tab-${tb}`).className =
+      tb === state.tab
+        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-emeraldBrand shadow-2xs'
+        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-inkMuted hover:text-ink';
+  });
+
+  // Sync Scope Toggles
+  const styleScope = (id, active) => {
+    document.getElementById(id).className = active
+      ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emeraldBrand text-white shadow-2xs'
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-inkMuted hover:text-ink';
+  };
+  styleScope('roots-scope-current', state.rootsScope === 'current');
+  styleScope('roots-scope-all', state.rootsScope === 'all');
+  styleScope('quiz-scope-current', state.quizScope === 'current');
+  styleScope('quiz-scope-all', state.quizScope === 'all');
+}
+
+function renderDashboard() {
+  const meta = getSurahMeta();
+  const surahWords = getCurrentSurahWords();
+  const total = Math.max(1, surahWords.length);
+  const known = surahWords.filter((w) => getStatus(w.ar) === 'known').length;
+  const learning = surahWords.filter((w) => getStatus(w.ar) === 'learning').length;
+  const knownPct = surahWords.length ? Math.round((known / total) * 100) : 0;
+  const learningPct = surahWords.length ? Math.round((learning / total) * 100) : 0;
+
+  const allLoadedWords = getAllLoadedSurahWords();
+  const allKnownCount = allLoadedWords.filter((w) => getStatus(w.ar) === 'known').length;
+  const allShortPct = allLoadedWords.length ? Math.round((allKnownCount / allLoadedWords.length) * 100) : 0;
+
+  const uniqueKnown = Object.values(state.mastery).filter((v) => v === 'known').length;
+  const uniqueLearning = Object.values(state.mastery).filter((v) => v === 'learning').length;
+
+  const meaning = state.lang === 'id' ? meta.meaningId : meta.meaningEn;
+  document.getElementById('dash-active-title').textContent = `${meta.id}. ${meta.name} — ${meaning} (${meta.verseCount} ${t().versesWord})`;
+  document.getElementById('dash-active-ar').textContent = meta.ar;
+
+  document.getElementById('stat-overall-pct').textContent = `${allShortPct}%`;
+  document.getElementById('stat-known').textContent = uniqueKnown;
+  document.getElementById('stat-learning').textContent = uniqueLearning;
+  document.getElementById('stat-saved').textContent = state.savedVerses.length;
+  document.getElementById('stat-percent').textContent = `${knownPct}%`;
+
+  document.getElementById('progress-detail').textContent = t().progressDetail(knownPct, learningPct);
+  document.getElementById('bar-known').style.width = `${knownPct}%`;
+  document.getElementById('bar-learning').style.width = `${learningPct}%`;
+}
+
+function renderVerseCard(v, opts = {}) {
+  const activeRoot = state.selectedWord?.root || null;
+  const isSaved = state.savedVerses.some((s) => s.key === v.key);
+  const ayahNum = Number(v.key.split(':')[1] || 1);
+
+  const wordsHtml = v.words
+    .map((w, i) => {
+      const st = getStatus(w.ar);
+      const isSelected =
+        state.selectedWord &&
+        state.selectedWord.verseKey === v.key &&
+        state.selectedWord.idx === i;
+      const isRootMatch = !isSelected && activeRoot && w.root === activeRoot;
+
+      let cls =
+        'word-chip relative flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer select-none min-h-[46px] ';
+      if (st === 'known') cls += 'bg-emeraldTint border-emeraldEdge text-ink ';
+      else if (st === 'learning') cls += 'bg-amberTint border-amberEdge text-ink ';
+      else cls += 'bg-transparent border-transparent hover:bg-surfaceAlt hover:border-borderSoft text-ink ';
+
+      if (isSelected) cls += 'ring-2 ring-emeraldBrand !border-emeraldBrand shadow-2xs z-10 ';
+      else if (isRootMatch) cls += 'ring-2 ring-goldBrand/40 !border-goldEdge !bg-goldTint ';
+
+      return `
+        <button type="button" id="w-${v.key.replace(':', '-')}-${i}" data-vkey="${v.key}" data-widx="${i}" class="${cls}">
+          ${isRootMatch ? '<span class="absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-goldBrand ring-2 ring-white"></span>' : ''}
+          <span class="quran-word text-3xl sm:text-[2.1rem] font-normal px-0.5">${w.ar}</span>
+          ${
+            state.prefs.showGloss
+              ? `<span dir="ltr" class="text-[11px] font-medium text-inkMuted -mt-1 pb-0.5 max-w-[120px] text-center leading-tight">${getMeaning(w)}</span>`
+              : ''
+          }
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="py-4">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-emeraldTint text-emeraldBrand text-xs font-bold tabular-nums">${v.key}</span>
+        <div class="flex items-center gap-1.5">
+          ${
+            opts.allowSave
+              ? `<button type="button" data-save-key="${v.key}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
+                  isSaved
+                    ? 'bg-emeraldTint border-emeraldEdge text-emeraldBrand'
+                    : 'bg-white border-borderSoft hover:border-emeraldBrand text-ink'
+                }">${isSaved ? t().savedVerse : t().saveVerse}</button>`
+              : ''
+          }
+          ${
+            opts.allowRemove
+              ? `<button type="button" data-remove-key="${v.key}" class="px-2.5 py-1 rounded-lg border border-borderSoft hover:border-red-300 hover:text-red-600 text-xs font-semibold text-inkMuted cursor-pointer">${t().removeVerse}</button>`
+              : ''
+          }
+        </div>
+      </div>
+
+      <div dir="rtl" class="flex flex-wrap items-center gap-x-2 gap-y-2.5">
+        ${wordsHtml}
+        <span class="ayah-badge mr-1">${toArabicIndic(ayahNum)}</span>
+      </div>
+
+      ${
+        state.prefs.showTrans
+          ? `<p class="mt-2.5 pl-3 border-l-2 border-emeraldEdge text-xs sm:text-sm text-inkMuted leading-relaxed">${v[state.lang] || v.en}</p>`
+          : ''
+      }
+    </div>
+  `;
+}
+
+function bindVerseCardEvents(container, verses, surahId = null) {
+  container.querySelectorAll('.word-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = verses.find((item) => item.key === btn.dataset.vkey);
+      const idx = Number(btn.dataset.widx);
+      if (v && v.words[idx]) {
+        state.selectedWord = { ...v.words[idx], verseKey: v.key, idx, surahId };
+        renderAll();
+      }
+    });
+  });
+
+  container.querySelectorAll('[data-save-key]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = verses.find((item) => item.key === btn.dataset.saveKey);
+      if (v) toggleSaveVerse(v);
+    });
+  });
+
+  container.querySelectorAll('[data-remove-key]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = state.savedVerses.find((item) => item.key === btn.dataset.removeKey);
+      if (v) toggleSaveVerse(v);
+    });
+  });
+}
+
+function renderShortSurahReader() {
+  const container = document.getElementById('surah-verses-container');
+  const txt = t();
+
+  if (state.loadingSurahId === state.surahId && !state.surahCache[state.surahId]) {
+    container.innerHTML = `<div class="py-14 text-center text-sm font-medium text-inkMuted">${txt.loadingSurah}</div>`;
+    return;
+  }
+
+  if (state.surahErrorId === state.surahId && !state.surahCache[state.surahId]) {
+    container.innerHTML = `
+      <div class="py-12 text-center space-y-3">
+        <p class="text-sm text-inkMuted">${txt.offlineSurahError}</p>
+        <button type="button" onclick="ensureSurahLoaded(${state.surahId}, true)" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white text-xs font-semibold cursor-pointer">${txt.retryBtn}</button>
+      </div>
+    `;
+    return;
+  }
+
+  const verses = state.surahCache[state.surahId] || [];
+  container.innerHTML = verses.map((v) => renderVerseCard(v, { allowSave: true })).join('');
+  bindVerseCardEvents(container, verses, state.surahId);
+}
+
+function renderLookupAndDeck() {
+  const resultsEl = document.getElementById('lookup-results');
+  if (state.lookupResults.length > 0) {
+    resultsEl.innerHTML = state.lookupResults.map((v) => renderVerseCard(v, { allowSave: true })).join('');
+    bindVerseCardEvents(resultsEl, state.lookupResults, null);
+  }
+
+  const deckEl = document.getElementById('saved-deck-container');
+  document.getElementById('saved-count-badge').textContent = `${state.savedVerses.length} ${t().savedAyahs}`;
+  deckEl.innerHTML = state.savedVerses.map((v) => renderVerseCard(v, { allowRemove: true })).join('');
+  bindVerseCardEvents(deckEl, state.savedVerses, null);
+}
+
+function renderInspector() {
+  const panel = document.getElementById('inspector-panel');
+  const w = state.selectedWord;
+  if (!w) return;
+  const txt = t();
+  const st = getStatus(w.ar);
+  const rootInfo = w.root && ROOTS[w.root] ? ROOTS[w.root][state.lang] : null;
+  const pool = getAllStudyPoolWords();
+  const rootMatchesCount = w.root ? pool.filter((item) => item.root === w.root).length : 0;
+  const isPlaying = playingWordKey === `${w.verseKey}:${w.idx}`;
+
+  const statusBtn = (target, label, activeCls) => `
+    <button type="button" data-set="${target}" class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+      st === target ? activeCls : 'bg-white text-inkMuted border-borderSoft hover:bg-surfaceAlt hover:text-ink'
+    }">${label}</button>
+  `;
+
+  panel.innerHTML = `
+    <div class="bg-surfaceAlt/60 border-b border-borderSoft px-5 py-4 text-center">
+      <div class="text-xs font-semibold text-inkMuted">${txt.verseRefLabel}: <strong class="text-emeraldBrand">${w.verseKey || ''}</strong></div>
+      <div dir="rtl" class="font-arabic text-5xl text-ink leading-relaxed mt-1">${w.ar}</div>
+      ${w.tr ? `<div class="text-xs sm:text-sm font-semibold text-goldBrand">${w.tr}</div>` : ''}
+      <div class="text-lg font-bold text-emeraldBrand mt-0.5">${getMeaning(w)}</div>
+      <button type="button" id="btn-play-audio" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-emeraldTint border border-emeraldEdge text-emeraldBrand text-xs font-semibold cursor-pointer">
+        <span>🔊 ${isPlaying ? txt.playing : txt.listen}</span>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-surfaceAlt rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">${txt.rootLabel}</div>
+          <div class="mt-1 font-bold">
+            ${w.root ? `<span dir="rtl" class="font-arabic text-xl text-goldBrand tracking-wide">${w.root}</span>` : `<span class="text-xs text-ink">${txt.particleLabel}</span>`}
+          </div>
+        </div>
+        <div class="bg-surfaceAlt rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">${txt.posLabel}</div>
+          <div class="mt-1 text-xs font-semibold text-ink">${w.pos?.[state.lang] || '—'}</div>
+        </div>
+        ${
+          rootInfo
+            ? `<div class="col-span-2 bg-goldTint border border-goldEdge/80 rounded-xl p-3">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-goldBrand">${txt.coreMeaning}</div>
+                <div class="mt-0.5 text-xs sm:text-sm font-semibold text-ink">${rootInfo}</div>
+              </div>`
+            : ''
+        }
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-2">${txt.morphology}</div>
+        <div dir="rtl" class="flex flex-wrap items-center gap-2">
+          ${(w.morph || [])
+            .map(
+              (seg) => `
+              <div class="inline-flex flex-col items-center px-3 py-1.5 rounded-xl bg-surfaceAlt border border-borderSoft">
+                <span class="font-arabic text-xl font-bold text-emeraldBrand leading-snug">${seg.ar}</span>
+                <span dir="ltr" class="text-[11px] text-inkMuted font-medium">${seg[state.lang] || seg.en}</span>
+              </div>
+            `
+            )
+            .join('<span class="text-inkMuted font-bold text-xs">+</span>')}
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-borderSoft">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-2">${txt.masteryStatus}</div>
+        <div class="flex items-center gap-2">
+          ${statusBtn('new', txt.statusNew, 'bg-slate-200 border-slate-400 text-ink')}
+          ${statusBtn('learning', txt.statusLearning, 'bg-amberTint border-amberBrand text-amberBrand')}
+          ${statusBtn('known', txt.statusKnown, 'bg-emeraldBrand border-emeraldBrand text-white')}
+        </div>
+        ${
+          w.root && rootMatchesCount > 0
+            ? `<button type="button" id="btn-mark-root" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-goldTint hover:bg-amber-100 border border-goldEdge text-goldBrand text-xs font-semibold transition-colors cursor-pointer">${txt.markRootKnown(w.root, rootMatchesCount)}</button>`
+            : ''
+        }
+      </div>
+    </div>
+  `;
+
+  panel.querySelectorAll('[data-set]').forEach((btn) => {
+    btn.addEventListener('click', () => setWordStatus(w.ar, btn.dataset.set));
+  });
+
+  const rootBtn = panel.querySelector('#btn-mark-root');
+  if (rootBtn) rootBtn.addEventListener('click', () => setRootKnown(w.root));
+
+  panel.querySelector('#btn-play-audio').addEventListener('click', () => playWordAudio(w));
+}
+
+function playWordAudio(w) {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+  const key = `${w.verseKey}:${w.idx}`;
+  playingWordKey = key;
+  renderInspector();
+
+  const finish = () => {
+    playingWordKey = null;
+    renderInspector();
+  };
+
+  if (w.audioUrl) {
+    const audio = new Audio(w.audioUrl);
+    activeAudio = audio;
+    audio.onended = finish;
+    audio.onerror = () => {
+      speakFallback(w.ar, finish);
+    };
+    audio.play().catch(() => speakFallback(w.ar, finish));
+  } else {
+    speakFallback(w.ar, finish);
+  }
+}
+
+function speakFallback(arabicText, onDone) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(arabicText);
+    u.lang = 'ar-SA';
+    u.onend = onDone;
+    u.onerror = onDone;
+    window.speechSynthesis.speak(u);
+  } else {
+    onDone();
+  }
+}
+
+/* =========================================================================
+ * 8. ROOT EXPLORER & QUICK QUIZ
+ * ========================================================================= */
+function renderRoots() {
+  const grid = document.getElementById('roots-grid');
+  const query = (document.getElementById('root-search')?.value || '').trim().toLowerCase();
+  const pool = state.rootsScope === 'current' ? getCurrentSurahWords() : getAllStudyPoolWords();
+
+  const rootKeys = [...new Set(pool.map((w) => w.root).filter((r) => r && ROOTS[r]))];
+  const filtered = rootKeys.filter((r) => {
+    if (!query) return true;
+    const info = ROOTS[r];
+    const words = pool.filter((w) => w.root === r);
+    return (
+      r.includes(query) ||
+      info.en.toLowerCase().includes(query) ||
+      info.id.toLowerCase().includes(query) ||
+      words.some((w) => normAr(w.ar).includes(normAr(query)) || getMeaning(w).toLowerCase().includes(query))
+    );
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-inkMuted">${t().noRoots}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((r) => {
+      const info = ROOTS[r];
+      const matches = pool.filter((w) => w.root === r);
+      const uniqueForms = [];
+      const seen = new Set();
+      matches.forEach((m) => {
+        const k = normAr(m.ar);
+        if (!seen.has(k)) {
+          seen.add(k);
+          uniqueForms.push(m);
+        }
+      });
+      const knownCount = uniqueForms.filter((w) => getStatus(w.ar) === 'known').length;
+      const allKnown = knownCount === uniqueForms.length;
+
+      return `
+        <div class="bg-canvas border ${allKnown ? 'border-emeraldEdge bg-emeraldTint/25' : 'border-borderSoft'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span dir="rtl" class="font-arabic text-2xl font-bold text-goldBrand tracking-wide">${r}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                allKnown ? 'bg-emeraldTint text-emeraldBrand border border-emeraldEdge' : 'bg-white text-inkMuted border border-borderSoft'
+              }">${knownCount} / ${uniqueForms.length}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-ink font-medium mt-1.5 leading-snug">${info[state.lang]}</p>
+          </div>
+          <div dir="rtl" class="flex flex-wrap gap-1.5 pt-2 border-t border-borderSoft/70">
+            ${uniqueForms
+              .map((w) => {
+                const st = getStatus(w.ar);
+                const pillCls =
+                  st === 'known'
+                    ? 'bg-emeraldTint border-emeraldEdge text-ink'
+                    : st === 'learning'
+                    ? 'bg-amberTint border-amberEdge text-ink'
+                    : 'bg-white border-borderSoft text-ink hover:border-emeraldBrand';
+                return `
+                  <button type="button" data-jump-vkey="${w.verseKey}" data-jump-idx="${w.idx}" data-jump-surah="${w.surahId || ''}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs cursor-pointer ${pillCls}">
+                    <span class="font-arabic text-lg leading-none">${w.ar}</span>
+                    <span dir="ltr" class="text-[10px] font-semibold text-inkMuted">${w.verseKey}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  grid.querySelectorAll('[data-jump-vkey]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vKey = btn.dataset.jumpVkey;
+      const idx = Number(btn.dataset.jumpIdx);
+      const surahId = btn.dataset.jumpSurah ? Number(btn.dataset.jumpSurah) : null;
+
+      if (surahId) {
+        state.surahId = surahId;
+        persistStorage();
+        ensureSurahLoaded(surahId).then(() => {
+          const v = (state.surahCache[surahId] || []).find((x) => x.key === vKey);
+          if (v && v.words[idx]) state.selectedWord = { ...v.words[idx], verseKey: v.key, idx, surahId };
+          switchTab('surahs');
+        });
+      } else {
+        const v = state.savedVerses.find((x) => x.key === vKey);
+        if (v && v.words[idx]) state.selectedWord = { ...v.words[idx], verseKey: v.key, idx, surahId: null };
+        switchTab('lookup');
+      }
+    });
+  });
+}
+
+function initQuizQuestion() {
+  const pool = state.quizScope === 'current' ? getCurrentSurahWords() : getAllStudyPoolWords();
+  if (!pool.length) return;
+  const unmastered = pool.filter((w) => getStatus(w.ar) !== 'known');
+  const candidates = unmastered.length > 0 ? unmastered : pool;
+  const target = candidates[Math.floor(Math.random() * candidates.length)];
+
+  state.quiz.currentWord = target;
+  state.quiz.answered = false;
+  state.quiz.chosen = null;
+  buildQuizOptions();
+  renderQuiz();
+}
+
+function buildQuizOptions() {
+  const target = state.quiz.currentWord;
+  if (!target) return;
+  const correct = getMeaning(target);
+  const pool = getAllStudyPoolWords();
+  const distractors = [...new Set(pool.map(getMeaning).filter((m) => m && m !== correct && m !== '—'))]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+  state.quiz.options = [correct, ...distractors].sort(() => Math.random() - 0.5);
+}
+
+function renderQuiz() {
+  if (!state.quiz.currentWord) {
+    initQuizQuestion();
+    return;
+  }
+  const txt = t();
+  const target = state.quiz.currentWord;
+  const correct = getMeaning(target);
+  if (!state.quiz.options.includes(correct)) buildQuizOptions();
+
+  document.getElementById('quiz-score').textContent = `${txt.score}: ${state.quiz.score}`;
+  document.getElementById('quiz-ref-pill').textContent = target.verseKey || '';
+  document.getElementById('quiz-arabic').textContent = target.ar;
+  document.getElementById('quiz-translit').textContent = target.tr || '';
+  document.getElementById('quiz-root-badge').innerHTML = target.root
+    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldTint border border-goldEdge text-xs font-semibold text-goldBrand">${txt.rootHint}: <span dir="rtl" class="font-arabic text-base leading-none">${target.root}</span></span>`
+    : '';
+
+  const fb = document.getElementById('quiz-feedback');
+  if (!state.quiz.answered) {
+    fb.textContent = '';
+  } else if (state.quiz.chosen === correct) {
+    fb.className = 'min-h-[24px] text-sm font-bold mt-4 mb-3 text-emeraldBrand';
+    fb.textContent = txt.correctMsg;
+  } else {
+    fb.className = 'min-h-[24px] text-sm font-bold mt-4 mb-3 text-red-700';
+    fb.textContent = `${txt.wrongMsg} ${correct}`;
+  }
+
+  const optBox = document.getElementById('quiz-options');
+  optBox.innerHTML = state.quiz.options
+    .map((opt) => {
+      let cls = 'w-full px-4 py-3.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ';
+      if (!state.quiz.answered) {
+        cls += 'bg-canvas hover:bg-emeraldTint/50 border-borderSoft hover:border-emeraldBrand text-ink';
+      } else if (opt === correct) {
+        cls += 'bg-emeraldTint border-emeraldBrand text-emeraldBrand ring-1 ring-emeraldBrand';
+      } else if (opt === state.quiz.chosen) {
+        cls += 'bg-red-50 border-red-400 text-red-700';
+      } else {
+        cls += 'bg-surfaceAlt/50 border-borderSoft text-inkMuted opacity-60';
+      }
+      return `<button type="button" ${state.quiz.answered ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+    })
+    .join('');
+
+  optBox.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+      state.quiz.chosen = btn.textContent;
+      if (btn.textContent === correct) {
+        state.quiz.score++;
+        setWordStatus(target.ar, 'known');
+      }
+      renderQuiz();
+    });
+  });
+}
+
+/* =========================================================================
+ * 9. AYAH LOOKUP & SAVED DECK HANDLERS (Quran.com API v4)
+ * ========================================================================= */
+async function handleLookup(rawQuery) {
+  const q = rawQuery.trim();
+  if (!q) return;
+
+  const statusEl = document.getElementById('lookup-status');
+  const resultsEl = document.getElementById('lookup-results');
+  statusEl.textContent = t().fetching;
+  resultsEl.innerHTML = '';
+
+  const rangeMatch = q.match(/^(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$/);
+  if (rangeMatch) {
+    const surah = Number(rangeMatch[1]);
+    const start = Number(rangeMatch[2]);
+    let end = rangeMatch[3] ? Number(rangeMatch[3]) : start;
+    if (end < start) end = start;
+    if (end - start >= 10) {
+      end = start + 9;
+      statusEl.textContent = t().rangeCapped;
+    } else {
+      statusEl.textContent = '';
+    }
+
+    const keys = [];
+    for (let a = start; a <= end; a++) keys.push(`${surah}:${a}`);
+
+    try {
+      const verses = await Promise.all(keys.map(fetchSingleVerseByKey));
+      state.lookupResults = verses.filter(Boolean);
+      if (!state.lookupResults.length) {
+        statusEl.textContent = t().notFound;
+        return;
+      }
+      state.selectedWord = { ...state.lookupResults[0].words[0], verseKey: state.lookupResults[0].key, idx: 0, surahId: null };
+      renderAll();
+    } catch (e) {
+      statusEl.textContent = t().notFound;
+    }
+  } else {
+    try {
+      const res = await fetch(`https://api.quran.com/api/v4/search?q=${encodeURIComponent(q)}&size=6&language=${state.lang}`);
+      const data = await res.json();
+      const hits = data?.search?.results || [];
+      statusEl.textContent = hits.length ? '' : t().notFound;
+      resultsEl.innerHTML = hits
+        .map(
+          (hit) => `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emeraldTint text-emeraldBrand text-xs font-bold">${hit.verse_key}</span>
+              <p class="text-xs sm:text-sm text-ink mt-1">${cleanHtml(hit.translations?.[0]?.text || '')}</p>
+            </div>
+            <button type="button" data-load-key="${hit.verse_key}" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-semibold cursor-pointer shrink-0">${t().loadWordByWord}</button>
+          </div>
+        `
+        )
+        .join('');
+
+      resultsEl.querySelectorAll('[data-load-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('lookup-input').value = btn.dataset.loadKey;
+          handleLookup(btn.dataset.loadKey);
+        });
+      });
+    } catch (e) {
+      statusEl.textContent = t().notFound;
+    }
+  }
+}
+
+async function fetchSingleVerseByKey(key) {
+  const [enRes, idRes] = await Promise.all([
+    fetch(`https://api.quran.com/api/v4/verses/by_key/${key}?language=en&words=true&word_fields=text_uthmani&translations=131`),
+    fetch(`https://api.quran.com/api/v4/verses/by_key/${key}?language=id&words=true&word_fields=text_uthmani&translations=33`),
+  ]);
+  if (!enRes.ok) return null;
+  const [enData, idData] = await Promise.all([enRes.json(), idRes.ok ? idRes.json() : Promise.resolve(null)]);
+  return parseApiVersePair(enData.verse, idData?.verse);
+}
+
+function toggleSaveVerse(verseObj) {
+  const idx = state.savedVerses.findIndex((v) => v.key === verseObj.key);
+  if (idx >= 0) state.savedVerses.splice(idx, 1);
+  else state.savedVerses.unshift(verseObj);
+  persistStorage();
+  renderAll();
+}
+
+/* =========================================================================
+ * 10. INTERACTION HANDLERS & INIT
+ * ========================================================================= */
+function setLanguage(newLang) {
+  state.lang = newLang;
+  persistStorage();
+  renderAll();
+  if (state.tab === 'quiz') renderQuiz();
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  const isWorkspace = tab === 'surahs' || tab === 'lookup';
+  document.getElementById('workspace-main').classList.toggle('hidden', !isWorkspace);
+  document.getElementById('view-surahs').classList.toggle('hidden', tab !== 'surahs');
+  document.getElementById('view-lookup').classList.toggle('hidden', tab !== 'lookup');
+  document.getElementById('view-roots').classList.toggle('hidden', tab !== 'roots');
+  document.getElementById('view-quiz').classList.toggle('hidden', tab !== 'quiz');
+
+  if (tab === 'lookup' && (!state.selectedWord || state.selectedWord.surahId !== null)) {
+    const firstSaved = state.savedVerses[0];
+    if (firstSaved?.words[0]) {
+      state.selectedWord = { ...firstSaved.words[0], verseKey: firstSaved.key, idx: 0, surahId: null };
+    }
+  } else if (tab === 'surahs') {
+    selectFirstWordOfSurah(state.surahId);
+  }
+
+  renderAll();
+  if (tab === 'quiz') initQuizQuestion();
+}
+
+function stepSurah(delta) {
+  const idx = SURAH_LIST.findIndex((s) => s.id === state.surahId);
+  const next = SURAH_LIST[idx + delta];
+  if (next) {
+    state.surahId = next.id;
+    state.selectedWord = null;
+    persistStorage();
+    ensureSurahLoaded(next.id);
+  }
+}
+
+function setWordStatus(ar, status) {
+  const key = normAr(ar);
+  if (status === 'new') delete state.mastery[key];
+  else state.mastery[key] = status;
+  persistStorage();
+  renderAll();
+}
+
+function setRootKnown(root) {
+  const pool = getAllStudyPoolWords();
+  const matches = pool.filter((w) => w.root === root);
+  matches.forEach((w) => {
+    state.mastery[normAr(w.ar)] = 'known';
+  });
+  persistStorage();
+  renderAll();
+  showToast(t().toastRoot(root, matches.length));
+}
+
+function setRootsScope(scope) {
+  state.rootsScope = scope;
+  renderHeaderAndLabels();
+  renderRoots();
+}
+
+function setQuizScope(scope) {
+  state.quizScope = scope;
+  renderHeaderAndLabels();
+  initQuizQuestion();
+}
+
+function openResetModal() {
+  document.getElementById('reset-modal').classList.remove('hidden');
+}
+function closeResetModal() {
+  document.getElementById('reset-modal').classList.add('hidden');
+}
+function confirmReset() {
+  state.mastery = {};
+  state.quiz.score = 0;
+  persistStorage();
+  closeResetModal();
+  renderAll();
+  if (state.tab === 'quiz') initQuizQuestion();
+  showToast(t().toastReset);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-inner').textContent = msg;
+  toast.classList.remove('opacity-0', 'translate-y-2');
+  toast.classList.add('opacity-100', 'translate-y-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-2');
+    toast.classList.remove('opacity-100', 'translate-y-0');
+  }, 2400);
+}
+
+function renderAll() {
+  renderHeaderAndLabels();
+  renderDashboard();
+  renderShortSurahReader();
+  renderLookupAndDeck();
+  renderInspector();
+  if (state.tab === 'roots') renderRoots();
+}
+
+// Event Listeners
+document.getElementById('surah-select').addEventListener('change', (e) => {
+  state.surahId = Number(e.target.value);
+  state.selectedWord = null;
+  persistStorage();
+  ensureSurahLoaded(state.surahId);
+});
+
+document.querySelectorAll('.gloss-toggle').forEach((chk) => {
+  chk.addEventListener('change', (e) => {
+    state.prefs.showGloss = e.target.checked;
+    persistStorage();
+    renderAll();
+  });
+});
+
+document.querySelectorAll('.trans-toggle').forEach((chk) => {
+  chk.addEventListener('change', (e) => {
+    state.prefs.showTrans = e.target.checked;
+    persistStorage();
+    renderAll();
+  });
+});
+
+document.getElementById('lookup-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  handleLookup(document.getElementById('lookup-input').value);
+});
+
+document.querySelectorAll('.preset-chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    document.getElementById('lookup-input').value = chip.dataset.ref;
+    handleLookup(chip.dataset.ref);
+  });
+});
+
+document.getElementById('root-search').addEventListener('input', renderRoots);
+document.getElementById('quiz-next').addEventListener('click', initQuizQuestion);
+
+// Boot
+window.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  selectFirstWordOfSurah(state.surahId);
+  renderAll();
+  ensureSurahLoaded(state.surahId);
+});
+</script>
+</body>
+</html>
