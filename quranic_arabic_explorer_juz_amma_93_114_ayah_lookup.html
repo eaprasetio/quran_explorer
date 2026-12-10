@@ -49,27 +49,43 @@
     }
     .quran-word {
       font-family: 'Amiri', serif;
-      line-height: 1.85;
+      font-size: 2rem;
+      line-height: 1.9;
+      padding: 6px 4px;
+      display: inline-block;
+      overflow: visible;
     }
     .ayah-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.1rem;
-      height: 2.1rem;
+      width: 2.25rem;
+      height: 2.25rem;
       border-radius: 9999px;
       border: 1.5px solid #99d5cc;
       background: #e6f4f1;
       color: #0f766e;
       font-family: 'Amiri', serif;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 700;
       flex-shrink: 0;
     }
     .word-chip {
-      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+      min-width: 78px;
+      min-height: 92px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      overflow: visible;
+      justify-content: center;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, padding 140ms ease, transform 100ms ease;
     }
-    .word-chip:active { transform: scale(0.97); }
+    .word-chip.selected-word-box {
+      border: 2px solid #0f766e;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.16);
+      overflow: visible;
+    }
+    .word-chip:active { transform: scale(0.98); }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -280,7 +296,7 @@
         </div>
         <div class="p-6 sm:p-8 text-center">
           <div id="quiz-ref-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surfaceAlt border border-borderSoft text-xs font-semibold text-inkMuted mb-3"></div>
-          <div id="quiz-arabic" dir="rtl" class="font-arabic text-5xl sm:text-6xl text-ink leading-relaxed my-1"></div>
+          <div id="quiz-arabic" dir="rtl" class="font-arabic text-5xl sm:text-6xl text-ink leading-[1.95] py-3 my-1 overflow-visible"></div>
           <div id="quiz-translit" class="text-sm font-semibold text-inkMuted"></div>
           <div id="quiz-root-badge" class="mt-2.5 mb-5"></div>
           <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left"></div>
@@ -734,31 +750,31 @@ function normAr(str) {
 const LEXICON = {
   // Al-Fatihah (1)
   'بسم': { r: 'س م و', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/with', 'dengan'], ['اسْمِ', 'name', 'nama']] },
-  'الله': { r: 'أ ل ه', pos: ['Proper Noun', 'Isim Alam'], m: [['اللَّهِ', 'Allah', 'Allah']] },
-  'لله': { r: 'أ ل ه', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['لِـ', 'for', 'bagi'], ['اللَّهِ', 'Allah', 'Allah']] },
-  'بالله': { r: 'أ ل ه', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by/in', 'dengan'], ['اللَّهِ', 'Allah', 'Allah']] },
+  'الله': { r: 'أ ل ه', pos: ['Proper Noun', 'Isim Alam'], m: [['اللَّهِ', 'Allah', 'Allah']] },
+  'لله': { r: 'أ ل ه', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['لِـ', 'for', 'bagi'], ['اللَّهِ', 'Allah', 'Allah']] },
+  'بالله': { r: 'أ ل ه', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by/in', 'dengan'], ['اللَّهِ', 'Allah', 'Allah']] },
   'الرحمن': { r: 'ر ح م', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['الـ', 'The', 'Yang'], ['رَحْمَٰنِ', 'Entirely Merciful', 'Maha Pengasih']] },
   'الرحيم': { r: 'ر ح م', pos: ['Permanent Adjective', 'Sifat Musyabbahah'], m: [['الـ', 'The', 'Yang'], ['رَحِيمِ', 'Especially Merciful', 'Maha Penyayang']] },
   'الحمد': { r: 'ح م د', pos: ['Noun', 'Isim'], m: [['الْـ', 'All/The', 'Segala'], ['حَمْدُ', 'praise', 'puji']] },
   'بحمد': { r: 'ح م د', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'with', 'dengan'], ['حَمْدِ', 'praise', 'memuji']] },
-  'رب': { r: 'ر ب ب', pos: ['Noun', 'Isim'], m: [['رَبِّ', 'Lord, Sustainer', 'Tuhan, Pemelihara']] },
-  'ربك': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['كَ', 'your', 'mu']] },
-  'لربك': { r: 'ر ب ب', pos: ['Prep + Noun + Pron', 'Jar + Isim + Dhamir'], m: [['لِـ', 'to/for', 'karena'], ['رَبِّ', 'Lord', 'Tuhan'], ['كَ', 'your', 'mu']] },
-  'برب': { r: 'ر ب ب', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/with', 'kepada'], ['رَبِّ', 'Lord', 'Tuhan']] },
-  'ربهم': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['هِمْ', 'their', 'mereka']] },
-  'ربه': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['هِ', 'his', 'Nya']] },
+  'رب': { r: 'ر ب ب', pos: ['Noun', 'Isim'], m: [['رَبِّ', 'Lord, Sustainer', 'Tuhan, Pemelihara']] },
+  'ربك': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['كَ', 'your', 'mu']] },
+  'لربك': { r: 'ر ب ب', pos: ['Prep + Noun + Pron', 'Jar + Isim + Dhamir'], m: [['لِـ', 'to/for', 'karena'], ['رَبِّ', 'Lord', 'Tuhan'], ['كَ', 'your', 'mu']] },
+  'برب': { r: 'ر ب ب', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/with', 'kepada'], ['رَبِّ', 'Lord', 'Tuhan']] },
+  'ربهم': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['هِمْ', 'their', 'mereka']] },
+  'ربه': { r: 'ر ب ب', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['رَبِّ', 'Lord', 'Tuhan'], ['هِ', 'his', 'Nya']] },
   'العالمين': { r: 'ع ل م', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْـ', 'the', 'seluruh'], ['عَالَمِينَ', 'worlds', 'alam']] },
   'مالك': { r: 'م ل ك', pos: ['Active Participle', 'Isim Fa\'il'], m: [['مَالِكِ', 'Master/Owner', 'Pemilik']] },
   'ملك': { r: 'م ل ك', pos: ['Noun', 'Isim'], m: [['مَلِكِ', 'King/Sovereign', 'Raja']] },
   'يوم': { r: 'ي و م', pos: ['Noun', 'Isim'], m: [['يَوْمِ', 'Day', 'Hari']] },
   'يومئذ': { r: 'ي و م', pos: ['Noun + Adverb', 'Isim + Zharaf'], m: [['يَوْمَ', 'Day', 'Pada hari'], ['ئِذٍ', 'that', 'itu']] },
-  'الدين': { r: 'د ي ن', pos: ['Noun', 'Isim'], m: [['الـ', 'the', 'hari'], ['دِّينِ', 'Recompense/Religion', 'Pembalasan/Agama']] },
-  'بالدين': { r: 'د ي ن', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/about', 'terhadap'], ['الدِّينِ', 'Judgment/Religion', 'Hari Pembalasan']] },
+  'الدين': { r: 'د ي ن', pos: ['Noun', 'Isim'], m: [['الـ', 'the', 'hari'], ['دِّينِ', 'Recompense/Religion', 'Pembalasan/Agama']] },
+  'بالدين': { r: 'د ي ن', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/about', 'terhadap'], ['الدِّينِ', 'Judgment/Religion', 'Hari Pembalasan']] },
   'دين': { r: 'د ي ن', pos: ['Noun', 'Isim'], m: [['دِينِ', 'religion', 'agama']] },
   'دينكم': { r: 'د ي ن', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['دِينُ', 'religion', 'agama'], ['كُمْ', 'your', 'kalian']] },
   'ديني': { r: 'د ي ن', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['دِينِ', 'religion', 'agama'], ['ي', 'my', 'ku']] },
-  'اياك': { r: null, pos: ['Detached Pronoun', 'Dhamir Munfashil'], m: [['إِيَّا', 'alone', 'hanya kepada'], ['كَ', 'You', 'Engkau']] },
-  'واياك': { r: null, pos: ['Conj + Pronoun', 'Athaf + Dhamir'], m: [['وَ', 'and', 'dan'], ['إِيَّاكَ', 'You alone', 'hanya kepada-Mu']] },
+  'اياك': { r: null, pos: ['Detached Pronoun', 'Dhamir Munfashil'], m: [['إِيَّا', 'alone', 'hanya kepada'], ['كَ', 'You', 'Engkau']] },
+  'واياك': { r: null, pos: ['Conj + Pronoun', 'Athaf + Dhamir'], m: [['وَ', 'and', 'dan'], ['إِيَّاكَ', 'You alone', 'hanya kepada-Mu']] },
   'نعبد': { r: 'ع ب د', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['نَـ', 'we', 'kami'], ['عْبُدُ', 'worship', 'menyembah']] },
   'اعبد': { r: 'ع ب د', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['أَ', 'I', 'aku'], ['عْبُدُ', 'worship', 'menyembah']] },
   'تعبدون': { r: 'ع ب د', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَـ', 'you', 'kamu'], ['عْبُدُونَ', 'worship', 'sembah']] },
@@ -770,26 +786,26 @@ const LEXICON = {
   'نستعين': { r: 'ع و ن', pos: ['Present Verb (Form X)', 'Fi\'il Mudhari\''], m: [['نَسْتَـ', 'we seek', 'kami memohon'], ['عِينُ', 'help', 'pertolongan']] },
   'اهدنا': { r: 'ه د ي', pos: ['Imperative Verb + Pron', 'Fi\'il Amr + Dhamir'], m: [['اهْدِ', 'Guide!', 'Tunjukilah'], ['نَا', 'us', 'kami']] },
   'هدي': { r: 'ه د ي', pos: ['Noun / Verb', 'Isim / Fi\'il'], m: [['هُدًى', 'guidance', 'petunjuk']] },
-  'الصراط': { r: 'ص ر ط', pos: ['Noun', 'Isim'], m: [['الـ', 'the', 'itu'], ['صِّرَاطَ', 'path', 'jalan']] },
+  'الصراط': { r: 'ص ر ط', pos: ['Noun', 'Isim'], m: [['الـ', 'the', 'itu'], ['صِّرَاطَ', 'path', 'jalan']] },
   'صراط': { r: 'ص ر ط', pos: ['Noun', 'Isim'], m: [['صِرَاطَ', 'path', 'jalan']] },
   'المستقيم': { r: 'ق و م', pos: ['Active Participle', 'Isim Fa\'il'], m: [['الْـ', 'the', 'yang'], ['مُسْتَقِيمَ', 'straight', 'lurus']] },
   'تقويم': { r: 'ق و م', pos: ['Verbal Noun', 'Mashdar'], m: [['تَقْوِيمٍ', 'form/stature', 'bentuk']] },
-  'القيمه': { r: 'ق و م', pos: ['Adjective', 'Sifat'], m: [['الْقَيِّمَةِ', 'upright/correct', 'yang lurus']] },
+  'القيمه': { r: 'ق و م', pos: ['Adjective', 'Sifat'], m: [['الْقَيِّمَةِ', 'upright/correct', 'yang lurus']] },
   'يقيموا': { r: 'ق و م', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُقِيمُوا', 'establish', 'mendirikan']] },
   'انعمت': { r: 'ن ع م', pos: ['Past Verb (Form IV)', 'Fi\'il Madhi'], m: [['أَنْعَمْ', 'bestowed favor', 'memberi nikmat'], ['تَ', 'You', 'Engkau']] },
-  'النعيم': { r: 'ن ع م', pos: ['Noun', 'Isim'], m: [['النَّعِيمِ', 'bliss/delight', 'kenikmatan']] },
+  'النعيم': { r: 'ن ع م', pos: ['Noun', 'Isim'], m: [['النَّعِيمِ', 'bliss/delight', 'kenikmatan']] },
   'غير': { r: 'غ ي ر', pos: ['Noun', 'Isim'], m: [['غَيْرِ', 'other than / not', 'bukan / selain']] },
   'المغضوب': { r: 'غ ض ب', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['الْمَغْضُوبِ', 'angered upon', 'yang dimurkai']] },
-  'الضالين': { r: 'ض ل ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['الضَّالِّينَ', 'astray', 'yang sesat']] },
-  'ضالا': { r: 'ض ل ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['ضَالًّا', 'lost/unaware', 'bingung/sesat']] },
+  'الضالين': { r: 'ض ل ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['الضَّالِّينَ', 'astray', 'yang sesat']] },
+  'ضالا': { r: 'ض ل ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['ضَالًّا', 'lost/unaware', 'bingung/sesat']] },
   'تضليل': { r: 'ض ل ل', pos: ['Verbal Noun', 'Mashdar'], m: [['تَضْلِيلٍ', 'astray/ruin', 'sia-sia']] },
 
   // Ad-Duha (93)
-  'والضحي': { r: 'ض ح و', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['الضُّحَىٰ', 'morning brightness', 'waktu dhuha']] },
-  'والليل': { r: 'ل ي ل', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['اللَّيْلِ', 'the night', 'malam']] },
+  'والضحي': { r: 'ض ح و', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['الضُّحَىٰ', 'morning brightness', 'waktu dhuha']] },
+  'والليل': { r: 'ل ي ل', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['اللَّيْلِ', 'the night', 'malam']] },
   'ليله': { r: 'ل ي ل', pos: ['Noun', 'Isim'], m: [['لَيْلَةِ', 'Night', 'Malam']] },
   'سجي': { r: 'س ج و', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['سَجَىٰ', 'covers with stillness', 'telah sunyi/gelap']] },
-  'ودعك': { r: 'و د ع', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['وَدَّعَ', 'forsaken', 'meninggalkan'], ['كَ', 'you', 'mu']] },
+  'ودعك': { r: 'و د ع', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['وَدَّعَ', 'forsaken', 'meninggalkan'], ['كَ', 'you', 'mu']] },
   'قلي': { r: 'ق ل ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['قَلَىٰ', 'detested/displeased', 'membenci']] },
   'وللاخره': { r: 'أ خ ر', pos: ['Conj + Prep + Noun', 'Athaf + Jar + Isim'], m: [['وَ', 'and', 'dan'], ['لَلْآخِرَةُ', 'surely the Hereafter', 'sungguh akhirat']] },
   'خير': { r: 'خ ي ر', pos: ['Comparative Noun', 'Isim Tafdhil'], m: [['خَيْرٌ', 'better', 'lebih baik']] },
@@ -813,18 +829,18 @@ const LEXICON = {
   'فاغني': { r: 'غ ن ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['فَـ', 'so', 'lalu'], ['أَغْنَىٰ', 'enriched', 'mencukupkan']] },
   'استغني': { r: 'غ ن ي', pos: ['Past Verb (Form X)', 'Fi\'il Madhi'], m: [['اسْتَغْنَىٰ', 'sees himself self-sufficient', 'merasa serba cukup']] },
   'تقهر': { r: 'ق ه ر', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَقْهَرْ', 'oppress/humiliate', 'berlaku sewenang-wenang']] },
-  'السائل': { r: 'س أ ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['السَّائِلَ', 'the petitioner/asker', 'orang yang meminta']] },
+  'السائل': { r: 'س أ ل', pos: ['Active Participle', 'Isim Fa\'il'], m: [['السَّائِلَ', 'the petitioner/asker', 'orang yang meminta']] },
   'تنهر': { r: 'ن ه ر', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَنْهَرْ', 'repulse/scold', 'menghardik']] },
   'الانهار': { r: 'ن ه ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْأَنْهَارُ', 'the rivers', 'sungai-sungai']] },
   'بنعمه': { r: 'ن ع م', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'about', 'terhadap'], ['نِعْمَةِ', 'favor/blessing', 'nikmat']] },
-  'فحدث': { r: 'ح د ث', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['حَدِّثْ', 'proclaim/speak of', 'nyatakanlah']] },
-  'تحدث': { r: 'ح د ث', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تُحَدِّثُ', 'will report', 'menceritakan']] },
+  'فحدث': { r: 'ح د ث', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['حَدِّثْ', 'proclaim/speak of', 'nyatakanlah']] },
+  'تحدث': { r: 'ح د ث', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تُحَدِّثُ', 'will report', 'menceritakan']] },
 
   // Ash-Sharh (94)
   'نشرح': { r: 'ش ر ح', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['نَشْرَحْ', 'We expanded', 'Kami melapangkan']] },
   'صدرك': { r: 'ص د ر', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['صَدْرَ', 'breast/chest', 'dada'], ['كَ', 'your', 'mu']] },
   'صدور': { r: 'ص د ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['صُدُورِ', 'breasts/hearts', 'dada']] },
-  'الصدور': { r: 'ص د ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الصُّدُورِ', 'the breasts', 'dada']] },
+  'الصدور': { r: 'ص د ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الصُّدُورِ', 'the breasts', 'dada']] },
   'ووضعنا': { r: 'و ض ع', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['وَضَعْ', 'removed', 'menghilangkan'], ['نَا', 'We', 'Kami']] },
   'وزرك': { r: 'و ز ر', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['وِزْرَ', 'burden', 'beban'], ['كَ', 'your', 'mu']] },
   'انقض': { r: 'ن ق ض', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَنْقَضَ', 'weighed down', 'memberatkan']] },
@@ -838,8 +854,8 @@ const LEXICON = {
   'فارغب': { r: 'ر غ ب', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['ارْغَبْ', 'turn with longing', 'berharaplah']] },
 
   // At-Tin (95)
-  'والتين': { r: 'ت ي ن', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['التِّينِ', 'the fig', 'buah tin']] },
-  'والزيتون': { r: 'ز ي ت', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الزَّيْتُونِ', 'the olive', 'buah zaitun']] },
+  'والتين': { r: 'ت ي ن', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['التِّينِ', 'the fig', 'buah tin']] },
+  'والزيتون': { r: 'ز ي ت', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الزَّيْتُونِ', 'the olive', 'buah zaitun']] },
   'وطور': { r: 'ط و ر', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['طُورِ', 'Mount', 'Gunung']] },
   'سينين': { r: null, pos: ['Proper Noun', 'Isim Alam'], m: [['سِينِينَ', 'Sinai', 'Sinai']] },
   'البلد': { r: 'ب ل د', pos: ['Noun', 'Isim'], m: [['الْبَلَدِ', 'the city', 'negeri']] },
@@ -855,12 +871,12 @@ const LEXICON = {
   'وعملوا': { r: 'ع م ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['عَمِلُ', 'did/worked', 'mengerjakan'], ['وا', 'they', 'mereka']] },
   'عمل': { r: 'ع م ل', pos: ['Noun', 'Isim'], m: [['عَمَلٍ', 'deed', 'amal']] },
   'يعمل': { r: 'ع م ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَعْمَلْ', 'does', 'mengerjakan']] },
-  'الصالحات': { r: 'ص ل ح', pos: ['Plural Noun', 'Isim Jamak'], m: [['الصَّالِحَاتِ', 'righteous deeds', 'amal saleh']] },
+  'الصالحات': { r: 'ص ل ح', pos: ['Plural Noun', 'Isim Jamak'], m: [['الصَّالِحَاتِ', 'righteous deeds', 'amal saleh']] },
   'اجر': { r: 'أ ج ر', pos: ['Noun', 'Isim'], m: [['أَجْرٌ', 'reward', 'pahala']] },
   'ممنون': { r: 'م ن ن', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مَمْنُونٍ', 'cut off/diminished', 'terputus']] },
-  'يكذبك': { r: 'ك ذ ب', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يُكَذِّبُ', 'causes to deny', 'mendustakan'], ['كَ', 'you', 'mu']] },
-  'كذب': { r: 'ك ذ ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['كَذَّبَ', 'denied', 'mendustakan']] },
-  'يكذب': { r: 'ك ذ ب', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُكَذِّبُ', 'denies', 'mendustakan']] },
+  'يكذبك': { r: 'ك ذ ب', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يُكَذِّبُ', 'causes to deny', 'mendustakan'], ['كَ', 'you', 'mu']] },
+  'كذب': { r: 'ك ذ ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['كَذَّبَ', 'denied', 'mendustakan']] },
+  'يكذب': { r: 'ك ذ ب', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُكَذِّبُ', 'denies', 'mendustakan']] },
   'كاذبه': { r: 'ك ذ ب', pos: ['Active Participle', 'Isim Fa\'il'], m: [['كَاذِبَةٍ', 'lying/sinful', 'yang berdusta']] },
   'باحكم': { r: 'ح ك م', pos: ['Prep + Superlative', 'Jar + Isim Tafdhil'], m: [['بِـ', 'indeed', 'bukankah'], ['أَحْكَمِ', 'Most Just/Wisest', 'paling adil']] },
   'الحاكمين': { r: 'ح ك م', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['الْحَاكِمِينَ', 'the judges', 'para hakim']] },
@@ -869,7 +885,7 @@ const LEXICON = {
   'اقرا': { r: 'ق ر أ', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['اقْرَأْ', 'Read / Recite!', 'Bacalah!']] },
   'علق': { r: 'ع ل ق', pos: ['Noun', 'Isim'], m: [['عَلَقٍ', 'a clinging clot', 'segumpal darah']] },
   'الاكرم': { r: 'ك ر م', pos: ['Superlative Adjective', 'Isim Tafdhil'], m: [['الْأَكْرَمُ', 'the Most Generous', 'Yang Maha Pemurah']] },
-  'علم': { r: 'ع ل م', pos: ['Past Verb (Form II)', 'Fi\'il Madhi'], m: [['عَلَّمَ', 'taught', 'mengajarkan']] },
+  'علم': { r: 'ع ل م', pos: ['Past Verb (Form II)', 'Fi\'il Madhi'], m: [['عَلَّمَ', 'taught', 'mengajarkan']] },
   'بالقلم': { r: 'ق ل م', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by/with', 'dengan'], ['الْقَلَمِ', 'the pen', 'pena']] },
   'يعلم': { r: 'ع ل م', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَعْلَمْ', 'know', 'mengetahui']] },
   'ليطغي': { r: 'ط غ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَـ', 'surely', 'benar-benar'], ['يَطْغَىٰ', 'transgresses', 'melampaui batas']] },
@@ -877,22 +893,22 @@ const LEXICON = {
   'ارايت': { r: 'ر أ ي', pos: ['Interrogative + Verb', 'Istifham + Fi\'il'], m: [['أَ', 'Have', 'Bagaimana'], ['رَأَيْتَ', 'you seen', 'pendapatmu']] },
   'ورايت': { r: 'ر أ ي', pos: ['Conj + Past Verb', 'Athaf + Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['رَأَيْتَ', 'you see', 'engkau melihat']] },
   'ير': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَرَ', 'sees', 'melihat']] },
-  'الرجعي': { r: 'ر ج ع', pos: ['Verbal Noun', 'Mashdar'], m: [['الرُّجْعَىٰ', 'the return', 'tempat kembali']] },
+  'الرجعي': { r: 'ر ج ع', pos: ['Verbal Noun', 'Mashdar'], m: [['الرُّجْعَىٰ', 'the return', 'tempat kembali']] },
   'ينهي': { r: 'ن ه ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَنْهَىٰ', 'forbids/prevents', 'melarang']] },
-  'صلي': { r: 'ص ل و', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['صَلَّىٰ', 'he prays', 'dia sholat']] },
-  'فصل': { r: 'ص ل و', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['صَلِّ', 'pray!', 'sholatlah']] },
+  'صلي': { r: 'ص ل و', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['صَلَّىٰ', 'he prays', 'dia sholat']] },
+  'فصل': { r: 'ص ل و', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'so', 'maka'], ['صَلِّ', 'pray!', 'sholatlah']] },
   'صلاتهم': { r: 'ص ل و', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['صَلَاتِ', 'prayer', 'sholat'], ['هِمْ', 'their', 'mereka']] },
-  'للمصلين': { r: 'ص ل و', pos: ['Prep + Participle', 'Jar + Isim Fa\'il'], m: [['لِـ', 'for', 'bagi'], ['لْمُصَلِّينَ', 'those who pray', 'orang yang sholat']] },
-  'بالتقوي': { r: 'ت ق و', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'for', 'kepada'], ['التَّقْوَىٰ', 'righteousness', 'ketakwaan']] },
-  'وتولي': { r: 'ت و ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['تَوَلَّىٰ', 'turned away', 'berpaling']] },
+  'للمصلين': { r: 'ص ل و', pos: ['Prep + Participle', 'Jar + Isim Fa\'il'], m: [['لِـ', 'for', 'bagi'], ['لْمُصَلِّينَ', 'those who pray', 'orang yang sholat']] },
+  'بالتقوي': { r: 'ت ق و', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'for', 'kepada'], ['التَّقْوَىٰ', 'righteousness', 'ketakwaan']] },
+  'وتولي': { r: 'ت و ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['تَوَلَّىٰ', 'turned away', 'berpaling']] },
   'لنسفعا': { r: 'س ف ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَـ', 'surely', 'sungguh'], ['نَسْفَعًا', 'We will drag', 'Kami akan menarik']] },
-  'بالناصيه': { r: 'ن ص ي', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by', 'pada'], ['النَّاصِيَةِ', 'the forelock', 'ubun-ubun']] },
+  'بالناصيه': { r: 'ن ص ي', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by', 'pada'], ['النَّاصِيَةِ', 'the forelock', 'ubun-ubun']] },
   'ناصيه': { r: 'ن ص ي', pos: ['Noun', 'Isim'], m: [['نَاصِيَةٍ', 'a forelock', 'ubun-ubun']] },
   'خاطئه': { r: 'خ ط أ', pos: ['Active Participle', 'Isim Fa\'il'], m: [['خَاطِئَةٍ', 'sinful/erring', 'yang durhaka']] },
   'فليدع': { r: 'د ع و', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَلْيَدْعُ', 'let him call', 'biarlah dia memanggil']] },
   'ناديه': { r: 'ن د و', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['نَادِيَ', 'associates/council', 'golongan'], ['هُ', 'his', 'nya']] },
   'سندع': { r: 'د ع و', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['سَـ', 'We will', 'Kami akan'], ['نَدْعُ', 'call', 'memanggil']] },
-  'الزبانيه': { r: 'ز ب ن', pos: ['Plural Noun', 'Isim Jamak'], m: [['الزَّبَانِيَةَ', 'angels of Hell', 'malaikat Zabaniyah']] },
+  'الزبانيه': { r: 'ز ب ن', pos: ['Plural Noun', 'Isim Jamak'], m: [['الزَّبَانِيَةَ', 'angels of Hell', 'malaikat Zabaniyah']] },
   'تطعه': { r: 'ط و ع', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['تُطِعْ', 'obey', 'turuti'], ['هُ', 'him', 'dia']] },
   'واسجد': { r: 'س ج د', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['وَ', 'and', 'dan'], ['اسْجُدْ', 'prostrate!', 'sujudlah']] },
   'واقترب': { r: 'ق ر ب', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['وَ', 'and', 'dan'], ['اقْتَرِبْ', 'draw near!', 'dekatkanlah diri']] },
@@ -903,9 +919,9 @@ const LEXICON = {
   'ادراك': { r: 'د ر ي', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَدْرَا', 'can make know', 'memberitahukan'], ['كَ', 'you', 'mu']] },
   'الف': { r: 'أ ل ف', pos: ['Number Noun', 'Isim Adad'], m: [['أَلْفِ', 'a thousand', 'seribu']] },
   'شهر': { r: 'ش ه ر', pos: ['Noun', 'Isim'], m: [['شَهْرٍ', 'months', 'bulan']] },
-  'تنزل': { r: 'ن ز ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَنَزَّلُ', 'descend', 'turun']] },
+  'تنزل': { r: 'ن ز ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَنَزَّلُ', 'descend', 'turun']] },
   'الملائكه': { r: 'م ل أ', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْمَلَائِكَةُ', 'the angels', 'para malaikat']] },
-  'والروح': { r: 'ر و ح', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الرُّوحُ', 'the Spirit (Jibril)', 'Ruh (Jibril)']] },
+  'والروح': { r: 'ر و ح', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الرُّوحُ', 'the Spirit (Jibril)', 'Ruh (Jibril)']] },
   'باذن': { r: 'أ ذ ن', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'by', 'dengan'], ['إِذْنِ', 'permission', 'izin']] },
   'امر': { r: 'أ م ر', pos: ['Noun', 'Isim'], m: [['أَمْرٍ', 'matter/command', 'urusan']] },
   'سلام': { r: 'س ل م', pos: ['Noun', 'Isim'], m: [['سَلَامٌ', 'Peace', 'Sejahtera']] },
@@ -918,31 +934,31 @@ const LEXICON = {
   'اهل': { r: 'أ ه ل', pos: ['Noun', 'Isim'], m: [['أَهْلِ', 'People', 'Ahli']] },
   'الكتاب': { r: 'ك ت ب', pos: ['Noun', 'Isim'], m: [['الْكِتَابِ', 'the Scripture', 'Kitab']] },
   'والمشركين': { r: 'ش ر ك', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['الْمُشْرِكِينَ', 'polytheists', 'orang musyrik']] },
-  'منفكين': { r: 'ف ك ك', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['مُنْفَكِّينَ', 'ceasing/desisting', 'meninggalkan']] },
+  'منفكين': { r: 'ف ك ك', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['مُنْفَكِّينَ', 'ceasing/desisting', 'meninggalkan']] },
   'تاتيهم': { r: 'أ ت ي', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['تَأْتِيَ', 'comes', 'datang'], ['هِمُ', 'to them', 'kepada mereka']] },
-  'البينه': { r: 'ب ي ن', pos: ['Noun', 'Isim'], m: [['الْبَيِّنَةُ', 'clear proof', 'bukti nyata']] },
+  'البينه': { r: 'ب ي ن', pos: ['Noun', 'Isim'], m: [['الْبَيِّنَةُ', 'clear proof', 'bukti nyata']] },
   'رسول': { r: 'ر س ل', pos: ['Noun', 'Isim'], m: [['رَسُولٌ', 'a Messenger', 'seorang Rasul']] },
   'يتلو': { r: 'ت ل و', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَتْلُو', 'reciting', 'membacakan']] },
   'صحفا': { r: 'ص ح ف', pos: ['Plural Noun', 'Isim Jamak'], m: [['صُحُفًا', 'scriptures/scrolls', 'lembaran suci']] },
-  'مطهره': { r: 'ط ه ر', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُطَهَّرَةً', 'purified', 'yang disucikan']] },
+  'مطهره': { r: 'ط ه ر', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُطَهَّرَةً', 'purified', 'yang disucikan']] },
   'كتب': { r: 'ك ت ب', pos: ['Plural Noun', 'Isim Jamak'], m: [['كُتُبٌ', 'writings/laws', 'kitab-kitab']] },
-  'تفرق': { r: 'ف ر ق', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['تَفَرَّقَ', 'became divided', 'berpecah belah']] },
+  'تفرق': { r: 'ف ر ق', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['تَفَرَّقَ', 'became divided', 'berpecah belah']] },
   'اوتوا': { r: 'أ ت ي', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['أُوتُوا', 'were given', 'diberi']] },
   'جاءتهم': { r: 'ج ي أ', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['جَاءَتْ', 'came', 'datang'], ['هُمُ', 'to them', 'kepada mereka']] },
   'جاء': { r: 'ج ي أ', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['جَاءَ', 'came', 'telah datang']] },
   'امروا': { r: 'أ م ر', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['أُمِرُوا', 'they were commanded', 'mereka diperintah']] },
   'مخلصين': { r: 'خ ل ص', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['مُخْلِصِينَ', 'being sincere', 'mengikhlaskan']] },
   'حنفاء': { r: 'ح ن ف', pos: ['Plural Adjective', 'Sifat Jamak'], m: [['حُنَفَاءَ', 'upright in faith', 'lurus']] },
-  'الصلاه': { r: 'ص ل و', pos: ['Noun', 'Isim'], m: [['الصَّلَاةَ', 'the prayer', 'sholat']] },
+  'الصلاه': { r: 'ص ل و', pos: ['Noun', 'Isim'], m: [['الصَّلَاةَ', 'the prayer', 'sholat']] },
   'ويؤتوا': { r: 'أ ت ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُؤْتُوا', 'give', 'menunaikan']] },
-  'الزكاه': { r: 'ز ك و', pos: ['Noun', 'Isim'], m: [['الزَّكَاةَ', 'zakah', 'zakat']] },
+  'الزكاه': { r: 'ز ك و', pos: ['Noun', 'Isim'], m: [['الزَّكَاةَ', 'zakah', 'zakat']] },
   'نار': { r: 'ن و ر', pos: ['Noun', 'Isim'], m: [['نَارِ', 'Fire', 'neraka']] },
-  'جهنم': { r: 'ج ه ن م', pos: ['Proper Noun', 'Isim Alam'], m: [['جَهَنَّمَ', 'Hellfire', 'Jahanam']] },
+  'جهنم': { r: 'ج ه ن م', pos: ['Proper Noun', 'Isim Alam'], m: [['جَهَنَّمَ', 'Hellfire', 'Jahanam']] },
   'خالدين': { r: 'خ ل د', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['خَالِدِينَ', 'abiding eternally', 'kekal']] },
-  'شر': { r: 'ش ر ر', pos: ['Noun', 'Isim'], m: [['شَرُّ', 'worst / evil', 'seburuk-buruk / kejahatan']] },
-  'البريه': { r: 'ب ر أ', pos: ['Noun', 'Isim'], m: [['الْبَرِيَّةِ', 'creation/creatures', 'makhluk']] },
+  'شر': { r: 'ش ر ر', pos: ['Noun', 'Isim'], m: [['شَرُّ', 'worst / evil', 'seburuk-buruk / kejahatan']] },
+  'البريه': { r: 'ب ر أ', pos: ['Noun', 'Isim'], m: [['الْبَرِيَّةِ', 'creation/creatures', 'makhluk']] },
   'جزاؤهم': { r: 'ج ز ي', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['جَزَاؤُ', 'reward', 'balasan'], ['هُمْ', 'their', 'mereka']] },
-  'جنات': { r: 'ج ن ن', pos: ['Plural Noun', 'Isim Jamak'], m: [['جَنَّاتُ', 'Gardens', 'surga-surga']] },
+  'جنات': { r: 'ج ن ن', pos: ['Plural Noun', 'Isim Jamak'], m: [['جَنَّاتُ', 'Gardens', 'surga-surga']] },
   'عدن': { r: 'ع د ن', pos: ['Proper Noun', 'Isim Alam'], m: [['عَدْنٍ', 'perpetual residence', '\'Adn']] },
   'تجري': { r: 'ج ر ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَجْرِي', 'flowing', 'mengalir']] },
   'تحتها': { r: 'ت ح ت', pos: ['Adverb + Pronoun', 'Zharaf + Dhamir'], m: [['تَحْتِ', 'beneath', 'bawah'], ['هَا', 'them', 'nya']] },
@@ -959,14 +975,14 @@ const LEXICON = {
   'اخبارها': { r: 'خ ب ر', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['أَخْبَارَ', 'news/reports', 'berita'], ['هَا', 'its', 'nya']] },
   'اوحي': { r: 'و ح ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَوْحَىٰ', 'inspired/commanded', 'mewahyukan']] },
   'يصدر': { r: 'ص د ر', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَصْدُرُ', 'will proceed', 'keluar']] },
-  'الناس': { r: 'ن و س', pos: ['Collective Noun', 'Isim Jamak'], m: [['النَّاسُ', 'mankind', 'manusia']] },
+  'الناس': { r: 'ن و س', pos: ['Collective Noun', 'Isim Jamak'], m: [['النَّاسُ', 'mankind', 'manusia']] },
   'اشتاتا': { r: 'ش ت ت', pos: ['Plural Noun', 'Isim Jamak'], m: [['أَشْتَاتًا', 'in scattered groups', 'bermacam-macam golongan']] },
   'ليروا': { r: 'ر أ ي', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لِـ', 'to', 'untuk'], ['يُرَوْا', 'be shown', 'diperlihatkan']] },
   'اعمالهم': { r: 'ع م ل', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['أَعْمَالَ', 'deeds', 'amal'], ['هُمْ', 'their', 'mereka']] },
   'مثقال': { r: 'ث ق ل', pos: ['Noun', 'Isim'], m: [['مِثْقَالَ', 'weight of', 'seberat']] },
-  'ذره': { r: 'ذ ر ر', pos: ['Noun', 'Isim'], m: [['ذَرَّةٍ', 'an atom/speck', 'biji zarah']] },
+  'ذره': { r: 'ذ ر ر', pos: ['Noun', 'Isim'], m: [['ذَرَّةٍ', 'an atom/speck', 'biji zarah']] },
   'يره': { r: 'ر أ ي', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['يَرَ', 'will see', 'akan melihat'], ['هُ', 'it', 'nya']] },
-  'شرا': { r: 'ش ر ر', pos: ['Noun', 'Isim'], m: [['شَرًّا', 'evil', 'kejahatan']] },
+  'شرا': { r: 'ش ر ر', pos: ['Noun', 'Isim'], m: [['شَرًّا', 'evil', 'kejahatan']] },
 
   // Al-Adiyat (100)
   'والعاديات': { r: 'ع د و', pos: ['Oath + Participle', 'Qasam + Isim Fa\'il'], m: [['وَ', 'By', 'Demi'], ['الْعَادِيَاتِ', 'charging steeds', 'kuda perang yang berlari']] },
@@ -982,11 +998,11 @@ const LEXICON = {
   'لكند': { r: 'ك ن د', pos: ['Adjective', 'Sifat'], m: [['لَكَنُودٌ', 'surely ungrateful', 'sangat ingkar']] },
   'لكنود': { r: 'ك ن د', pos: ['Adjective', 'Sifat'], m: [['لَكَنُودٌ', 'surely ungrateful', 'sangat ingkar']] },
   'لشهيد': { r: 'ش ه د', pos: ['Noun', 'Isim'], m: [['لَشَهِيدٌ', 'surely a witness', 'benar-benar menyaksikan']] },
-  'لحب': { r: 'ح ب ب', pos: ['Prep + Noun', 'Jar + Isim'], m: [['لِـ', 'in', 'pada'], ['حُبِّ', 'love of', 'cinta']] },
+  'لحب': { r: 'ح ب ب', pos: ['Prep + Noun', 'Jar + Isim'], m: [['لِـ', 'in', 'pada'], ['حُبِّ', 'love of', 'cinta']] },
   'لشديد': { r: 'ش د د', pos: ['Adjective', 'Sifat'], m: [['لَشَدِيدٌ', 'intense/strong', 'sangat kuat']] },
   'بعثر': { r: 'ب ع ث', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['بُعْثِرَ', 'is scattered/raised', 'dibangkitkan']] },
   'القبور': { r: 'ق ب ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْقُبُورِ', 'the graves', 'kubur']] },
-  'وحصل': { r: 'ح ص ل', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['حُصِّلَ', 'is made apparent', 'ditampakkan']] },
+  'وحصل': { r: 'ح ص ل', pos: ['Passive Past Verb', 'Fi\'il Madhi Majhul'], m: [['حُصِّلَ', 'is made apparent', 'ditampakkan']] },
   'لخبير': { r: 'خ ب ر', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['لَخَبِيرٌ', 'All-Aware', 'Maha Mengetahui']] },
 
   // Al-Qari'ah (101)
@@ -999,32 +1015,32 @@ const LEXICON = {
   'ثقلت': { r: 'ث ق ل', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['ثَقُلَتْ', 'are heavy', 'berat']] },
   'موازينه': { r: 'و ز ن', pos: ['Plural Noun + Pron', 'Isim Jamak + Dhamir'], m: [['مَوَازِينُ', 'scales', 'timbangan'], ['هُ', 'his', 'nya']] },
   'عيشه': { r: 'ع ي ش', pos: ['Noun', 'Isim'], m: [['عِيشَةٍ', 'a life', 'kehidupan']] },
-  'خفت': { r: 'خ ف ف', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['خَفَّتْ', 'are light', 'ringan']] },
-  'فامه': { r: 'أ م م', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['فَأُمُّ', 'his abode/refuge', 'tempat kembalinya'], ['هُ', 'his', 'nya']] },
+  'خفت': { r: 'خ ف ف', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['خَفَّتْ', 'are light', 'ringan']] },
+  'فامه': { r: 'أ م م', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['فَأُمُّ', 'his abode/refuge', 'tempat kembalinya'], ['هُ', 'his', 'nya']] },
   'هاويه': { r: 'ه و ي', pos: ['Proper Noun', 'Isim Alam'], m: [['هَاوِيَةٌ', 'an abyss (Hawiyah)', 'neraka Hawiyah']] },
   'حاميه': { r: 'ح م ي', pos: ['Adjective', 'Sifat'], m: [['حَامِيَةٌ', 'blazing hot', 'yang sangat panas']] },
 
   // At-Takathur (102)
   'الهاكم': { r: 'ل ه و', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَلْهَا', 'diverted/distracted', 'melalaikan'], ['كُمُ', 'you', 'kalian']] },
-  'التكاثر': { r: 'ك ث ر', pos: ['Verbal Noun', 'Mashdar'], m: [['التَّكَاثُرُ', 'competition for more', 'bermegah-megahan']] },
+  'التكاثر': { r: 'ك ث ر', pos: ['Verbal Noun', 'Mashdar'], m: [['التَّكَاثُرُ', 'competition for more', 'bermegah-megahan']] },
   'زرتم': { r: 'ز و ر', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['زُرْ', 'visited', 'masuk'], ['تُمُ', 'you', 'kalian']] },
   'المقابر': { r: 'ق ب ر', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْمَقَابِرَ', 'the graves', 'liang kubur']] },
-  'كلا': { r: 'ك ل ل', pos: ['Particle of Reproof', 'Harf Rad\''], m: [['كَلَّا', 'No! / Nay!', 'Sekali-kali tidak!']] },
+  'كلا': { r: 'ك ل ل', pos: ['Particle of Reproof', 'Harf Rad\''], m: [['كَلَّا', 'No! / Nay!', 'Sekali-kali tidak!']] },
   'سوف': { r: 'س و ف', pos: ['Future Particle', 'Harf Istiqbal'], m: [['سَوْفَ', 'soon', 'kelak']] },
   'تعلمون': { r: 'ع ل م', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَعْلَمُونَ', 'you will know', 'kalian akan mengetahui']] },
   'اليقين': { r: 'ي ق ن', pos: ['Noun', 'Isim'], m: [['الْيَقِينِ', 'certainty', 'keyakinan']] },
-  'لترون': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَتَرَوُنَّ', 'you will surely see', 'sungguh kalian akan melihat']] },
+  'لترون': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['لَتَرَوُنَّ', 'you will surely see', 'sungguh kalian akan melihat']] },
   'الجحيم': { r: 'ج ح م', pos: ['Noun', 'Isim'], m: [['الْجَحِيمَ', 'Hellfire', 'neraka Jahim']] },
   'عين': { r: 'ع ي ن', pos: ['Noun', 'Isim'], m: [['عَيْنَ', 'eye/sight of', 'penglihatan']] },
-  'لتسالن': { r: 'س أ ل', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لَتُسْأَلُنَّ', 'you will be questioned', 'sungguh kalian akan ditanya']] },
-  'النعيم': { r: 'ن ع م', pos: ['Noun', 'Isim'], m: [['النَّعِيمِ', 'the blessings', 'kenikmatan']] },
+  'لتسالن': { r: 'س أ ل', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لَتُسْأَلُنَّ', 'you will be questioned', 'sungguh kalian akan ditanya']] },
+  'النعيم': { r: 'ن ع م', pos: ['Noun', 'Isim'], m: [['النَّعِيمِ', 'the blessings', 'kenikmatan']] },
 
   // Al-Asr (103)
   'والعصر': { r: 'ع ص ر', pos: ['Oath + Noun', 'Qasam + Isim'], m: [['وَ', 'By', 'Demi'], ['الْعَصْرِ', 'time/era', 'masa']] },
   'خسر': { r: 'خ س ر', pos: ['Noun', 'Isim'], m: [['خُسْرٍ', 'loss', 'kerugian']] },
   'وتواصوا': { r: 'و ص ي', pos: ['Past Verb (Form VI)', 'Fi\'il Madhi'], m: [['تَوَاصَوْا', 'advise each other', 'saling menasihati']] },
-  'بالحق': { r: 'ح ق ق', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'to', 'untuk'], ['الْحَقِّ', 'the truth', 'kebenaran']] },
-  'بالصبر': { r: 'ص ب ر', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'to', 'untuk'], ['الصَّبْرِ', 'patience', 'kesabaran']] },
+  'بالحق': { r: 'ح ق ق', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'to', 'untuk'], ['الْحَقِّ', 'the truth', 'kebenaran']] },
+  'بالصبر': { r: 'ص ب ر', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'to', 'untuk'], ['الصَّبْرِ', 'patience', 'kesabaran']] },
 
   // Al-Humazah (104)
   'ويل': { r: 'و ي ل', pos: ['Noun', 'Isim'], m: [['وَيْلٌ', 'Woe', 'Celakalah']] },
@@ -1032,18 +1048,18 @@ const LEXICON = {
   'لمزه': { r: 'ل م ز', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['لُمَزَةٍ', 'defamer/fault-finder', 'pencela']] },
   'جمع': { r: 'ج م ع', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['جَمَعَ', 'gathers', 'mengumpulkan']] },
   'مالا': { r: 'م و ل', pos: ['Noun', 'Isim'], m: [['مَالًا', 'wealth', 'harta']] },
-  'وعدده': { r: 'ع د د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['عَدَّدَ', 'counts', 'menghitung-hitung'], ['هُ', 'it', 'nya']] },
+  'وعدده': { r: 'ع د د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['عَدَّدَ', 'counts', 'menghitung-hitung'], ['هُ', 'it', 'nya']] },
   'يحسب': { r: 'ح س ب', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَحْسَبُ', 'thinks/supposes', 'mengira']] },
   'ماله': { r: 'م و ل', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['مَالَ', 'wealth', 'harta'], ['هُ', 'his', 'nya']] },
   'اخلده': { r: 'خ ل د', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَخْلَدَ', 'will make immortal', 'mengekalkan'], ['هُ', 'him', 'nya']] },
-  'لينبذن': { r: 'ن ب ذ', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لَيُنْبَذَنَّ', 'he will be thrown', 'sungguh dia akan dilemparkan']] },
+  'لينبذن': { r: 'ن ب ذ', pos: ['Passive Present Verb', 'Fi\'il Mudhari\' Majhul'], m: [['لَيُنْبَذَنَّ', 'he will be thrown', 'sungguh dia akan dilemparkan']] },
   'الحطمه': { r: 'ح ط م', pos: ['Proper Noun', 'Isim Alam'], m: [['الْحُطَمَةِ', 'the Crusher', 'neraka Hutamah']] },
   'الموقده': { r: 'و ق د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['الْمُوقَدَةُ', 'kindled/blazing', 'yang dinyalakan']] },
-  'تطلع': { r: 'ط ل ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَطَّلِعُ', 'mounts up/reaches', 'naik sampai ke']] },
+  'تطلع': { r: 'ط ل ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَطَّلِعُ', 'mounts up/reaches', 'naik sampai ke']] },
   'الافئده': { r: 'ف أ د', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْأَفْئِدَةِ', 'the hearts', 'hati']] },
   'مؤصده': { r: 'أ ص د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُؤْصَدَةٌ', 'closed in/vaulted', 'ditutup rapat']] },
   'عمد': { r: 'ع م د', pos: ['Plural Noun', 'Isim Jamak'], m: [['عَمَدٍ', 'columns/pillars', 'tiang-tiang']] },
-  'ممدده': { r: 'م د د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُمَدَّدَةٍ', 'outstretched', 'yang panjang']] },
+  'ممدده': { r: 'م د د', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مُمَدَّدَةٍ', 'outstretched', 'yang panjang']] },
 
   // Al-Fil (105)
   'تر': { r: 'ر أ ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['تَرَ', 'you seen', 'engkau perhatikan']] },
@@ -1057,7 +1073,7 @@ const LEXICON = {
   'ابابيل': { r: 'أ ب ل', pos: ['Plural Noun', 'Isim Jamak'], m: [['أَبَابِيلَ', 'in flocks', 'berbondong-bondong']] },
   'ترميهم': { r: 'ر م ي', pos: ['Present Verb + Pron', 'Fi\'il Mudhari\' + Dhamir'], m: [['تَرْمِي', 'pelting', 'melempari'], ['هِمْ', 'them', 'mereka']] },
   'بحجاره': { r: 'ح ج ر', pos: ['Prep + Plural Noun', 'Jar + Isim Jamak'], m: [['بِـ', 'with', 'dengan'], ['حِجَارَةٍ', 'stones', 'batu']] },
-  'سجيل': { r: 'س ج ل', pos: ['Noun', 'Isim'], m: [['سِجِّيلٍ', 'baked clay', 'tanah liat terbakar']] },
+  'سجيل': { r: 'س ج ل', pos: ['Noun', 'Isim'], m: [['سِجِّيلٍ', 'baked clay', 'tanah liat terbakar']] },
   'فجعلهم': { r: 'ج ع ل', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['جَعَلَ', 'made', 'menjadikan'], ['هُمْ', 'them', 'mereka']] },
   'كعصف': { r: 'ع ص ف', pos: ['Prep + Noun', 'Jar + Isim'], m: [['كَـ', 'like', 'seperti'], ['عَصْفٍ', 'chaff/leaves', 'daun-daun']] },
   'ماكول': { r: 'أ ك ل', pos: ['Passive Participle', 'Isim Maf\'ul'], m: [['مَأْكُولٍ', 'eaten/devoured', 'yang dimakan ulat']] },
@@ -1067,8 +1083,8 @@ const LEXICON = {
   'قريش': { r: 'ق ر ش', pos: ['Proper Noun', 'Isim Alam'], m: [['قُرَيْشٍ', 'Quraysh', 'suku Quraisy']] },
   'ايلافهم': { r: 'أ ل ف', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['إِيلَافِ', 'familiarity', 'kebiasaan'], ['هِمْ', 'their', 'mereka']] },
   'رحله': { r: 'ر ح ل', pos: ['Noun', 'Isim'], m: [['رِحْلَةَ', 'journey/caravan', 'perjalanan']] },
-  'الشتاء': { r: 'ش ت و', pos: ['Noun', 'Isim'], m: [['الشِّتَاءِ', 'winter', 'musim dingin']] },
-  'والصيف': { r: 'ص ي ف', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الصَّيْفِ', 'summer', 'musim panas']] },
+  'الشتاء': { r: 'ش ت و', pos: ['Noun', 'Isim'], m: [['الشِّتَاءِ', 'winter', 'musim dingin']] },
+  'والصيف': { r: 'ص ي ف', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الصَّيْفِ', 'summer', 'musim panas']] },
   'فليعبدوا': { r: 'ع ب د', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَلْيَعْبُدُوا', 'let them worship', 'hendaklah mereka menyembah']] },
   'البيت': { r: 'ب ي ت', pos: ['Noun', 'Isim'], m: [['الْبَيْتِ', 'the House (Ka\'bah)', 'rumah (Ka\'bah)']] },
   'اطعمهم': { r: 'ط ع م', pos: ['Past Verb + Pron', 'Fi\'il Madhi + Dhamir'], m: [['أَطْعَمَ', 'fed', 'memberi makan'], ['هُمْ', 'them', 'mereka']] },
@@ -1077,8 +1093,8 @@ const LEXICON = {
   'خوف': { r: 'خ و ف', pos: ['Noun', 'Isim'], m: [['خَوْفٍ', 'fear', 'ketakutan']] },
 
   // Al-Ma'un (107)
-  'يدع': { r: 'د ع ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَدُعُّ', 'repulses harshly', 'menghardik']] },
-  'يحض': { r: 'ح ض ض', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَحُضُّ', 'encourages', 'menganjurkan']] },
+  'يدع': { r: 'د ع ع', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَدُعُّ', 'repulses harshly', 'menghardik']] },
+  'يحض': { r: 'ح ض ض', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَحُضُّ', 'encourages', 'menganjurkan']] },
   'طعام': { r: 'ط ع م', pos: ['Noun', 'Isim'], m: [['طَعَامِ', 'feeding', 'memberi makan']] },
   'المسكين': { r: 'م س ك', pos: ['Noun', 'Isim'], m: [['الْمِسْكِينِ', 'the poor', 'orang miskin']] },
   'ساهون': { r: 'س ه و', pos: ['Plural Participle', 'Isim Fa\'il Jamak'], m: [['سَاهُونَ', 'heedless/neglectful', 'lalai']] },
@@ -1097,21 +1113,21 @@ const LEXICON = {
   'والفتح': { r: 'ف ت ح', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['الْفَتْحُ', 'the conquest', 'kemenangan']] },
   'يدخلون': { r: 'د خ ل', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يَدْخُلُونَ', 'entering', 'masuk']] },
   'افواجا': { r: 'ف و ج', pos: ['Plural Noun', 'Isim Jamak'], m: [['أَفْوَاجًا', 'in crowds', 'berbondong-bondong']] },
-  'فسبح': { r: 'س ب ح', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'then', 'maka'], ['سَبِّحْ', 'glorify!', 'bertasbihlah']] },
+  'فسبح': { r: 'س ب ح', pos: ['Imperative Verb', 'Fi\'il Amr'], m: [['فَـ', 'then', 'maka'], ['سَبِّحْ', 'glorify!', 'bertasbihlah']] },
   'واستغفره': { r: 'غ ف ر', pos: ['Imperative + Pron', 'Fi\'il Amr + Dhamir'], m: [['اسْتَغْفِرْ', 'seek forgiveness', 'mohon ampun'], ['هُ', 'His', 'Nya']] },
-  'توابا': { r: 'ت و ب', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['تَوَّابًا', 'Accepting of repentance', 'Maha Penerima tobat']] },
+  'توابا': { r: 'ت و ب', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['تَوَّابًا', 'Accepting of repentance', 'Maha Penerima tobat']] },
 
   // Al-Masad (111)
-  'تبت': { r: 'ت ب ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['تَبَّتْ', 'perished', 'binasalah']] },
+  'تبت': { r: 'ت ب ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['تَبَّتْ', 'perished', 'binasalah']] },
   'يدا': { r: 'ي د ي', pos: ['Dual Noun', 'Isim Mutsanna'], m: [['يَدَا', 'both hands of', 'kedua tangan']] },
   'لهب': { r: 'ل ه ب', pos: ['Proper Noun', 'Isim Alam'], m: [['لَهَبٍ', 'Lahab (flame)', 'Lahab (gejolak api)']] },
-  'وتب': { r: 'ت ب ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['تَبَّ', 'he perished', 'dia binasa']] },
+  'وتب': { r: 'ت ب ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَ', 'and', 'dan'], ['تَبَّ', 'he perished', 'dia binasa']] },
   'اغني': { r: 'غ ن ي', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['أَغْنَىٰ', 'availed/benefited', 'berguna']] },
   'كسب': { r: 'ك س ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['كَسَبَ', 'he earned', 'dia usahakan']] },
   'سيصلي': { r: 'ص ل ي', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['سَـ', 'will', 'kelak'], ['يَصْلَىٰ', 'burn in', 'masuk ke']] },
   'نارا': { r: 'ن و ر', pos: ['Noun', 'Isim'], m: [['نَارًا', 'a Fire', 'api']] },
   'وامراته': { r: 'م ر أ', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['امْرَأَتُ', 'wife', 'istrinya'], ['هُ', 'his', 'nya']] },
-  'حماله': { r: 'ح م ل', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['حَمَّالَةَ', 'carrier of', 'pembawa']] },
+  'حماله': { r: 'ح م ل', pos: ['Intensive Noun', 'Sifat Mubalaghah'], m: [['حَمَّالَةَ', 'carrier of', 'pembawa']] },
   'الحطب': { r: 'ح ط ب', pos: ['Noun', 'Isim'], m: [['الْحَطَبِ', 'firewood', 'kayu bakar']] },
   'جيدها': { r: 'ج ي د', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['جِيدِ', 'neck', 'leher'], ['هَا', 'her', 'nya']] },
   'حبل': { r: 'ح ب ل', pos: ['Noun', 'Isim'], m: [['حَبْلٌ', 'a rope', 'tali']] },
@@ -1119,7 +1135,7 @@ const LEXICON = {
 
   // Al-Ikhlas (112), Al-Falaq (113), An-Nas (114)
   'احد': { r: 'أ ح د', pos: ['Noun', 'Isim'], m: [['أَحَدٌ', 'One / Unique', 'Esa / Satu']] },
-  'الصمد': { r: 'ص م د', pos: ['Definite Noun', 'Isim Ma\'rifah'], m: [['الصَّمَدُ', 'Eternal Refuge', 'Tempat bergantung']] },
+  'الصمد': { r: 'ص م د', pos: ['Definite Noun', 'Isim Ma\'rifah'], m: [['الصَّمَدُ', 'Eternal Refuge', 'Tempat bergantung']] },
   'يلد': { r: 'و ل د', pos: ['Jussive Verb', 'Fi\'il Mudhari\''], m: [['يَلِدْ', 'begets', 'beranak']] },
   'يولد': { r: 'و ل د', pos: ['Passive Verb', 'Fi\'il Majhul'], m: [['يُولَدْ', 'is born', 'diperanakkan']] },
   'يكن': { r: 'ك و ن', pos: ['Jussive Verb', 'Fi\'il Mudhari\''], m: [['يَكُنْ', 'is/exists', 'ada']] },
@@ -1128,16 +1144,16 @@ const LEXICON = {
   'الفلق': { r: 'ف ل ق', pos: ['Noun', 'Isim'], m: [['الْفَلَقِ', 'daybreak', 'waktu subuh']] },
   'غاسق': { r: 'غ س ق', pos: ['Active Participle', 'Isim Fa\'il'], m: [['غَاسِقٍ', 'darkness', 'malam yang gelap']] },
   'وقب': { r: 'و ق ب', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['وَقَبَ', 'settles/overspreads', 'telah gelap gulita']] },
-  'النفاثات': { r: 'ن ف ث', pos: ['Plural Noun', 'Isim Jamak'], m: [['النَّفَّاثَاتِ', 'blowers (of spells)', 'peniup sihir']] },
+  'النفاثات': { r: 'ن ف ث', pos: ['Plural Noun', 'Isim Jamak'], m: [['النَّفَّاثَاتِ', 'blowers (of spells)', 'peniup sihir']] },
   'العقد': { r: 'ع ق د', pos: ['Plural Noun', 'Isim Jamak'], m: [['الْعُقَدِ', 'the knots', 'buhul-buhul']] },
   'حاسد': { r: 'ح س د', pos: ['Active Participle', 'Isim Fa\'il'], m: [['حَاسِدٍ', 'an envier', 'orang yang dengki']] },
   'حسد': { r: 'ح س د', pos: ['Past Verb', 'Fi\'il Madhi'], m: [['حَسَدَ', 'envies', 'dia dengki']] },
   'اله': { r: 'أ ل ه', pos: ['Noun', 'Isim'], m: [['إِلَٰهِ', 'God / Deity', 'Sembahan']] },
   'الوسواس': { r: 'و س و س', pos: ['Noun', 'Isim'], m: [['الْوَسْوَاسِ', 'the whisperer', 'pembisik']] },
-  'الخناس': { r: 'خ ن س', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['الْخَنَّاسِ', 'who retreats', 'yang bersembunyi']] },
+  'الخناس': { r: 'خ ن س', pos: ['Intensive Adjective', 'Sifat Mubalaghah'], m: [['الْخَنَّاسِ', 'who retreats', 'yang bersembunyi']] },
   'يوسوس': { r: 'و س و س', pos: ['Present Verb', 'Fi\'il Mudhari\''], m: [['يُوَسْوِسُ', 'whispers', 'membisikkan']] },
-  'الجنه': { r: 'ج ن ن', pos: ['Collective Noun', 'Isim Jamak'], m: [['الْجِنَّةِ', 'the jinn', 'golongan jin']] },
-  'والناس': { r: 'ن و س', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['النَّاسِ', 'mankind', 'manusia']] },
+  'الجنه': { r: 'ج ن ن', pos: ['Collective Noun', 'Isim Jamak'], m: [['الْجِنَّةِ', 'the jinn', 'golongan jin']] },
+  'والناس': { r: 'ن و س', pos: ['Conj + Noun', 'Athaf + Isim'], m: [['وَ', 'and', 'dan'], ['النَّاسِ', 'mankind', 'manusia']] },
 
   // Al-An'am 6:162 saved ayah
   'صلاتي': { r: 'ص ل و', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['صَلَاتِ', 'prayer', 'sholat'], ['ي', 'my', 'ku']] },
@@ -1201,13 +1217,13 @@ const DEFAULT_SAVED_VERSES = [
     id: 'Katakanlah, "Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan seluruh alam."',
     words: [
       { ar: 'قُلْ', tr: 'Qul', en: 'Say', idm: 'Katakanlah', ...enrichWordMetadata('قُلْ', 'Say', 'Katakanlah') },
-      { ar: 'إِنَّ', tr: 'Inna', en: 'Indeed', idm: 'Sesungguhnya', ...enrichWordMetadata('إِنَّ', 'Indeed', 'Sesungguhnya') },
+      { ar: 'إِنَّ', tr: 'Inna', en: 'Indeed', idm: 'Sesungguhnya', ...enrichWordMetadata('إِنَّ', 'Indeed', 'Sesungguhnya') },
       { ar: 'صَلَاتِي', tr: 'Ṣalātī', en: 'my prayer', idm: 'sholatku', ...enrichWordMetadata('صَلَاتِي', 'my prayer', 'sholatku') },
       { ar: 'وَنُسُكِي', tr: 'Wa-nusukī', en: 'and my sacrifice', idm: 'dan ibadahku', ...enrichWordMetadata('وَنُسُكِي', 'and my sacrifice', 'dan ibadahku') },
       { ar: 'وَمَحْيَايَ', tr: 'Wa-maḥyāya', en: 'and my living', idm: 'dan hidupku', ...enrichWordMetadata('وَمَحْيَايَ', 'and my living', 'dan hidupku') },
       { ar: 'وَمَمَاتِي', tr: 'Wa-mamātī', en: 'and my dying', idm: 'dan matiku', ...enrichWordMetadata('وَمَمَاتِي', 'and my dying', 'dan matiku') },
-      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'are for Allah', idm: 'untuk Allah', ...enrichWordMetadata('لِلَّهِ', 'are for Allah', 'untuk Allah') },
-      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ', 'Lord', 'Tuhan') },
+      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'are for Allah', idm: 'untuk Allah', ...enrichWordMetadata('لِلَّهِ', 'are for Allah', 'untuk Allah') },
+      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ', 'Lord', 'Tuhan') },
       { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', ...enrichWordMetadata('الْعَالَمِينَ', 'of the worlds', 'seluruh alam') },
     ],
   },
@@ -1218,52 +1234,52 @@ const OFFLINE_FATIHAH = [
   { key: '1:1', en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.', id: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.',
     words: [
       { ar: 'بِسْمِ', tr: 'Bismi', en: 'In the name', idm: 'Dengan nama', ...enrichWordMetadata('بِسْمِ') },
-      { ar: 'اللَّهِ', tr: 'Allāhi', en: 'of Allah', idm: 'Allah', ...enrichWordMetadata('اللَّهِ') },
-      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'the Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
-      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
+      { ar: 'اللَّهِ', tr: 'Allāhi', en: 'of Allah', idm: 'Allah', ...enrichWordMetadata('اللَّهِ') },
+      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'the Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
+      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
     ] },
   { key: '1:2', en: 'All praise is due to Allah, Lord of the worlds.', id: 'Segala puji bagi Allah, Tuhan seluruh alam.',
     words: [
       { ar: 'الْحَمْدُ', tr: 'Al-ḥamdu', en: 'All praise', idm: 'Segala puji', ...enrichWordMetadata('الْحَمْدُ') },
-      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'is for Allah', idm: 'bagi Allah', ...enrichWordMetadata('لِلَّهِ') },
-      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ') },
+      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'is for Allah', idm: 'bagi Allah', ...enrichWordMetadata('لِلَّهِ') },
+      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ') },
       { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', ...enrichWordMetadata('الْعَالَمِينَ') },
     ] },
   { key: '1:3', en: 'The Entirely Merciful, the Especially Merciful.', id: 'Yang Maha Pengasih, Maha Penyayang.',
     words: [
-      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'The Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
-      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
+      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'The Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
+      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
     ] },
   { key: '1:4', en: 'Sovereign of the Day of Recompense.', id: 'Pemilik Hari Pembalasan.',
     words: [
       { ar: 'مَالِكِ', tr: 'Māliki', en: 'Master', idm: 'Pemilik', ...enrichWordMetadata('مَالِكِ') },
       { ar: 'يَوْمِ', tr: 'Yawmi', en: 'of the Day', idm: 'Hari', ...enrichWordMetadata('يَوْمِ') },
-      { ar: 'الدِّينِ', tr: 'Ad-dīni', en: 'of Recompense', idm: 'Pembalasan', ...enrichWordMetadata('الدِّينِ') },
+      { ar: 'الدِّينِ', tr: 'Ad-dīni', en: 'of Recompense', idm: 'Pembalasan', ...enrichWordMetadata('الدِّينِ') },
     ] },
   { key: '1:5', en: 'It is You we worship and You we ask for help.', id: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.',
     words: [
-      { ar: 'إِيَّاكَ', tr: 'Iyyāka', en: 'You alone', idm: 'Hanya kepada-Mu', ...enrichWordMetadata('إِيَّاكَ') },
+      { ar: 'إِيَّاكَ', tr: 'Iyyāka', en: 'You alone', idm: 'Hanya kepada-Mu', ...enrichWordMetadata('إِيَّاكَ') },
       { ar: 'نَعْبُدُ', tr: 'Naʿbudu', en: 'we worship', idm: 'kami menyembah', ...enrichWordMetadata('نَعْبُدُ') },
-      { ar: 'وَإِيَّاكَ', tr: 'Wa-iyyāka', en: 'and You alone', idm: 'dan hanya kepada-Mu', ...enrichWordMetadata('وَإِيَّاكَ') },
+      { ar: 'وَإِيَّاكَ', tr: 'Wa-iyyāka', en: 'and You alone', idm: 'dan hanya kepada-Mu', ...enrichWordMetadata('وَإِيَّاكَ') },
       { ar: 'نَسْتَعِينُ', tr: 'Nastaʿīnu', en: 'we ask for help', idm: 'kami mohon pertolongan', ...enrichWordMetadata('نَسْتَعِينُ') },
     ] },
   { key: '1:6', en: 'Guide us to the straight path.', id: 'Tunjukilah kami jalan yang lurus.',
     words: [
       { ar: 'اهْدِنَا', tr: 'Ihdinā', en: 'Guide us', idm: 'Tunjukilah kami', ...enrichWordMetadata('اهْدِنَا') },
-      { ar: 'الصِّرَاطَ', tr: 'Aṣ-ṣirāṭa', en: 'to the path', idm: 'jalan', ...enrichWordMetadata('الصِّرَاطَ') },
+      { ar: 'الصِّرَاطَ', tr: 'Aṣ-ṣirāṭa', en: 'to the path', idm: 'jalan', ...enrichWordMetadata('الصِّرَاطَ') },
       { ar: 'الْمُسْتَقِيمَ', tr: 'Al-mustaqīma', en: 'the straight', idm: 'yang lurus', ...enrichWordMetadata('الْمُسْتَقِيمَ') },
     ] },
   { key: '1:7', en: 'The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray.', id: '(Yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.',
     words: [
       { ar: 'صِرَاطَ', tr: 'Ṣirāṭa', en: 'The path', idm: 'Jalan', ...enrichWordMetadata('صِرَاطَ') },
-      { ar: 'الَّذِينَ', tr: 'Alladhīna', en: 'of those who', idm: 'orang-orang yang', ...enrichWordMetadata('الَّذِينَ') },
+      { ar: 'الَّذِينَ', tr: 'Alladhīna', en: 'of those who', idm: 'orang-orang yang', ...enrichWordMetadata('الَّذِينَ') },
       { ar: 'أَنْعَمْتَ', tr: 'Anʿamta', en: 'You bestowed favor', idm: 'Engkau beri nikmat', ...enrichWordMetadata('أَنْعَمْتَ') },
       { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'kepada mereka', ...enrichWordMetadata('عَلَيْهِمْ') },
       { ar: 'غَيْرِ', tr: 'Ghayri', en: 'not [of]', idm: 'bukan', ...enrichWordMetadata('غَيْرِ') },
       { ar: 'الْمَغْضُوبِ', tr: 'Al-maghḍūbi', en: 'those who earned anger', idm: 'yang dimurkai', ...enrichWordMetadata('الْمَغْضُوبِ') },
       { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'atas mereka', ...enrichWordMetadata('عَلَيْهِمْ') },
       { ar: 'وَلَا', tr: 'Wa-lā', en: 'and not', idm: 'dan bukan', ...enrichWordMetadata('وَلَا') },
-      { ar: 'الضَّالِّينَ', tr: 'Aḍ-ḍāllīna', en: 'those who go astray', idm: 'yang sesat', ...enrichWordMetadata('الضَّالِّينَ') },
+      { ar: 'الضَّالِّينَ', tr: 'Aḍ-ḍāllīna', en: 'those who go astray', idm: 'yang sesat', ...enrichWordMetadata('الضَّالِّينَ') },
     ] },
 ];
 
@@ -1602,21 +1618,21 @@ function renderVerseCard(v, opts = {}) {
       const isRootMatch = !isSelected && activeRoot && w.root === activeRoot;
 
       let cls =
-        'word-chip relative flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer select-none min-h-[46px] ';
-      if (st === 'known') cls += 'bg-emeraldTint border-emeraldEdge text-ink ';
-      else if (st === 'learning') cls += 'bg-amberTint border-amberEdge text-ink ';
-      else cls += 'bg-transparent border-transparent hover:bg-surfaceAlt hover:border-borderSoft text-ink ';
+        'word-chip relative flex flex-col items-center justify-center cursor-pointer select-none ';
+      if (st === 'known') cls += 'bg-emeraldTint border border-emeraldEdge text-ink ';
+      else if (st === 'learning') cls += 'bg-amberTint border border-amberEdge text-ink ';
+      else cls += 'bg-transparent border border-transparent hover:bg-surfaceAlt hover:border-borderSoft text-ink ';
 
-      if (isSelected) cls += 'ring-2 ring-emeraldBrand !border-emeraldBrand shadow-2xs z-10 ';
+      if (isSelected) cls += 'selected-word-box !bg-emeraldTint/40 z-10 ';
       else if (isRootMatch) cls += 'ring-2 ring-goldBrand/40 !border-goldEdge !bg-goldTint ';
 
       return `
         <button type="button" id="w-${v.key.replace(':', '-')}-${i}" data-vkey="${v.key}" data-widx="${i}" class="${cls}">
-          ${isRootMatch ? '<span class="absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-goldBrand ring-2 ring-white"></span>' : ''}
-          <span class="quran-word text-3xl sm:text-[2.1rem] font-normal px-0.5">${w.ar}</span>
+          ${isRootMatch ? '<span class="absolute -top-1.5 -left-1.5 w-3 h-3 rounded-full bg-goldBrand ring-2 ring-white"></span>' : ''}
+          <span class="ar quran-word font-normal">${w.ar}</span>
           ${
             state.prefs.showGloss
-              ? `<span dir="ltr" class="text-[11px] font-medium text-inkMuted -mt-1 pb-0.5 max-w-[120px] text-center leading-tight">${getMeaning(w)}</span>`
+              ? `<span dir="ltr" class="gloss text-xs font-medium text-inkMuted mt-1.5 pb-0.5 max-w-[130px] text-center leading-snug">${getMeaning(w)}</span>`
               : ''
           }
         </button>
@@ -1625,8 +1641,8 @@ function renderVerseCard(v, opts = {}) {
     .join('');
 
   return `
-    <div class="py-4">
-      <div class="flex items-center justify-between gap-2 mb-2">
+    <div class="verse-block py-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
         <span class="px-2.5 py-0.5 rounded-md bg-emeraldTint text-emeraldBrand text-xs font-bold tabular-nums">${v.key}</span>
         <div class="flex items-center gap-1.5">
           ${
@@ -1646,14 +1662,14 @@ function renderVerseCard(v, opts = {}) {
         </div>
       </div>
 
-      <div dir="rtl" class="flex flex-wrap items-center gap-x-2 gap-y-2.5">
+      <div dir="rtl" class="verse-words flex flex-wrap items-center gap-x-3 gap-y-3.5">
         ${wordsHtml}
         <span class="ayah-badge mr-1">${toArabicIndic(ayahNum)}</span>
       </div>
 
       ${
         state.prefs.showTrans
-          ? `<p class="mt-2.5 pl-3 border-l-2 border-emeraldEdge text-xs sm:text-sm text-inkMuted leading-relaxed">${v[state.lang] || v.en}</p>`
+          ? `<p class="mt-3.5 pl-3 border-l-2 border-emeraldEdge text-xs sm:text-sm text-inkMuted leading-relaxed">${v[state.lang] || v.en}</p>`
           : ''
       }
     </div>
@@ -1742,10 +1758,12 @@ function renderInspector() {
   `;
 
   panel.innerHTML = `
-    <div class="bg-surfaceAlt/60 border-b border-borderSoft px-5 py-4 text-center">
-      <div class="text-xs font-semibold text-inkMuted">${txt.verseRefLabel}: <strong class="text-emeraldBrand">${w.verseKey || ''}</strong></div>
-      <div dir="rtl" class="font-arabic text-5xl text-ink leading-relaxed mt-1">${w.ar}</div>
-      ${w.tr ? `<div class="text-xs sm:text-sm font-semibold text-goldBrand">${w.tr}</div>` : ''}
+    <div class="bg-surfaceAlt/60 border-b border-borderSoft px-5 py-5 text-center overflow-visible">
+      <div class="text-xs font-semibold text-inkMuted mb-2">${txt.verseRefLabel}: <strong class="text-emeraldBrand">${w.verseKey || ''}</strong></div>
+      <div class="mx-auto max-w-xs bg-white border-2 border-emeraldEdge/80 rounded-2xl px-4 py-4 shadow-2xs overflow-visible">
+        <div dir="rtl" class="inspector-ar font-arabic text-5xl text-ink leading-[1.95] overflow-visible">${w.ar}</div>
+      </div>
+      ${w.tr ? `<div class="text-xs sm:text-sm font-semibold text-goldBrand mt-2.5">${w.tr}</div>` : ''}
       <div class="text-lg font-bold text-emeraldBrand mt-0.5">${getMeaning(w)}</div>
       <button type="button" id="btn-play-audio" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-emeraldTint border border-emeraldEdge text-emeraldBrand text-xs font-semibold cursor-pointer">
         <span>🔊 ${isPlaying ? txt.playing : txt.listen}</span>
@@ -1776,13 +1794,13 @@ function renderInspector() {
 
       <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-2">${txt.morphology}</div>
-        <div dir="rtl" class="flex flex-wrap items-center gap-2">
+        <div dir="rtl" class="flex flex-wrap items-center gap-2.5">
           ${(w.morph || [])
             .map(
               (seg) => `
-              <div class="inline-flex flex-col items-center px-3 py-1.5 rounded-xl bg-surfaceAlt border border-borderSoft">
-                <span class="font-arabic text-xl font-bold text-emeraldBrand leading-snug">${seg.ar}</span>
-                <span dir="ltr" class="text-[11px] text-inkMuted font-medium">${seg[state.lang] || seg.en}</span>
+              <div class="morph-pill inline-flex flex-col items-center px-3.5 py-2.5 rounded-xl bg-surfaceAlt border border-borderSoft overflow-visible">
+                <span class="ar-seg font-arabic text-2xl font-bold text-emeraldBrand leading-[1.85] py-0.5 overflow-visible">${seg.ar}</span>
+                <span dir="ltr" class="text-[11px] text-inkMuted font-medium mt-1">${seg[state.lang] || seg.en}</span>
               </div>
             `
             )
