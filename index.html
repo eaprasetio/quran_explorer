@@ -50,7 +50,7 @@
     .quran-word {
       font-family: 'Amiri', serif;
       font-size: 2rem;
-      line-height: 1.9;
+      line-height: 1.95;
       padding: 6px 4px;
       display: inline-block;
       overflow: visible;
@@ -71,8 +71,8 @@
       flex-shrink: 0;
     }
     .word-chip {
-      min-width: 78px;
-      min-height: 92px;
+      min-width: 82px;
+      min-height: 96px;
       padding: 14px 16px;
       border-radius: 14px;
       overflow: visible;
@@ -86,6 +86,35 @@
       overflow: visible;
     }
     .word-chip:active { transform: scale(0.98); }
+    /* Ayah Meaning-Matching Quiz Cards & Drop Slots */
+    .ayah-quiz-word-card {
+      min-width: 120px;
+      max-width: 170px;
+      flex: 1 1 132px;
+      overflow: visible;
+    }
+    .ayah-quiz-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      line-height: 2.0;
+      padding: 10px 8px;
+      display: inline-block;
+      overflow: visible;
+    }
+    .drop-slot {
+      min-height: 52px;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+    }
+    .drop-slot-over {
+      background-color: #e6f4f1 !important;
+      border-color: #0f766e !important;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+      transform: scale(1.02);
+    }
+    .meaning-bank-chip {
+      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+    }
+    .meaning-bank-chip:active { transform: scale(0.97); }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -277,29 +306,89 @@
     </section>
 
     <!-- ==================== VIEW 4: QUICK QUIZ ==================== -->
-    <section id="view-quiz" class="hidden animate-fade-slide max-w-2xl mx-auto">
+    <section id="view-quiz" class="hidden animate-fade-slide max-w-4xl mx-auto">
       <div class="bg-white border border-borderSoft rounded-2xl shadow-xs overflow-hidden">
-        <div class="bg-surfaceAlt/70 border-b border-borderSoft px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="lbl-quiz-title" class="text-base sm:text-lg font-bold text-ink">Quick Vocabulary Quiz</h2>
-            <p id="lbl-quiz-desc" class="text-xs text-inkMuted">Correct answers mark the word as Known across all surahs.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl bg-white border border-borderSoft">
-              <button id="quiz-scope-current" onclick="setQuizScope('current')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">Current Surah</button>
-              <button id="quiz-scope-all" onclick="setQuizScope('all')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">All Surahs + Saved</button>
+        <!-- Quiz Header: Mode Switcher, Scope Dropdown, Score & Streak -->
+        <div class="bg-surfaceAlt/70 border-b border-borderSoft px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex p-1 rounded-xl bg-white border border-borderSoft" role="group" aria-label="Quiz Mode">
+              <button type="button" id="quiz-mode-btn-ayah" onclick="setQuizMode('ayah')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">Match Ayah Meanings</button>
+              <button type="button" id="quiz-mode-btn-word" onclick="setQuizMode('word')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">Single Word Drill</button>
             </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="quiz-scope-select" aria-label="Quiz Scope" class="px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-emeraldBrand/30 focus:border-emeraldBrand cursor-pointer"></select>
             <div class="px-3 py-1.5 rounded-xl bg-emeraldTint border border-emeraldEdge text-emeraldBrand text-xs font-bold tabular-nums">
               <span id="quiz-score">Score: 0</span>
             </div>
+            <div class="px-3 py-1.5 rounded-xl bg-goldTint border border-goldEdge text-goldBrand text-xs font-bold tabular-nums">
+              <span id="quiz-streak">🔥 0</span>
+            </div>
           </div>
         </div>
-        <div class="p-6 sm:p-8 text-center">
+
+        <!-- MODE A (DEFAULT): MATCH AYAH MEANINGS -->
+        <div id="quiz-mode-ayah" class="p-4 sm:p-6 space-y-5">
+          <!-- Ayah Header Bar: Reference, Part Indicator, Segment & Transliteration Toggles -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-borderSoft/80">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ayah-quiz-ref" class="px-3 py-1 rounded-full bg-emeraldTint border border-emeraldEdge text-emeraldBrand text-xs font-bold"></span>
+              <span id="ayah-quiz-part" class="hidden px-2.5 py-1 rounded-full bg-goldTint border border-goldEdge text-goldBrand text-xs font-semibold"></span>
+              <span id="ayah-quiz-progress" class="px-2.5 py-1 rounded-full bg-surfaceAlt border border-borderSoft text-inkMuted text-xs font-semibold tabular-nums"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-ink">
+              <div class="inline-flex p-0.5 rounded-lg bg-surfaceAlt border border-borderSoft">
+                <button type="button" id="ayah-len-short" onclick="setAyahLengthMode(false)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer">4–5 Words</button>
+                <button type="button" id="ayah-len-full" onclick="setAyahLengthMode(true)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer">Full Ayah</button>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input type="checkbox" id="ayah-toggle-translit" class="w-3.5 h-3.5 rounded accent-emeraldBrand cursor-pointer" />
+                <span id="lbl-ayah-translit">Show Transliteration</span>
+              </label>
+            </div>
+          </div>
+
+          <p id="ayah-quiz-instructions" class="text-xs sm:text-sm text-inkMuted text-center"></p>
+
+          <!-- RTL Ayah Word Cards with Answer Slots Below Each Word -->
+          <div id="ayah-quiz-cards" dir="rtl" class="flex flex-wrap items-stretch justify-center gap-3.5 py-1"></div>
+
+          <!-- Hint Banner (Shows Root Clue When Hint Clicked) -->
+          <div id="ayah-quiz-hint-banner" class="hidden rounded-xl bg-goldTint border border-goldEdge px-4 py-2.5 text-xs sm:text-sm text-goldBrand font-medium text-center"></div>
+
+          <!-- Celebration Banner on Complete Solve -->
+          <div id="ayah-quiz-celebration" class="hidden rounded-2xl bg-emeraldTint border border-emeraldEdge px-5 py-4 text-center space-y-1.5 animate-fade-slide">
+            <div id="ayah-quiz-celebration-title" class="text-sm sm:text-base font-bold text-emeraldBrand"></div>
+            <p id="ayah-quiz-celebration-trans" class="text-xs sm:text-sm text-ink font-medium leading-relaxed"></p>
+          </div>
+
+          <!-- Shuffled Meaning Bank -->
+          <div id="ayah-quiz-bank-wrap" class="rounded-2xl bg-surfaceAlt/80 border border-borderSoft p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <span id="lbl-meaning-bank" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Meaning Bank (Tap or Drag)</span>
+              <span id="ayah-bank-count" class="text-[11px] font-semibold text-inkMuted tabular-nums"></span>
+            </div>
+            <div id="ayah-quiz-bank" class="flex flex-wrap items-center justify-center gap-2 min-h-[46px]"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button type="button" id="btn-ayah-check" onclick="checkAyahQuiz()" class="px-5 py-2.5 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-2xs disabled:opacity-40">Check Answers</button>
+            <button type="button" id="btn-ayah-hint" onclick="useAyahHint()" class="px-4 py-2.5 rounded-xl bg-goldTint hover:bg-amber-100 border border-goldEdge text-goldBrand text-xs sm:text-sm font-semibold cursor-pointer">💡 Hint</button>
+            <button type="button" id="btn-ayah-reset" onclick="resetAyahSlots()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-surfaceAlt border border-borderSoft text-inkMuted text-xs sm:text-sm font-semibold cursor-pointer">Reset</button>
+            <button type="button" id="btn-ayah-next" onclick="initAyahQuiz()" class="px-5 py-2.5 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">Next Ayah →</button>
+          </div>
+        </div>
+
+        <!-- MODE B: SINGLE WORD DRILL (Existing 4-Option Quiz) -->
+        <div id="quiz-mode-word" class="hidden p-6 sm:p-8 text-center">
           <div id="quiz-ref-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surfaceAlt border border-borderSoft text-xs font-semibold text-inkMuted mb-3"></div>
           <div id="quiz-arabic" dir="rtl" class="font-arabic text-5xl sm:text-6xl text-ink leading-[1.95] py-3 my-1 overflow-visible"></div>
           <div id="quiz-translit" class="text-sm font-semibold text-inkMuted"></div>
           <div id="quiz-root-badge" class="mt-2.5 mb-5"></div>
-          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left"></div>
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-xl mx-auto"></div>
           <div id="quiz-feedback" class="min-h-[24px] text-sm font-bold mt-4 mb-3"></div>
           <button type="button" id="quiz-next" class="px-5 py-2.5 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">Next Word →</button>
         </div>
@@ -385,6 +474,36 @@ const UI_TEXT = {
     noRoots: 'No roots match your search.',
     quizTitle: 'Quick Vocabulary Quiz',
     quizDesc: 'Correct answers mark the word as Known across all surahs.',
+    quizModeAyah: 'Match Ayah Meanings',
+    quizModeWord: 'Single Word Drill',
+    scopeAllShort: 'Short Surahs (All)',
+    scopeSaved: 'Saved Ayahs',
+    ayahLenShort: '4–5 Words',
+    ayahLenFull: 'Full Ayah',
+    showTranslit: 'Show Transliteration',
+    ayahInstructions: 'Tap a meaning below (or drag & drop it) under the matching Arabic word from right to left.',
+    placeMeaning: 'Place meaning',
+    meaningBank: 'Meaning Bank (Tap or Drag)',
+    bankRemaining: (n) => `${n} remaining`,
+    bankAllPlaced: 'All meanings placed — click Check Answers!',
+    checkAnswers: 'Check Answers',
+    hintBtn: '💡 Hint',
+    resetSlotsBtn: 'Reset',
+    nextAyahBtn: 'Next Ayah →',
+    partLabel: (idx, count) => `Part ${idx} (${count} words)`,
+    hintPlaced: (ar, root, core) =>
+      root
+        ? `Hint: Placed meaning for "${ar}" · Root (${root}): ${core || ''}`
+        : `Hint: Placed meaning for "${ar}"`,
+    ayahSolvedTitle: '🎉 Mashallah! Ayah Mastered — All words marked Known',
+    ayahFixPrompt: (wrong) => `${wrong} slot(s) need another look. Click a red slot to swap or fix it.`,
+    noAyahsInScope: 'No ayahs available in this scope yet. Save an ayah or switch scope.',
+    ayahSolvedProgress: (done, total) => `${done} / ${total} solved`,
+    loadingMoreAyahs: 'Loading more Juz Amma ayahs for your quiz...',
+    scopeCompletedTitle: '🏆 Mashallah! You solved every ayah in this set!',
+    scopeCompletedDesc: 'Your vocabulary mastery is saved. Start a fresh round to review, or switch to another surah.',
+    restartRoundBtn: 'Practice Again (New Round)',
+    switchAllSurahsBtn: 'Quiz All 23 Surahs',
     score: 'Score',
     rootHint: 'Root',
     correctMsg: 'Correct! Marked as Known everywhere.',
@@ -453,6 +572,36 @@ const UI_TEXT = {
     noRoots: 'Tidak ada akar kata yang cocok.',
     quizTitle: 'Kuis Kosakata Cepat',
     quizDesc: 'Jawaban benar otomatis menandai kata sebagai Dikuasai.',
+    quizModeAyah: 'Susun Arti Ayat',
+    quizModeWord: 'Kuis Per Kata',
+    scopeAllShort: 'Surah Pendek (Semua)',
+    scopeSaved: 'Ayat Tersimpan',
+    ayahLenShort: '4–5 Kata',
+    ayahLenFull: 'Ayat Penuh',
+    showTranslit: 'Tampilkan Transliterasi',
+    ayahInstructions: 'Ketuk arti di bawah (atau seret & lepas) ke kotak di bawah kata Arab yang tepat dari kanan ke kiri.',
+    placeMeaning: 'Letakkan arti',
+    meaningBank: 'Pilihan Arti (Ketuk atau Seret)',
+    bankRemaining: (n) => `tersisa ${n}`,
+    bankAllPlaced: 'Semua arti terpasang — klik Periksa Jawaban!',
+    checkAnswers: 'Periksa Jawaban',
+    hintBtn: '💡 Petunjuk',
+    resetSlotsBtn: 'Ulangi',
+    nextAyahBtn: 'Ayat Berikutnya →',
+    partLabel: (idx, count) => `Bagian ${idx} (${count} kata)`,
+    hintPlaced: (ar, root, core) =>
+      root
+        ? `Petunjuk: Arti "${ar}" dipasang · Akar (${root}): ${core || ''}`
+        : `Petunjuk: Arti "${ar}" dipasang`,
+    ayahSolvedTitle: '🎉 MasyaAllah! Ayat Dikuasai — Semua kata ditandai Dikuasai',
+    ayahFixPrompt: (wrong) => `${wrong} kotak belum tepat. Klik kotak merah untuk mengganti jawabannya.`,
+    noAyahsInScope: 'Belum ada ayat di cakupan ini. Simpan ayat dulu atau ganti cakupan.',
+    ayahSolvedProgress: (done, total) => `${done} / ${total} selesai`,
+    loadingMoreAyahs: 'Memuat lebih banyak ayat Juz Amma untuk kuis...',
+    scopeCompletedTitle: '🏆 MasyaAllah! Semua ayat di cakupan ini sudah kamu selesaikan!',
+    scopeCompletedDesc: 'Penguasaan kosakatamu sudah tersimpan. Mulai ronde baru untuk mengulang, atau ganti ke surah lain.',
+    restartRoundBtn: 'Latihan Lagi (Ronde Baru)',
+    switchAllSurahsBtn: 'Kuis Semua 23 Surah',
     score: 'Skor',
     rootHint: 'Akar',
     correctMsg: 'Benar! Ditandai Dikuasai di semua surah.',
@@ -1290,6 +1439,10 @@ const STORAGE_MASTERY = 'qae_juzamma_mastery_v1';
 const STORAGE_SAVED   = 'qae_juzamma_saved_v1';
 const STORAGE_CACHE   = 'qae_juzamma_surah_cache_v1';
 const STORAGE_PREFS   = 'qae_juzamma_prefs_v1';
+const STORAGE_SOLVED  = 'qae_juzamma_solved_ayahs_v1';
+
+// Beginner-friendly preload order (shortest Juz Amma surahs first) for All Surahs quiz mode
+const QUIZ_PRELOAD_ORDER = [112, 113, 114, 108, 103, 110, 109, 105, 106, 107, 111, 102, 97, 94, 95, 99, 104, 101, 100, 93, 98, 96];
 
 let state = {
   lang: 'en',
@@ -1299,13 +1452,35 @@ let state = {
   loadingSurahId: null,
   surahErrorId: null,
   mastery: {},              // { [normAr]: 'learning' | 'known' }
+  solvedAyahKeys: [],       // Persisted verse keys answered correctly in Match Ayah Meanings
+  loadingMoreQuiz: false,
+  quizPreloadFailed: false,
   savedVerses: DEFAULT_SAVED_VERSES,
   lookupResults: [],
   selectedWord: null,       // { ...word, verseKey, idx, surahId }
   prefs: { showGloss: true, showTrans: true },
   rootsScope: 'current',    // 'current' | 'all'
-  quizScope: 'current',     // 'current' | 'all'
-  quiz: { score: 0, currentWord: null, options: [], answered: false, chosen: null },
+  quizMode: 'ayah',         // 'ayah' (default) | 'word'
+  quizScope: 'all_surahs',  // 'all_surahs' | 'current' | 'saved'
+  quiz: { score: 0, streak: 0, currentWord: null, options: [], answered: false, chosen: null, recentAr: [] },
+  ayahQuiz: {
+    verse: null,
+    surahName: '',
+    words: [],              // slice of words for this challenge
+    partIndex: null,        // 1-based part if sliced
+    isSliced: false,
+    fullAyahMode: false,    // false = 4–5 words, true = Full Ayah
+    showTranslit: false,
+    bankIds: [],            // shuffled indices [0..words.length-1] still in bank
+    slots: [],              // array of length words.length: null or wordIndex
+    activeSlotIdx: 0,
+    checked: false,
+    slotResults: [],        // null | 'correct' | 'wrong'
+    solved: false,
+    hintNote: '',
+    recentKeys: [],         // Prevents skipped ayahs from immediately repeating
+    scopeCompleted: false,  // True when every ayah in the current scope has been solved
+  },
 };
 
 let activeAudio = null;
@@ -1315,6 +1490,8 @@ function loadStorage() {
   try {
     const m = localStorage.getItem(STORAGE_MASTERY);
     if (m) state.mastery = JSON.parse(m) || {};
+    const sa = localStorage.getItem(STORAGE_SOLVED);
+    if (sa) state.solvedAyahKeys = Array.isArray(JSON.parse(sa)) ? JSON.parse(sa) : [];
     const s = localStorage.getItem(STORAGE_SAVED);
     if (s) state.savedVerses = JSON.parse(s) || DEFAULT_SAVED_VERSES;
     const c = localStorage.getItem(STORAGE_CACHE);
@@ -1333,6 +1510,7 @@ function loadStorage() {
 function persistStorage() {
   try {
     localStorage.setItem(STORAGE_MASTERY, JSON.stringify(state.mastery));
+    localStorage.setItem(STORAGE_SOLVED, JSON.stringify(state.solvedAyahKeys));
     localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedVerses));
     localStorage.setItem(STORAGE_CACHE, JSON.stringify(state.surahCache));
     localStorage.setItem(
@@ -1422,7 +1600,10 @@ async function ensureSurahLoaded(surahId, forceRefresh = false) {
     state.surahErrorId = null;
     selectFirstWordOfSurah(surahId);
     renderAll();
-    if (state.tab === 'quiz' && state.quizScope === 'current') initQuizQuestion();
+    if (state.tab === 'quiz' && state.quizScope === 'current') {
+      if (state.quizMode === 'ayah') initAyahQuiz();
+      else initQuizQuestion();
+    }
   } catch (err) {
     state.loadingSurahId = null;
     if (!state.surahCache[surahId]) {
@@ -1438,6 +1619,65 @@ function selectFirstWordOfSurah(surahId) {
   if (!verses || !verses.length || !verses[0].words.length) return;
   if (state.selectedWord && state.selectedWord.surahId === surahId) return;
   state.selectedWord = { ...verses[0].words[0], verseKey: verses[0].key, idx: 0, surahId };
+}
+
+// Silently fetch a surah into cache for quiz variety without altering the active Reader surah
+async function preloadSurahSilently(surahId) {
+  const meta = SURAH_LIST.find((s) => s.id === surahId);
+  if (!meta) return false;
+  const cached = state.surahCache[surahId];
+  if (cached && cached.length === meta.verseCount) return true;
+
+  const enUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=en&words=true&word_fields=text_uthmani&translations=131&per_page=50`;
+  const idUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=id&words=true&word_fields=text_uthmani&translations=33&per_page=50`;
+  try {
+    const [enRes, idRes] = await Promise.all([fetch(enUrl), fetch(idUrl)]);
+    if (!enRes.ok) return false;
+    const [enData, idData] = await Promise.all([enRes.json(), idRes.ok ? idRes.json() : Promise.resolve({ verses: [] })]);
+    const idMap = new Map((idData.verses || []).map((v) => [v.verse_key, v]));
+    const verses = (enData.verses || []).map((vEn) => parseApiVersePair(vEn, idMap.get(vEn.verse_key)));
+    if (verses.length > 0) {
+      state.surahCache[surahId] = verses;
+      persistStorage();
+      return true;
+    }
+    return false;
+  } catch (e) {
+    return false;
+  }
+}
+
+function getUnloadedQuizSurahIds() {
+  return QUIZ_PRELOAD_ORDER.filter((id) => {
+    const meta = SURAH_LIST.find((s) => s.id === id);
+    const cached = state.surahCache[id];
+    return meta && (!cached || cached.length < meta.verseCount);
+  });
+}
+
+async function preloadNextQuizSurahs(batchSize = 3, reinitWhenDone = false) {
+  if (state.loadingMoreQuiz) return false;
+  const unloaded = getUnloadedQuizSurahIds();
+  if (!unloaded.length) return false;
+
+  state.loadingMoreQuiz = true;
+  if (reinitWhenDone) renderAyahQuiz();
+
+  const batch = unloaded.slice(0, batchSize);
+  const results = await Promise.all(batch.map(preloadSurahSilently));
+  const anyLoaded = results.some(Boolean);
+  state.loadingMoreQuiz = false;
+  state.quizPreloadFailed = !anyLoaded;
+
+  renderHeaderAndLabels();
+  renderDashboard();
+
+  if (reinitWhenDone && state.tab === 'quiz' && state.quizMode === 'ayah') {
+    initAyahQuiz(false);
+  } else if (state.tab === 'quiz' && state.quizMode === 'ayah') {
+    renderAyahQuiz();
+  }
+  return anyLoaded;
 }
 
 /* =========================================================================
@@ -1515,11 +1755,27 @@ function renderHeaderAndLabels() {
   document.getElementById('roots-scope-all').textContent = txt.scopeAllSurahs;
   document.getElementById('root-search').placeholder = txt.searchPlaceholder;
 
-  document.getElementById('lbl-quiz-title').textContent = txt.quizTitle;
-  document.getElementById('lbl-quiz-desc').textContent = txt.quizDesc;
-  document.getElementById('quiz-scope-current').textContent = txt.scopeCurrent;
-  document.getElementById('quiz-scope-all').textContent = txt.scopeAllQuiz;
+  document.getElementById('quiz-mode-btn-ayah').textContent = txt.quizModeAyah;
+  document.getElementById('quiz-mode-btn-word').textContent = txt.quizModeWord;
+  document.getElementById('ayah-len-short').textContent = txt.ayahLenShort;
+  document.getElementById('ayah-len-full').textContent = txt.ayahLenFull;
+  document.getElementById('lbl-ayah-translit').textContent = txt.showTranslit;
+  document.getElementById('ayah-toggle-translit').checked = state.ayahQuiz.showTranslit;
+  document.getElementById('ayah-quiz-instructions').textContent = txt.ayahInstructions;
+  document.getElementById('lbl-meaning-bank').textContent = txt.meaningBank;
+  document.getElementById('btn-ayah-check').textContent = txt.checkAnswers;
+  document.getElementById('btn-ayah-hint').textContent = txt.hintBtn;
+  document.getElementById('btn-ayah-reset').textContent = txt.resetSlotsBtn;
+  document.getElementById('btn-ayah-next').textContent = txt.nextAyahBtn;
   document.getElementById('quiz-next').textContent = txt.nextWord;
+
+  // Populate Quiz Scope Dropdown
+  const quizScopeEl = document.getElementById('quiz-scope-select');
+  quizScopeEl.innerHTML = `
+    <option value="all_surahs" ${state.quizScope === 'all_surahs' ? 'selected' : ''}>${txt.scopeAllShort}</option>
+    <option value="current" ${state.quizScope === 'current' ? 'selected' : ''}>${txt.scopeCurrent}</option>
+    <option value="saved" ${state.quizScope === 'saved' ? 'selected' : ''}>${txt.scopeSaved}</option>
+  `;
 
   document.getElementById('modal-reset-title').textContent = txt.modalResetTitle;
   document.getElementById('modal-reset-body').textContent = txt.modalResetBody;
@@ -1562,127 +1818,152 @@ function renderHeaderAndLabels() {
 
   // Sync Scope Toggles
   const styleScope = (id, active) => {
-    document.getElementById(id).className = active
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = active
       ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emeraldBrand text-white shadow-2xs'
       : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-inkMuted hover:text-ink';
   };
   styleScope('roots-scope-current', state.rootsScope === 'current');
   styleScope('roots-scope-all', state.rootsScope === 'all');
-  styleScope('quiz-scope-current', state.quizScope === 'current');
-  styleScope('quiz-scope-all', state.quizScope === 'all');
+
+  // Sync Quiz Mode & Ayah Length Toggles
+  const styleQuizTab = (id, active) => {
+    document.getElementById(id).className = active
+      ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-emeraldBrand text-white shadow-2xs'
+      : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-inkMuted hover:text-ink';
+  };
+  styleQuizTab('quiz-mode-btn-ayah', state.quizMode === 'ayah');
+  styleQuizTab('quiz-mode-btn-word', state.quizMode === 'word');
+
+  const styleLenBtn = (id, active) => {
+    document.getElementById(id).className = active
+      ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer bg-white text-emeraldBrand shadow-2xs'
+      : 'px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-inkMuted hover:text-ink';
+  };
+  styleLenBtn('ayah-len-short', !state.ayahQuiz.fullAyahMode);
+  styleLenBtn('ayah-len-full', state.ayahQuiz.fullAyahMode);
 }
 
 function renderDashboard() {
+  const txt = t();
   const meta = getSurahMeta();
-  const surahWords = getCurrentSurahWords();
-  const total = Math.max(1, surahWords.length);
-  const known = surahWords.filter((w) => getStatus(w.ar) === 'known').length;
-  const learning = surahWords.filter((w) => getStatus(w.ar) === 'learning').length;
-  const knownPct = surahWords.length ? Math.round((known / total) * 100) : 0;
-  const learningPct = surahWords.length ? Math.round((learning / total) * 100) : 0;
+  document.getElementById('dash-active-title').textContent = `${meta.id}. ${meta.name} (${meta.verseCount} ${txt.versesWord})`;
+  document.getElementById('dash-active-ar').textContent = meta.ar;
 
-  const allLoadedWords = getAllLoadedSurahWords();
-  const allKnownCount = allLoadedWords.filter((w) => getStatus(w.ar) === 'known').length;
-  const allShortPct = allLoadedWords.length ? Math.round((allKnownCount / allLoadedWords.length) * 100) : 0;
+  const curWords = getCurrentSurahWords();
+  const curTotal = curWords.length;
+  const curKnown = curWords.filter((w) => getStatus(w.ar) === 'known').length;
+  const curLearning = curWords.filter((w) => getStatus(w.ar) === 'learning').length;
+  const knownPct = curTotal ? Math.round((curKnown / curTotal) * 100) : 0;
+  const learningPct = curTotal ? Math.round((curLearning / curTotal) * 100) : 0;
+
+  const allSurahWords = getAllLoadedSurahWords();
+  const overallKnown = allSurahWords.filter((w) => getStatus(w.ar) === 'known').length;
+  const overallPct = allSurahWords.length ? Math.round((overallKnown / allSurahWords.length) * 100) : 0;
 
   const uniqueKnown = Object.values(state.mastery).filter((v) => v === 'known').length;
   const uniqueLearning = Object.values(state.mastery).filter((v) => v === 'learning').length;
 
-  const meaning = state.lang === 'id' ? meta.meaningId : meta.meaningEn;
-  document.getElementById('dash-active-title').textContent = `${meta.id}. ${meta.name} — ${meaning} (${meta.verseCount} ${t().versesWord})`;
-  document.getElementById('dash-active-ar').textContent = meta.ar;
-
-  document.getElementById('stat-overall-pct').textContent = `${allShortPct}%`;
+  document.getElementById('stat-overall-pct').textContent = `${overallPct}%`;
   document.getElementById('stat-known').textContent = uniqueKnown;
   document.getElementById('stat-learning').textContent = uniqueLearning;
   document.getElementById('stat-saved').textContent = state.savedVerses.length;
   document.getElementById('stat-percent').textContent = `${knownPct}%`;
-
-  document.getElementById('progress-detail').textContent = t().progressDetail(knownPct, learningPct);
+  document.getElementById('progress-detail').textContent = txt.progressDetail(knownPct, learningPct);
   document.getElementById('bar-known').style.width = `${knownPct}%`;
   document.getElementById('bar-learning').style.width = `${learningPct}%`;
 }
 
-function renderVerseCard(v, opts = {}) {
+function renderVerseCard(v, options = {}) {
+  const txt = t();
   const activeRoot = state.selectedWord?.root || null;
   const isSaved = state.savedVerses.some((s) => s.key === v.key);
-  const ayahNum = Number(v.key.split(':')[1] || 1);
+  const ayahNum = Number((v.key || '').split(':')[1] || 1);
 
-  const wordsHtml = v.words
-    .map((w, i) => {
+  const wordsHtml = (v.words || [])
+    .map((w, idx) => {
       const st = getStatus(w.ar);
       const isSelected =
         state.selectedWord &&
         state.selectedWord.verseKey === v.key &&
-        state.selectedWord.idx === i;
-      const isRootMatch = !isSelected && activeRoot && w.root === activeRoot;
+        state.selectedWord.idx === idx &&
+        state.selectedWord.ar === w.ar;
+      const isRootMatch = activeRoot && w.root === activeRoot && !isSelected;
 
-      let cls =
-        'word-chip relative flex flex-col items-center justify-center cursor-pointer select-none ';
-      if (st === 'known') cls += 'bg-emeraldTint border border-emeraldEdge text-ink ';
-      else if (st === 'learning') cls += 'bg-amberTint border border-amberEdge text-ink ';
-      else cls += 'bg-transparent border border-transparent hover:bg-surfaceAlt hover:border-borderSoft text-ink ';
-
-      if (isSelected) cls += 'selected-word-box !bg-emeraldTint/40 z-10 ';
-      else if (isRootMatch) cls += 'ring-2 ring-goldBrand/40 !border-goldEdge !bg-goldTint ';
+      let chipCls = 'word-chip inline-flex flex-col items-center cursor-pointer text-center ';
+      if (isSelected) {
+        chipCls += 'selected-word-box ';
+        if (st === 'known') chipCls += 'bg-emeraldTint/90 ';
+        else if (st === 'learning') chipCls += 'bg-amberTint/90 ';
+        else chipCls += 'bg-white ';
+      } else if (isRootMatch) {
+        chipCls += 'bg-goldTint border border-goldEdge ring-2 ring-goldBrand/25 ';
+      } else if (st === 'known') {
+        chipCls += 'bg-emeraldTint/85 border border-emeraldEdge hover:border-emeraldBrand ';
+      } else if (st === 'learning') {
+        chipCls += 'bg-amberTint/85 border border-amberEdge hover:border-amberBrand ';
+      } else {
+        chipCls += 'bg-transparent border border-transparent hover:bg-surfaceAlt hover:border-borderSoft ';
+      }
 
       return `
-        <button type="button" id="w-${v.key.replace(':', '-')}-${i}" data-vkey="${v.key}" data-widx="${i}" class="${cls}">
-          ${isRootMatch ? '<span class="absolute -top-1.5 -left-1.5 w-3 h-3 rounded-full bg-goldBrand ring-2 ring-white"></span>' : ''}
-          <span class="ar quran-word font-normal">${w.ar}</span>
-          ${
-            state.prefs.showGloss
-              ? `<span dir="ltr" class="gloss text-xs font-medium text-inkMuted mt-1.5 pb-0.5 max-w-[130px] text-center leading-snug">${getMeaning(w)}</span>`
-              : ''
-          }
+        <button type="button" class="${chipCls}" data-vkey="${v.key}" data-widx="${idx}" data-source="${options.source || ''}">
+          <span class="quran-word text-ink">${w.ar}</span>
+          ${state.prefs.showGloss ? `<span dir="ltr" class="mt-1.5 text-[11px] leading-tight font-medium text-inkMuted max-w-[120px]">${getMeaning(w)}</span>` : ''}
         </button>
       `;
     })
     .join('');
 
   return `
-    <div class="verse-block py-5">
+    <div class="py-5">
       <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="px-2.5 py-0.5 rounded-md bg-emeraldTint text-emeraldBrand text-xs font-bold tabular-nums">${v.key}</span>
+        <span class="px-2.5 py-0.5 rounded-lg bg-emeraldTint text-emeraldBrand text-xs font-bold tabular-nums">${v.key}</span>
         <div class="flex items-center gap-1.5">
           ${
-            opts.allowSave
-              ? `<button type="button" data-save-key="${v.key}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
+            options.allowSave
+              ? `<button type="button" data-save-key="${v.key}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                   isSaved
                     ? 'bg-emeraldTint border-emeraldEdge text-emeraldBrand'
-                    : 'bg-white border-borderSoft hover:border-emeraldBrand text-ink'
-                }">${isSaved ? t().savedVerse : t().saveVerse}</button>`
+                    : 'bg-white border-borderSoft text-inkMuted hover:border-emeraldBrand hover:text-emeraldBrand'
+                }">${isSaved ? txt.savedVerse : txt.saveVerse}</button>`
               : ''
           }
           ${
-            opts.allowRemove
-              ? `<button type="button" data-remove-key="${v.key}" class="px-2.5 py-1 rounded-lg border border-borderSoft hover:border-red-300 hover:text-red-600 text-xs font-semibold text-inkMuted cursor-pointer">${t().removeVerse}</button>`
+            options.allowRemove
+              ? `<button type="button" data-remove-key="${v.key}" class="px-2.5 py-1 rounded-lg border border-borderSoft bg-white text-xs font-semibold text-inkMuted hover:border-red-300 hover:text-red-600 transition-colors cursor-pointer">${txt.removeVerse}</button>`
               : ''
           }
         </div>
       </div>
 
-      <div dir="rtl" class="verse-words flex flex-wrap items-center gap-x-3 gap-y-3.5">
+      <div dir="rtl" class="flex flex-wrap items-start gap-x-3 gap-y-3.5">
         ${wordsHtml}
-        <span class="ayah-badge mr-1">${toArabicIndic(ayahNum)}</span>
+        <span class="ayah-badge self-center mr-1" title="${v.key}">${toArabicIndic(ayahNum)}</span>
       </div>
 
       ${
         state.prefs.showTrans
-          ? `<p class="mt-3.5 pl-3 border-l-2 border-emeraldEdge text-xs sm:text-sm text-inkMuted leading-relaxed">${v[state.lang] || v.en}</p>`
+          ? `<p class="mt-3.5 pl-3 border-l-2 border-emeraldEdge text-xs sm:text-sm text-inkMuted leading-relaxed">${v[state.lang] || v.en || ''}</p>`
           : ''
       }
     </div>
   `;
 }
 
-function bindVerseCardEvents(container, verses, surahId = null) {
+function bindVerseEvents(container, verseList, source) {
   container.querySelectorAll('.word-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const v = verses.find((item) => item.key === btn.dataset.vkey);
+      const v = verseList.find((item) => item.key === btn.dataset.vkey);
       const idx = Number(btn.dataset.widx);
       if (v && v.words[idx]) {
-        state.selectedWord = { ...v.words[idx], verseKey: v.key, idx, surahId };
+        state.selectedWord = {
+          ...v.words[idx],
+          verseKey: v.key,
+          idx,
+          surahId: source === 'surah' ? state.surahId : null,
+        };
         renderAll();
       }
     });
@@ -1690,7 +1971,7 @@ function bindVerseCardEvents(container, verses, surahId = null) {
 
   container.querySelectorAll('[data-save-key]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const v = verses.find((item) => item.key === btn.dataset.saveKey);
+      const v = verseList.find((item) => item.key === btn.dataset.saveKey);
       if (v) toggleSaveVerse(v);
     });
   });
@@ -1708,83 +1989,86 @@ function renderShortSurahReader() {
   const txt = t();
 
   if (state.loadingSurahId === state.surahId && !state.surahCache[state.surahId]) {
-    container.innerHTML = `<div class="py-14 text-center text-sm font-medium text-inkMuted">${txt.loadingSurah}</div>`;
+    container.innerHTML = `<div class="py-14 text-center text-sm text-inkMuted">${txt.loadingSurah}</div>`;
     return;
   }
 
   if (state.surahErrorId === state.surahId && !state.surahCache[state.surahId]) {
     container.innerHTML = `
       <div class="py-12 text-center space-y-3">
-        <p class="text-sm text-inkMuted">${txt.offlineSurahError}</p>
-        <button type="button" onclick="ensureSurahLoaded(${state.surahId}, true)" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white text-xs font-semibold cursor-pointer">${txt.retryBtn}</button>
+        <p class="text-sm text-red-700 font-medium">${txt.offlineSurahError}</p>
+        <button type="button" onclick="ensureSurahLoaded(${state.surahId}, true)" class="px-4 py-2 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">${txt.retryBtn}</button>
       </div>
     `;
     return;
   }
 
   const verses = state.surahCache[state.surahId] || [];
-  container.innerHTML = verses.map((v) => renderVerseCard(v, { allowSave: true })).join('');
-  bindVerseCardEvents(container, verses, state.surahId);
+  container.innerHTML = verses.map((v) => renderVerseCard(v, { source: 'surah', allowSave: true })).join('');
+  bindVerseEvents(container, verses, 'surah');
 }
 
 function renderLookupAndDeck() {
+  const txt = t();
   const resultsEl = document.getElementById('lookup-results');
   if (state.lookupResults.length > 0) {
-    resultsEl.innerHTML = state.lookupResults.map((v) => renderVerseCard(v, { allowSave: true })).join('');
-    bindVerseCardEvents(resultsEl, state.lookupResults, null);
+    resultsEl.innerHTML = state.lookupResults.map((v) => renderVerseCard(v, { source: 'lookup', allowSave: true })).join('');
+    bindVerseEvents(resultsEl, state.lookupResults, 'lookup');
   }
 
+  document.getElementById('saved-count-badge').textContent = `${state.savedVerses.length} ${txt.savedAyahs}`;
   const deckEl = document.getElementById('saved-deck-container');
-  document.getElementById('saved-count-badge').textContent = `${state.savedVerses.length} ${t().savedAyahs}`;
-  deckEl.innerHTML = state.savedVerses.map((v) => renderVerseCard(v, { allowRemove: true })).join('');
-  bindVerseCardEvents(deckEl, state.savedVerses, null);
+  deckEl.innerHTML = state.savedVerses.map((v) => renderVerseCard(v, { source: 'saved', allowRemove: true })).join('');
+  bindVerseEvents(deckEl, state.savedVerses, 'saved');
 }
 
 function renderInspector() {
   const panel = document.getElementById('inspector-panel');
   const w = state.selectedWord;
-  if (!w) return;
+  if (!w) {
+    panel.innerHTML = '';
+    return;
+  }
+
   const txt = t();
   const st = getStatus(w.ar);
   const rootInfo = w.root && ROOTS[w.root] ? ROOTS[w.root][state.lang] : null;
-  const pool = getAllStudyPoolWords();
-  const rootMatchesCount = w.root ? pool.filter((item) => item.root === w.root).length : 0;
-  const isPlaying = playingWordKey === `${w.verseKey}:${w.idx}`;
-
-  const statusBtn = (target, label, activeCls) => `
-    <button type="button" data-set="${target}" class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
-      st === target ? activeCls : 'bg-white text-inkMuted border-borderSoft hover:bg-surfaceAlt hover:text-ink'
-    }">${label}</button>
-  `;
+  const wordKey = `${w.verseKey}:${w.idx}`;
+  const isPlaying = playingWordKey === wordKey;
+  const rootMatchesCount = w.root ? getAllStudyPoolWords().filter((x) => x.root === w.root).length : 0;
 
   panel.innerHTML = `
-    <div class="bg-surfaceAlt/60 border-b border-borderSoft px-5 py-5 text-center overflow-visible">
-      <div class="text-xs font-semibold text-inkMuted mb-2">${txt.verseRefLabel}: <strong class="text-emeraldBrand">${w.verseKey || ''}</strong></div>
-      <div class="mx-auto max-w-xs bg-white border-2 border-emeraldEdge/80 rounded-2xl px-4 py-4 shadow-2xs overflow-visible">
-        <div dir="rtl" class="inspector-ar font-arabic text-5xl text-ink leading-[1.95] overflow-visible">${w.ar}</div>
-      </div>
-      ${w.tr ? `<div class="text-xs sm:text-sm font-semibold text-goldBrand mt-2.5">${w.tr}</div>` : ''}
-      <div class="text-lg font-bold text-emeraldBrand mt-0.5">${getMeaning(w)}</div>
-      <button type="button" id="btn-play-audio" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-emeraldTint border border-emeraldEdge text-emeraldBrand text-xs font-semibold cursor-pointer">
-        <span>🔊 ${isPlaying ? txt.playing : txt.listen}</span>
-      </button>
-    </div>
+    <div class="p-5 sm:p-6 space-y-5">
+      <div class="text-center space-y-2 pb-5 border-b border-borderSoft">
+        <div class="text-xs font-semibold text-inkMuted">${txt.verseRefLabel}: <span class="text-emeraldBrand font-bold">${w.verseKey || ''}</span></div>
 
-    <div class="p-5 space-y-4">
+        <div class="my-2 py-4 px-4 rounded-2xl bg-canvas border border-borderSoft overflow-visible">
+          <div dir="rtl" class="font-arabic text-5xl text-ink leading-[1.95] overflow-visible">${w.ar}</div>
+        </div>
+
+        ${w.tr ? `<div class="text-sm font-semibold text-goldBrand">${w.tr}</div>` : ''}
+        <div class="text-lg font-bold text-emeraldBrand">${getMeaning(w)}</div>
+
+        <button type="button" id="btn-play-audio" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emeraldTint hover:bg-teal-100 border border-emeraldEdge text-emeraldBrand text-xs font-bold transition-colors cursor-pointer">
+          <span>${isPlaying ? '🔊' : '▶'}</span>
+          <span>${isPlaying ? txt.playing : txt.listen}</span>
+        </button>
+      </div>
+
       <div class="grid grid-cols-2 gap-2.5">
         <div class="bg-surfaceAlt rounded-xl p-3">
           <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">${txt.rootLabel}</div>
-          <div class="mt-1 font-bold">
-            ${w.root ? `<span dir="rtl" class="font-arabic text-xl text-goldBrand tracking-wide">${w.root}</span>` : `<span class="text-xs text-ink">${txt.particleLabel}</span>`}
+          <div class="mt-1 font-semibold text-sm text-ink">
+            ${w.root ? `<span dir="rtl" class="font-arabic text-2xl font-bold text-goldBrand tracking-wide leading-none">${w.root}</span>` : `<span class="text-xs text-inkMuted">${txt.particleLabel}</span>`}
           </div>
         </div>
         <div class="bg-surfaceAlt rounded-xl p-3">
           <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">${txt.posLabel}</div>
-          <div class="mt-1 text-xs font-semibold text-ink">${w.pos?.[state.lang] || '—'}</div>
+          <div class="mt-1 font-semibold text-xs sm:text-sm text-ink">${w.pos?.[state.lang] || txt.unmappedRoot}</div>
         </div>
         ${
           rootInfo
-            ? `<div class="col-span-2 bg-goldTint border border-goldEdge/80 rounded-xl p-3">
+            ? `<div class="col-span-2 bg-goldTint/70 border border-goldEdge/70 rounded-xl p-3">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-goldBrand">${txt.coreMeaning}</div>
                 <div class="mt-0.5 text-xs sm:text-sm font-semibold text-ink">${rootInfo}</div>
               </div>`
@@ -1794,70 +2078,743 @@ function renderInspector() {
 
       <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-2">${txt.morphology}</div>
-        <div dir="rtl" class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap gap-2">
           ${(w.morph || [])
             .map(
-              (seg) => `
-              <div class="morph-pill inline-flex flex-col items-center px-3.5 py-2.5 rounded-xl bg-surfaceAlt border border-borderSoft overflow-visible">
-                <span class="ar-seg font-arabic text-2xl font-bold text-emeraldBrand leading-[1.85] py-0.5 overflow-visible">${seg.ar}</span>
-                <span dir="ltr" class="text-[11px] text-inkMuted font-medium mt-1">${seg[state.lang] || seg.en}</span>
+              (m) => `
+              <div class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surfaceAlt border border-borderSoft text-xs font-medium text-ink overflow-visible">
+                <span dir="rtl" class="font-arabic text-xl font-bold text-emeraldBrand leading-[1.85] overflow-visible">${m.ar}</span>
+                <span>${m[state.lang] || m.en || '—'}</span>
               </div>
             `
             )
-            .join('<span class="text-inkMuted font-bold text-xs">+</span>')}
+            .join('')}
         </div>
       </div>
 
-      <div class="pt-2 border-t border-borderSoft">
+      <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-inkMuted mb-2">${txt.masteryStatus}</div>
-        <div class="flex items-center gap-2">
-          ${statusBtn('new', txt.statusNew, 'bg-slate-200 border-slate-400 text-ink')}
-          ${statusBtn('learning', txt.statusLearning, 'bg-amberTint border-amberBrand text-amberBrand')}
-          ${statusBtn('known', txt.statusKnown, 'bg-emeraldBrand border-emeraldBrand text-white')}
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-set-status="new" class="px-2.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+            st === 'new' ? 'bg-slate-200 border-slate-400 text-ink' : 'bg-white border-borderSoft text-inkMuted hover:bg-surfaceAlt'
+          }">${txt.statusNew}</button>
+          <button type="button" data-set-status="learning" class="px-2.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+            st === 'learning' ? 'bg-amberTint border-amberBrand text-amberBrand' : 'bg-white border-borderSoft text-inkMuted hover:bg-surfaceAlt'
+          }">${txt.statusLearning}</button>
+          <button type="button" data-set-status="known" class="px-2.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+            st === 'known' ? 'bg-emeraldBrand border-emeraldBrand text-white' : 'bg-white border-borderSoft text-inkMuted hover:bg-surfaceAlt'
+          }">${txt.statusKnown}</button>
         </div>
+
         ${
-          w.root && rootMatchesCount > 0
-            ? `<button type="button" id="btn-mark-root" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-goldTint hover:bg-amber-100 border border-goldEdge text-goldBrand text-xs font-semibold transition-colors cursor-pointer">${txt.markRootKnown(w.root, rootMatchesCount)}</button>`
+          w.root && rootMatchesCount > 1
+            ? `<button type="button" id="btn-mark-root" class="w-full mt-2.5 px-3 py-2.5 rounded-xl bg-goldTint hover:bg-amber-100 border border-goldEdge text-goldBrand text-xs font-bold transition-colors cursor-pointer">${txt.markRootKnown(w.root, rootMatchesCount)}</button>`
             : ''
         }
       </div>
     </div>
   `;
 
-  panel.querySelectorAll('[data-set]').forEach((btn) => {
-    btn.addEventListener('click', () => setWordStatus(w.ar, btn.dataset.set));
+  panel.querySelectorAll('[data-set-status]').forEach((btn) => {
+    btn.addEventListener('click', () => setWordStatus(w.ar, btn.dataset.setStatus));
   });
 
-  const rootBtn = panel.querySelector('#btn-mark-root');
-  if (rootBtn) rootBtn.addEventListener('click', () => setRootKnown(w.root));
+  const markRootBtn = panel.querySelector('#btn-mark-root');
+  if (markRootBtn) {
+    markRootBtn.addEventListener('click', () => setRootKnown(w.root));
+  }
 
   panel.querySelector('#btn-play-audio').addEventListener('click', () => playWordAudio(w));
 }
 
-function playWordAudio(w) {
+function playWordAudio(wordObj) {
+  if (!wordObj) return;
   if (activeAudio) {
     activeAudio.pause();
     activeAudio = null;
   }
-  const key = `${w.verseKey}:${w.idx}`;
+
+  const key = `${wordObj.verseKey}:${wordObj.idx}`;
   playingWordKey = key;
   renderInspector();
 
-  const finish = () => {
-    playingWordKey = null;
-    renderInspector();
+  const onDone = () => {
+    if (playingWordKey === key) {
+      playingWordKey = null;
+      renderInspector();
+    }
   };
 
-  if (w.audioUrl) {
-    const audio = new Audio(w.audioUrl);
-    activeAudio = audio;
-    audio.onended = finish;
-    audio.onerror = () => {
-      speakFallback(w.ar, finish);
-    };
-    audio.play().catch(() => speakFallback(w.ar, finish));
+  if (wordObj.audioUrl) {
+    try {
+      const audio = new Audio(wordObj.audioUrl);
+      activeAudio = audio;
+      audio.onended = onDone;
+      audio.onerror = () => speakFallback(wordObj.ar, onDone);
+      audio.play().catch(() => speakFallback(wordObj.ar, onDone));
+    } catch (e) {
+      speakFallback(wordObj.ar, onDone);
+    }
   } else {
-    speakFallback(w.ar, finish);
+    speakFallback(wordObj.ar, onDone);
+  }
+}
+
+function getQuizScopeVerses() {
+  if (state.quizScope === 'saved') {
+    return state.savedVerses.map((v) => {
+      const sNum = Number((v.key || '').split(':')[0]);
+      const meta = SURAH_LIST.find((s) => s.id === sNum);
+      return { verse: v, surahName: meta ? `Surah ${meta.name}` : `Surah ${sNum}` };
+    });
+  }
+  if (state.quizScope === 'current') {
+    const meta = getSurahMeta();
+    const verses = state.surahCache[state.surahId] || [];
+    return verses.map((v) => ({ verse: v, surahName: `Surah ${meta.name}` }));
+  }
+  // 'all_surahs': all loaded short surahs
+  return SURAH_LIST.flatMap((s) =>
+    (state.surahCache[s.id] || []).map((v) => ({ verse: v, surahName: `Surah ${s.name}` }))
+  );
+}
+
+function getQuizScopeWords() {
+  return getQuizScopeVerses().flatMap(({ verse }) =>
+    verse.words.map((w, idx) => ({ ...w, verseKey: verse.key, idx }))
+  );
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/* ---------- MODE A: MATCH AYAH MEANINGS ---------- */
+function initAyahQuiz(keepSameVerse = false) {
+  const pool = getQuizScopeVerses().filter((item) => item.verse && item.verse.words && item.verse.words.length >= 2);
+  if (!pool.length) {
+    state.ayahQuiz.verse = null;
+    state.ayahQuiz.words = [];
+    state.ayahQuiz.scopeCompleted = false;
+    renderAyahQuiz();
+    return;
+  }
+
+  const solvedSet = new Set(state.solvedAyahKeys);
+  const unsolvedPool = pool.filter((p) => !solvedSet.has(p.verse.key));
+
+  // In 'all_surahs' scope, proactively preload more Juz Amma surahs when running low on unsolved ayahs
+  if (state.quizScope === 'all_surahs' && !keepSameVerse) {
+    const hasMoreUnloaded = getUnloadedQuizSurahIds().length > 0;
+    if (unsolvedPool.length === 0 && hasMoreUnloaded && !state.quizPreloadFailed) {
+      state.ayahQuiz.verse = null;
+      state.ayahQuiz.words = [];
+      state.ayahQuiz.scopeCompleted = false;
+      preloadNextQuizSurahs(4, true);
+      return;
+    } else if (unsolvedPool.length <= 4 && hasMoreUnloaded && !state.quizPreloadFailed) {
+      preloadNextQuizSurahs(3, false);
+    }
+  }
+
+  let chosen = null;
+  if (keepSameVerse && state.ayahQuiz.verse) {
+    chosen = { verse: state.ayahQuiz.verse, surahName: state.ayahQuiz.surahName };
+    state.ayahQuiz.scopeCompleted = false;
+  } else {
+    // If every ayah in the current scope has already been solved, show the completion screen instead of repeating!
+    if (unsolvedPool.length === 0) {
+      state.ayahQuiz.verse = null;
+      state.ayahQuiz.words = [];
+      state.ayahQuiz.scopeCompleted = true;
+      renderAyahQuiz();
+      return;
+    }
+
+    state.ayahQuiz.scopeCompleted = false;
+
+    // Exclude recently shown/skipped ayahs so pressing Next Ayah cycles cleanly through all remaining ayahs
+    const prevKey = state.ayahQuiz.verse ? state.ayahQuiz.verse.key : null;
+    if (prevKey && !state.ayahQuiz.recentKeys.includes(prevKey)) {
+      state.ayahQuiz.recentKeys.push(prevKey);
+    }
+    let freshPool = unsolvedPool.filter((p) => !state.ayahQuiz.recentKeys.includes(p.verse.key));
+    if (freshPool.length === 0) {
+      // Cycled through all unsolved ayahs once — reset skip history (still avoiding immediate repeat)
+      state.ayahQuiz.recentKeys = prevKey ? [prevKey] : [];
+      freshPool = unsolvedPool.length > 1 && prevKey
+        ? unsolvedPool.filter((p) => p.verse.key !== prevKey)
+        : unsolvedPool;
+    }
+
+    // Prefer ideal 3–6 word ayahs first, while still mixing in longer ayahs (sliced to 4–5 words)
+    const ideal = freshPool.filter((p) => p.verse.words.length >= 3 && p.verse.words.length <= 6);
+    const candidates = ideal.length > 0 && Math.random() < 0.78 ? ideal : freshPool;
+    chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  const allWords = chosen.verse.words;
+  let wordsSlice = allWords;
+  let isSliced = false;
+  let partIndex = null;
+
+  if (!state.ayahQuiz.fullAyahMode && allWords.length > 6) {
+    // Slice a contiguous 4- or 5-word learning segment
+    const segLen = allWords.length >= 10 ? 5 : Math.min(5, Math.max(4, Math.ceil(allWords.length / 2)));
+    const numParts = Math.ceil(allWords.length / segLen);
+    const pIdx = Math.floor(Math.random() * numParts);
+    const start = Math.min(pIdx * segLen, Math.max(0, allWords.length - segLen));
+    wordsSlice = allWords.slice(start, start + segLen);
+    isSliced = true;
+    partIndex = pIdx + 1;
+  }
+
+  const ids = wordsSlice.map((_, i) => i);
+  let shuffled = shuffleArray(ids);
+  // Ensure bank isn't accidentally in exact 0..N-1 order when N > 1
+  if (shuffled.length > 1 && shuffled.every((v, i) => v === i)) {
+    shuffled.push(shuffled.shift());
+  }
+
+  state.ayahQuiz.verse = chosen.verse;
+  state.ayahQuiz.surahName = chosen.surahName;
+  state.ayahQuiz.words = wordsSlice;
+  state.ayahQuiz.isSliced = isSliced;
+  state.ayahQuiz.partIndex = partIndex;
+  state.ayahQuiz.bankIds = shuffled;
+  state.ayahQuiz.slots = wordsSlice.map(() => null);
+  state.ayahQuiz.activeSlotIdx = 0;
+  state.ayahQuiz.checked = false;
+  state.ayahQuiz.slotResults = wordsSlice.map(() => null);
+  state.ayahQuiz.solved = false;
+  state.ayahQuiz.hintNote = '';
+
+  renderAyahQuiz();
+}
+
+function resetAyahRound() {
+  // Clear solved status only for verses in the active scope (keeps dashboard word mastery intact)
+  const scopeKeys = new Set(getQuizScopeVerses().map((item) => item.verse.key));
+  state.solvedAyahKeys = state.solvedAyahKeys.filter((k) => !scopeKeys.has(k));
+  state.ayahQuiz.recentKeys = [];
+  state.ayahQuiz.scopeCompleted = false;
+  state.quizPreloadFailed = false;
+  persistStorage();
+  initAyahQuiz(false);
+}
+
+function findNextEmptySlot(fromIdx = 0) {
+  const slots = state.ayahQuiz.slots;
+  for (let i = fromIdx; i < slots.length; i++) {
+    if (slots[i] === null) return i;
+  }
+  for (let i = 0; i < fromIdx; i++) {
+    if (slots[i] === null) return i;
+  }
+  return -1;
+}
+
+function placeChipInSlot(chipId, slotIdx) {
+  if (state.ayahQuiz.solved) return;
+  const aq = state.ayahQuiz;
+  if (slotIdx < 0 || slotIdx >= aq.slots.length) return;
+
+  // Remove chipId from bank or from another slot if it was already placed
+  const bankPos = aq.bankIds.indexOf(chipId);
+  const prevSlotIdx = aq.slots.indexOf(chipId);
+
+  const existingInTarget = aq.slots[slotIdx];
+
+  if (prevSlotIdx !== -1 && prevSlotIdx !== slotIdx) {
+    // Swap between two slots
+    aq.slots[prevSlotIdx] = existingInTarget;
+    aq.slots[slotIdx] = chipId;
+  } else if (bankPos !== -1) {
+    aq.bankIds.splice(bankPos, 1);
+    if (existingInTarget !== null) {
+      aq.bankIds.push(existingInTarget);
+    }
+    aq.slots[slotIdx] = chipId;
+  }
+
+  aq.checked = false;
+  aq.slotResults = aq.words.map(() => null);
+  aq.hintNote = '';
+  const nextEmpty = findNextEmptySlot(slotIdx + 1);
+  aq.activeSlotIdx = nextEmpty !== -1 ? nextEmpty : slotIdx;
+  renderAyahQuiz();
+}
+
+function returnSlotToBank(slotIdx) {
+  if (state.ayahQuiz.solved) return;
+  const aq = state.ayahQuiz;
+  const chipId = aq.slots[slotIdx];
+  if (chipId === null) {
+    aq.activeSlotIdx = slotIdx;
+    renderAyahQuiz();
+    return;
+  }
+  aq.slots[slotIdx] = null;
+  if (!aq.bankIds.includes(chipId)) aq.bankIds.push(chipId);
+  aq.activeSlotIdx = slotIdx;
+  aq.checked = false;
+  aq.slotResults = aq.words.map(() => null);
+  renderAyahQuiz();
+}
+
+function checkAyahQuiz() {
+  const aq = state.ayahQuiz;
+  if (!aq.words.length || aq.solved) return;
+
+  let wrongCount = 0;
+  aq.slotResults = aq.slots.map((placedChipId, slotIdx) => {
+    if (placedChipId === null) {
+      wrongCount++;
+      return 'wrong';
+    }
+    // Duplicate-meaning-aware check: if two words share the exact same meaning, either chip is valid!
+    const expectedMeaning = getMeaning(aq.words[slotIdx]).trim().toLowerCase();
+    const placedMeaning = getMeaning(aq.words[placedChipId]).trim().toLowerCase();
+    const isCorrect = placedChipId === slotIdx || expectedMeaning === placedMeaning;
+    if (!isCorrect) wrongCount++;
+    return isCorrect ? 'correct' : 'wrong';
+  });
+
+  aq.checked = true;
+
+  if (wrongCount === 0) {
+    aq.solved = true;
+    aq.hintNote = '';
+    state.quiz.score += aq.words.length;
+    state.quiz.streak += 1;
+    // Record this ayah as solved so it will not repeat until a new round is started
+    if (aq.verse && !state.solvedAyahKeys.includes(aq.verse.key)) {
+      state.solvedAyahKeys.push(aq.verse.key);
+    }
+    // Mark all solved words as Known in shared vocabulary tracker
+    aq.words.forEach((w) => {
+      state.mastery[normAr(w.ar)] = 'known';
+    });
+    persistStorage();
+    renderDashboard();
+    renderHeaderAndLabels();
+  } else {
+    state.quiz.streak = 0;
+    aq.hintNote = t().ayahFixPrompt(wrongCount);
+    const firstWrong = aq.slotResults.indexOf('wrong');
+    if (firstWrong !== -1) aq.activeSlotIdx = firstWrong;
+  }
+
+  renderAyahQuiz();
+}
+
+function useAyahHint() {
+  const aq = state.ayahQuiz;
+  if (!aq.words.length || aq.solved) return;
+
+  // Find first empty or wrong slot
+  let targetSlot = aq.slots.findIndex((c, idx) => c === null || aq.slotResults[idx] === 'wrong');
+  if (targetSlot === -1) {
+    targetSlot = aq.slots.findIndex((c, idx) => {
+      if (c === null) return true;
+      return getMeaning(aq.words[c]).trim().toLowerCase() !== getMeaning(aq.words[idx]).trim().toLowerCase();
+    });
+  }
+  if (targetSlot === -1) return;
+
+  const targetWord = aq.words[targetSlot];
+  const expectedMeaning = getMeaning(targetWord).trim().toLowerCase();
+
+  // Locate the matching chip in bank or in a wrong slot
+  let chipToUse = aq.bankIds.find((id) => getMeaning(aq.words[id]).trim().toLowerCase() === expectedMeaning);
+  if (chipToUse === undefined) {
+    chipToUse = aq.slots.find(
+      (id, idx) => id !== null && idx !== targetSlot && getMeaning(aq.words[id]).trim().toLowerCase() === expectedMeaning
+    );
+  }
+  if (chipToUse === undefined) chipToUse = targetSlot;
+
+  placeChipInSlot(chipToUse, targetSlot);
+  const rootCore = targetWord.root && ROOTS[targetWord.root] ? ROOTS[targetWord.root][state.lang] : '';
+  aq.hintNote = t().hintPlaced(targetWord.ar, targetWord.root, rootCore);
+  renderAyahQuiz();
+}
+
+function resetAyahSlots() {
+  const aq = state.ayahQuiz;
+  if (!aq.words.length) return;
+  const ids = aq.words.map((_, i) => i);
+  aq.bankIds = shuffleArray(ids);
+  aq.slots = aq.words.map(() => null);
+  aq.activeSlotIdx = 0;
+  aq.checked = false;
+  aq.slotResults = aq.words.map(() => null);
+  aq.solved = false;
+  aq.hintNote = '';
+  renderAyahQuiz();
+}
+
+function setAyahLengthMode(isFull) {
+  state.ayahQuiz.fullAyahMode = isFull;
+  renderHeaderAndLabels();
+  initAyahQuiz(true);
+}
+
+function renderAyahQuiz() {
+  const txt = t();
+  const aq = state.ayahQuiz;
+
+  document.getElementById('quiz-score').textContent = `${txt.score}: ${state.quiz.score}`;
+  document.getElementById('quiz-streak').textContent = `🔥 ${state.quiz.streak}`;
+
+  const cardsEl = document.getElementById('ayah-quiz-cards');
+  const bankEl = document.getElementById('ayah-quiz-bank');
+  const bankWrap = document.getElementById('ayah-quiz-bank-wrap');
+  const hintBanner = document.getElementById('ayah-quiz-hint-banner');
+  const celebBanner = document.getElementById('ayah-quiz-celebration');
+  const partBadge = document.getElementById('ayah-quiz-part');
+  const progressBadge = document.getElementById('ayah-quiz-progress');
+
+  // Compute solved progress in the current scope
+  const scopeVerses = getQuizScopeVerses().filter((item) => item.verse && item.verse.words && item.verse.words.length >= 2);
+  const solvedSet = new Set(state.solvedAyahKeys);
+  const solvedInScope = scopeVerses.filter((p) => solvedSet.has(p.verse.key)).length;
+  progressBadge.textContent = txt.ayahSolvedProgress(solvedInScope, scopeVerses.length);
+
+  if (state.loadingMoreQuiz && (!aq.verse || !aq.words.length)) {
+    document.getElementById('ayah-quiz-ref').textContent = '…';
+    partBadge.classList.add('hidden');
+    cardsEl.innerHTML = `<div dir="ltr" class="py-10 text-center text-sm font-medium text-inkMuted">${txt.loadingMoreAyahs}</div>`;
+    bankWrap.classList.add('hidden');
+    hintBanner.classList.add('hidden');
+    celebBanner.classList.add('hidden');
+    document.getElementById('btn-ayah-check').disabled = true;
+    return;
+  }
+
+  if (aq.scopeCompleted) {
+    document.getElementById('ayah-quiz-ref').textContent = '✓';
+    partBadge.classList.add('hidden');
+    cardsEl.innerHTML = `
+      <div dir="ltr" class="w-full max-w-lg mx-auto rounded-2xl bg-emeraldTint/60 border border-emeraldEdge p-6 text-center space-y-3 animate-fade-slide">
+        <h3 class="text-base sm:text-lg font-bold text-emeraldBrand">${txt.scopeCompletedTitle}</h3>
+        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${txt.scopeCompletedDesc}</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <button type="button" onclick="resetAyahRound()" class="px-4 py-2.5 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">${txt.restartRoundBtn}</button>
+          ${
+            state.quizScope !== 'all_surahs'
+              ? `<button type="button" onclick="setQuizScope('all_surahs')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-surfaceAlt border border-borderSoft text-ink text-xs sm:text-sm font-semibold cursor-pointer">${txt.switchAllSurahsBtn}</button>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+    bankWrap.classList.add('hidden');
+    hintBanner.classList.add('hidden');
+    celebBanner.classList.add('hidden');
+    document.getElementById('btn-ayah-check').disabled = true;
+    return;
+  }
+
+  if (!aq.verse || !aq.words.length) {
+    document.getElementById('ayah-quiz-ref').textContent = '—';
+    partBadge.classList.add('hidden');
+    cardsEl.innerHTML = `<div dir="ltr" class="py-10 text-center text-sm text-inkMuted">${txt.noAyahsInScope}</div>`;
+    bankWrap.classList.add('hidden');
+    hintBanner.classList.add('hidden');
+    celebBanner.classList.add('hidden');
+    document.getElementById('btn-ayah-check').disabled = true;
+    return;
+  }
+
+  bankWrap.classList.remove('hidden');
+  document.getElementById('ayah-quiz-ref').textContent = `${aq.surahName} · ${aq.verse.key}`;
+  if (aq.isSliced && aq.partIndex) {
+    partBadge.textContent = txt.partLabel(aq.partIndex, aq.words.length);
+    partBadge.classList.remove('hidden');
+  } else {
+    partBadge.classList.add('hidden');
+  }
+
+  // Render RTL Ayah Word Cards with Meaning Drop Slots Underneath
+  cardsEl.innerHTML = aq.words
+    .map((w, idx) => {
+      const placedChipId = aq.slots[idx];
+      const result = aq.slotResults[idx];
+      const isActive = !aq.solved && aq.activeSlotIdx === idx;
+
+      let slotCls =
+        'drop-slot w-full rounded-xl px-2.5 py-2 flex items-center justify-center text-center text-xs font-semibold cursor-pointer select-none relative ';
+      if (result === 'correct') {
+        slotCls += 'bg-emeraldTint border-2 border-emeraldBrand text-emeraldBrand ';
+      } else if (result === 'wrong') {
+        slotCls += 'bg-red-50 border-2 border-red-400 text-red-700 ';
+      } else if (placedChipId !== null) {
+        slotCls += 'bg-white border-2 border-emeraldEdge text-ink shadow-2xs hover:border-emeraldBrand ';
+      } else if (isActive) {
+        slotCls += 'bg-emeraldTint/40 border-2 border-dashed border-emeraldBrand text-emeraldBrand ring-2 ring-emeraldBrand/20 ';
+      } else {
+        slotCls += 'bg-surfaceAlt/60 border-2 border-dashed border-borderSoft text-inkMuted hover:border-emeraldEdge ';
+      }
+
+      const badgeHtml =
+        result === 'correct'
+          ? '<span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-emeraldBrand text-white text-[11px] font-bold flex items-center justify-center shadow-xs">✓</span>'
+          : result === 'wrong'
+          ? '<span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs">✕</span>'
+          : '';
+
+      return `
+        <div class="ayah-quiz-word-card bg-canvas border border-borderSoft rounded-2xl p-3 flex flex-col justify-between items-center gap-2.5 shadow-2xs">
+          <div class="w-full flex flex-col items-center relative overflow-visible">
+            <button type="button" data-ayah-audio="${idx}" title="${txt.listen}" class="self-end w-6 h-6 rounded-full bg-white hover:bg-emeraldTint border border-borderSoft text-[11px] flex items-center justify-center cursor-pointer text-inkMuted hover:text-emeraldBrand">🔊</button>
+            <span class="ayah-quiz-arabic text-ink">${w.ar}</span>
+            ${aq.showTranslit && w.tr ? `<span dir="ltr" class="text-[11px] font-medium text-goldBrand -mt-1">${w.tr}</span>` : ''}
+          </div>
+
+          <div dir="ltr" data-slot-idx="${idx}" ${placedChipId !== null && !aq.solved ? `draggable="true" data-drag-chip="${placedChipId}"` : ''} class="${slotCls}">
+            ${badgeHtml}
+            <span>${placedChipId !== null ? getMeaning(aq.words[placedChipId]) : txt.placeMeaning}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  // Bind audio, click, and drag-and-drop on slots
+  cardsEl.querySelectorAll('[data-ayah-audio]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.ayahAudio);
+      if (aq.words[idx]) playWordAudio({ ...aq.words[idx], verseKey: aq.verse.key, idx });
+    });
+  });
+
+  cardsEl.querySelectorAll('[data-slot-idx]').forEach((slotEl) => {
+    const slotIdx = Number(slotEl.dataset.slotIdx);
+    slotEl.addEventListener('click', () => returnSlotToBank(slotIdx));
+
+    slotEl.addEventListener('dragstart', (e) => {
+      const chipId = slotEl.dataset.dragChip;
+      if (chipId === undefined) return;
+      e.dataTransfer.setData('text/plain', chipId);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    slotEl.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      slotEl.classList.add('drop-slot-over');
+    });
+
+    slotEl.addEventListener('dragleave', () => {
+      slotEl.classList.remove('drop-slot-over');
+    });
+
+    slotEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      slotEl.classList.remove('drop-slot-over');
+      const raw = e.dataTransfer.getData('text/plain');
+      if (raw !== '') placeChipInSlot(Number(raw), slotIdx);
+    });
+  });
+
+  // Render Shuffled Meaning Bank
+  document.getElementById('ayah-bank-count').textContent =
+    aq.bankIds.length > 0 ? txt.bankRemaining(aq.bankIds.length) : '';
+
+  if (aq.bankIds.length === 0) {
+    bankEl.innerHTML = `<span class="text-xs font-semibold text-emeraldBrand">${aq.solved ? '✓' : txt.bankAllPlaced}</span>`;
+  } else {
+    bankEl.innerHTML = aq.bankIds
+      .map(
+        (chipId) => `
+        <button type="button" draggable="true" data-bank-chip="${chipId}" class="meaning-bank-chip px-3.5 py-2 rounded-xl bg-white hover:bg-emeraldTint border border-borderSoft hover:border-emeraldBrand text-xs sm:text-sm font-semibold text-ink shadow-2xs cursor-grab active:cursor-grabbing">
+          ${getMeaning(aq.words[chipId])}
+        </button>
+      `
+      )
+      .join('');
+
+    bankEl.querySelectorAll('[data-bank-chip]').forEach((chipBtn) => {
+      const chipId = Number(chipBtn.dataset.bankChip);
+      chipBtn.addEventListener('click', () => {
+        let target = aq.activeSlotIdx;
+        if (target < 0 || target >= aq.slots.length || aq.slots[target] !== null) {
+          target = findNextEmptySlot(0);
+        }
+        if (target !== -1) placeChipInSlot(chipId, target);
+      });
+
+      chipBtn.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', String(chipId));
+        e.dataTransfer.effectAllowed = 'move';
+      });
+    });
+  }
+
+  // Allow dragging a placed chip back to the bank
+  bankWrap.ondragover = (e) => {
+    e.preventDefault();
+    bankWrap.classList.add('ring-2', 'ring-emeraldBrand/30');
+  };
+  bankWrap.ondragleave = () => {
+    bankWrap.classList.remove('ring-2', 'ring-emeraldBrand/30');
+  };
+  bankWrap.ondrop = (e) => {
+    e.preventDefault();
+    bankWrap.classList.remove('ring-2', 'ring-emeraldBrand/30');
+    const raw = e.dataTransfer.getData('text/plain');
+    if (raw === '') return;
+    const chipId = Number(raw);
+    const slotIdx = aq.slots.indexOf(chipId);
+    if (slotIdx !== -1) returnSlotToBank(slotIdx);
+  };
+
+  // Hint & Celebration Banners
+  if (aq.hintNote && !aq.solved) {
+    hintBanner.textContent = aq.hintNote;
+    hintBanner.classList.remove('hidden');
+  } else {
+    hintBanner.classList.add('hidden');
+  }
+
+  if (aq.solved) {
+    document.getElementById('ayah-quiz-celebration-title').textContent = txt.ayahSolvedTitle;
+    document.getElementById('ayah-quiz-celebration-trans').textContent = aq.verse[state.lang] || aq.verse.en || '';
+    celebBanner.classList.remove('hidden');
+  } else {
+    celebBanner.classList.add('hidden');
+  }
+
+  document.getElementById('btn-ayah-check').disabled = aq.solved || aq.slots.every((s) => s === null);
+}
+
+/* ---------- MODE B: SINGLE WORD DRILL ---------- */
+function initQuizQuestion() {
+  const pool = getQuizScopeWords();
+  if (!pool.length) return;
+  const unmastered = pool.filter((w) => getStatus(w.ar) !== 'known');
+  if (state.quizScope === 'all_surahs' && unmastered.length <= 5 && getUnloadedQuizSurahIds().length > 0 && !state.quizPreloadFailed) {
+    preloadNextQuizSurahs(3, false);
+  }
+  const baseCandidates = unmastered.length > 0 ? unmastered : pool;
+  let fresh = baseCandidates.filter((w) => !state.quiz.recentAr.includes(normAr(w.ar)));
+  if (!fresh.length) {
+    state.quiz.recentAr = state.quiz.currentWord ? [normAr(state.quiz.currentWord.ar)] : [];
+    fresh = baseCandidates.length > 1 && state.quiz.currentWord
+      ? baseCandidates.filter((w) => normAr(w.ar) !== normAr(state.quiz.currentWord.ar))
+      : baseCandidates;
+  }
+  const target = fresh[Math.floor(Math.random() * fresh.length)];
+  state.quiz.recentAr.push(normAr(target.ar));
+
+  state.quiz.currentWord = target;
+  state.quiz.answered = false;
+  state.quiz.chosen = null;
+  buildQuizOptions();
+  renderQuiz();
+}
+
+function buildQuizOptions() {
+  const target = state.quiz.currentWord;
+  if (!target) return;
+  const correct = getMeaning(target);
+  const pool = getAllStudyPoolWords();
+  const distractors = [...new Set(pool.map(getMeaning).filter((m) => m && m !== correct && m !== '—'))]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+  state.quiz.options = [correct, ...distractors].sort(() => Math.random() - 0.5);
+}
+
+function renderQuiz() {
+  if (state.quizMode === 'ayah') {
+    document.getElementById('quiz-mode-ayah').classList.remove('hidden');
+    document.getElementById('quiz-mode-word').classList.add('hidden');
+    if (!state.ayahQuiz.verse && !state.ayahQuiz.scopeCompleted && !state.loadingMoreQuiz) initAyahQuiz();
+    else renderAyahQuiz();
+    return;
+  }
+
+  document.getElementById('quiz-mode-ayah').classList.add('hidden');
+  document.getElementById('quiz-mode-word').classList.remove('hidden');
+
+  if (!state.quiz.currentWord) {
+    initQuizQuestion();
+    return;
+  }
+  const txt = t();
+  const target = state.quiz.currentWord;
+  const correct = getMeaning(target);
+  if (!state.quiz.options.includes(correct)) buildQuizOptions();
+
+  document.getElementById('quiz-score').textContent = `${txt.score}: ${state.quiz.score}`;
+  document.getElementById('quiz-streak').textContent = `🔥 ${state.quiz.streak}`;
+  document.getElementById('quiz-ref-pill').textContent = target.verseKey || '';
+  document.getElementById('quiz-arabic').textContent = target.ar;
+  document.getElementById('quiz-translit').textContent = target.tr || '';
+  document.getElementById('quiz-root-badge').innerHTML = target.root
+    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldTint border border-goldEdge text-xs font-semibold text-goldBrand">${txt.rootHint}: <span dir="rtl" class="font-arabic text-base leading-none">${target.root}</span></span>`
+    : '';
+
+  const fb = document.getElementById('quiz-feedback');
+  if (!state.quiz.answered) {
+    fb.textContent = '';
+  } else if (state.quiz.chosen === correct) {
+    fb.className = 'min-h-[24px] text-sm font-bold mt-4 mb-3 text-emeraldBrand';
+    fb.textContent = txt.correctMsg;
+  } else {
+    fb.className = 'min-h-[24px] text-sm font-bold mt-4 mb-3 text-red-700';
+    fb.textContent = `${txt.wrongMsg} ${correct}`;
+  }
+
+  const optBox = document.getElementById('quiz-options');
+  optBox.innerHTML = state.quiz.options
+    .map((opt) => {
+      let cls = 'w-full px-4 py-3.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ';
+      if (!state.quiz.answered) {
+        cls += 'bg-canvas hover:bg-emeraldTint/50 border-borderSoft hover:border-emeraldBrand text-ink';
+      } else if (opt === correct) {
+        cls += 'bg-emeraldTint border-emeraldBrand text-emeraldBrand ring-1 ring-emeraldBrand';
+      } else if (opt === state.quiz.chosen) {
+        cls += 'bg-red-50 border-red-400 text-red-700';
+      } else {
+        cls += 'bg-surfaceAlt/50 border-borderSoft text-inkMuted opacity-60';
+      }
+      return `<button type="button" ${state.quiz.answered ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+    })
+    .join('');
+
+  optBox.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+      state.quiz.chosen = btn.textContent;
+      if (btn.textContent === correct) {
+        state.quiz.score++;
+        state.quiz.streak++;
+        setWordStatus(target.ar, 'known');
+      } else {
+        state.quiz.streak = 0;
+      }
+      renderQuiz();
+    });
+  });
+}
+
+function setQuizMode(mode) {
+  state.quizMode = mode;
+  renderHeaderAndLabels();
+  if (mode === 'ayah') {
+    if (!state.ayahQuiz.verse) initAyahQuiz();
+    else renderQuiz();
+  } else {
+    if (!state.quiz.currentWord) initQuizQuestion();
+    else renderQuiz();
   }
 }
 
@@ -1974,91 +2931,6 @@ function renderRoots() {
   });
 }
 
-function initQuizQuestion() {
-  const pool = state.quizScope === 'current' ? getCurrentSurahWords() : getAllStudyPoolWords();
-  if (!pool.length) return;
-  const unmastered = pool.filter((w) => getStatus(w.ar) !== 'known');
-  const candidates = unmastered.length > 0 ? unmastered : pool;
-  const target = candidates[Math.floor(Math.random() * candidates.length)];
-
-  state.quiz.currentWord = target;
-  state.quiz.answered = false;
-  state.quiz.chosen = null;
-  buildQuizOptions();
-  renderQuiz();
-}
-
-function buildQuizOptions() {
-  const target = state.quiz.currentWord;
-  if (!target) return;
-  const correct = getMeaning(target);
-  const pool = getAllStudyPoolWords();
-  const distractors = [...new Set(pool.map(getMeaning).filter((m) => m && m !== correct && m !== '—'))]
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
-  state.quiz.options = [correct, ...distractors].sort(() => Math.random() - 0.5);
-}
-
-function renderQuiz() {
-  if (!state.quiz.currentWord) {
-    initQuizQuestion();
-    return;
-  }
-  const txt = t();
-  const target = state.quiz.currentWord;
-  const correct = getMeaning(target);
-  if (!state.quiz.options.includes(correct)) buildQuizOptions();
-
-  document.getElementById('quiz-score').textContent = `${txt.score}: ${state.quiz.score}`;
-  document.getElementById('quiz-ref-pill').textContent = target.verseKey || '';
-  document.getElementById('quiz-arabic').textContent = target.ar;
-  document.getElementById('quiz-translit').textContent = target.tr || '';
-  document.getElementById('quiz-root-badge').innerHTML = target.root
-    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldTint border border-goldEdge text-xs font-semibold text-goldBrand">${txt.rootHint}: <span dir="rtl" class="font-arabic text-base leading-none">${target.root}</span></span>`
-    : '';
-
-  const fb = document.getElementById('quiz-feedback');
-  if (!state.quiz.answered) {
-    fb.textContent = '';
-  } else if (state.quiz.chosen === correct) {
-    fb.className = 'min-h-[24px] text-sm font-bold mt-4 mb-3 text-emeraldBrand';
-    fb.textContent = txt.correctMsg;
-  } else {
-    fb.className = 'min-h-[24px] text-sm font-bold mt-4 mb-3 text-red-700';
-    fb.textContent = `${txt.wrongMsg} ${correct}`;
-  }
-
-  const optBox = document.getElementById('quiz-options');
-  optBox.innerHTML = state.quiz.options
-    .map((opt) => {
-      let cls = 'w-full px-4 py-3.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ';
-      if (!state.quiz.answered) {
-        cls += 'bg-canvas hover:bg-emeraldTint/50 border-borderSoft hover:border-emeraldBrand text-ink';
-      } else if (opt === correct) {
-        cls += 'bg-emeraldTint border-emeraldBrand text-emeraldBrand ring-1 ring-emeraldBrand';
-      } else if (opt === state.quiz.chosen) {
-        cls += 'bg-red-50 border-red-400 text-red-700';
-      } else {
-        cls += 'bg-surfaceAlt/50 border-borderSoft text-inkMuted opacity-60';
-      }
-      return `<button type="button" ${state.quiz.answered ? 'disabled' : ''} class="${cls}">${opt}</button>`;
-    })
-    .join('');
-
-  optBox.querySelectorAll('button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (state.quiz.answered) return;
-      state.quiz.answered = true;
-      state.quiz.chosen = btn.textContent;
-      if (btn.textContent === correct) {
-        state.quiz.score++;
-        setWordStatus(target.ar, 'known');
-      }
-      renderQuiz();
-    });
-  });
-}
-
 /* =========================================================================
  * 9. AYAH LOOKUP & SAVED DECK HANDLERS (Quran.com API v4)
  * ========================================================================= */
@@ -2096,24 +2968,26 @@ async function handleLookup(rawQuery) {
       }
       state.selectedWord = { ...state.lookupResults[0].words[0], verseKey: state.lookupResults[0].key, idx: 0, surahId: null };
       renderAll();
-    } catch (e) {
+    } catch (err) {
       statusEl.textContent = t().notFound;
     }
   } else {
+    state.lookupResults = [];
     try {
       const res = await fetch(`https://api.quran.com/api/v4/search?q=${encodeURIComponent(q)}&size=6&language=${state.lang}`);
+      if (!res.ok) throw new Error('Search failed');
       const data = await res.json();
       const hits = data?.search?.results || [];
       statusEl.textContent = hits.length ? '' : t().notFound;
       resultsEl.innerHTML = hits
         .map(
           (hit) => `
-          <div class="py-3 flex items-center justify-between gap-3">
-            <div>
-              <span class="px-2 py-0.5 rounded bg-emeraldTint text-emeraldBrand text-xs font-bold">${hit.verse_key}</span>
-              <p class="text-xs sm:text-sm text-ink mt-1">${cleanHtml(hit.translations?.[0]?.text || '')}</p>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emeraldTint text-emeraldBrand text-xs font-bold">${hit.verse_key}</span>
+              <p class="text-xs sm:text-sm text-ink leading-relaxed">${cleanHtml(hit.translations?.[0]?.text || '')}</p>
             </div>
-            <button type="button" data-load-key="${hit.verse_key}" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-semibold cursor-pointer shrink-0">${t().loadWordByWord}</button>
+            <button type="button" data-load-key="${hit.verse_key}" class="px-3 py-1.5 rounded-xl bg-emeraldBrand hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer shrink-0 self-start sm:self-center">${t().loadWordByWord}</button>
           </div>
         `
         )
@@ -2125,7 +2999,7 @@ async function handleLookup(rawQuery) {
           handleLookup(btn.dataset.loadKey);
         });
       });
-    } catch (e) {
+    } catch (err) {
       statusEl.textContent = t().notFound;
     }
   }
@@ -2178,7 +3052,14 @@ function switchTab(tab) {
   }
 
   renderAll();
-  if (tab === 'quiz') initQuizQuestion();
+  if (tab === 'quiz') {
+    if (state.quizMode === 'ayah') {
+      if (!state.ayahQuiz.verse) initAyahQuiz();
+      else renderQuiz();
+    } else {
+      initQuizQuestion();
+    }
+  }
 }
 
 function stepSurah(delta) {
@@ -2219,8 +3100,12 @@ function setRootsScope(scope) {
 
 function setQuizScope(scope) {
   state.quizScope = scope;
+  state.ayahQuiz.recentKeys = [];
+  state.ayahQuiz.scopeCompleted = false;
+  state.quizPreloadFailed = false;
   renderHeaderAndLabels();
-  initQuizQuestion();
+  if (state.quizMode === 'ayah') initAyahQuiz();
+  else initQuizQuestion();
 }
 
 function openResetModal() {
@@ -2231,11 +3116,19 @@ function closeResetModal() {
 }
 function confirmReset() {
   state.mastery = {};
+  state.solvedAyahKeys = [];
+  state.ayahQuiz.recentKeys = [];
+  state.ayahQuiz.scopeCompleted = false;
   state.quiz.score = 0;
+  state.quiz.streak = 0;
+  state.quiz.recentAr = [];
   persistStorage();
   closeResetModal();
   renderAll();
-  if (state.tab === 'quiz') initQuizQuestion();
+  if (state.tab === 'quiz') {
+    if (state.quizMode === 'ayah') initAyahQuiz();
+    else initQuizQuestion();
+  }
   showToast(t().toastReset);
 }
 
@@ -2299,6 +3192,11 @@ document.querySelectorAll('.preset-chip').forEach((chip) => {
 
 document.getElementById('root-search').addEventListener('input', renderRoots);
 document.getElementById('quiz-next').addEventListener('click', initQuizQuestion);
+document.getElementById('quiz-scope-select').addEventListener('change', (e) => setQuizScope(e.target.value));
+document.getElementById('ayah-toggle-translit').addEventListener('change', (e) => {
+  state.ayahQuiz.showTranslit = e.target.checked;
+  renderAyahQuiz();
+});
 
 // Boot
 window.addEventListener('DOMContentLoaded', () => {
