@@ -452,8 +452,11 @@ const UI_TEXT = {
     offlineSurahError: 'Could not reach Quran.com API to load this surah. Check connection and retry.',
     retryBtn: 'Retry',
     rootLabel: 'Arabic Root',
-    particleLabel: 'Particle / Pronoun',
-    unmappedRoot: 'Contextual Word',
+    lemmaLabel: 'Lemma',
+    particleLabel: 'None (Particle / Pronoun)',
+    rootUnavailable: '—',
+    loadingMorph: 'Loading corpus…',
+    unmappedRoot: 'Content Word',
     posLabel: 'Part of Speech',
     verseRefLabel: 'Verse Reference',
     coreMeaning: 'Root Core Meaning',
@@ -550,8 +553,11 @@ const UI_TEXT = {
     offlineSurahError: 'Tidak dapat terhubung ke Quran.com API untuk memuat surah ini. Periksa koneksi lalu coba lagi.',
     retryBtn: 'Coba Lagi',
     rootLabel: 'Akar Kata Arab',
-    particleLabel: 'Huruf / Kata Ganti',
-    unmappedRoot: 'Kata Kontekstual',
+    lemmaLabel: 'Kata Dasar',
+    particleLabel: 'Tidak ada (Huruf / Dhamir)',
+    rootUnavailable: '—',
+    loadingMorph: 'Memuat data…',
+    unmappedRoot: 'Kata',
     posLabel: 'Jenis Kata',
     verseRefLabel: 'Referensi Ayat',
     coreMeaning: 'Makna Dasar Akar',
@@ -560,18 +566,18 @@ const UI_TEXT = {
     statusNew: 'Baru',
     statusLearning: 'Dipelajari',
     statusKnown: 'Dikuasai ✓',
-    markRootKnown: (r, n) => `Tandai ${n} kata berakar (${r}) sebagai Dikuasai`,
+    markRootKnown: (r, n) => `Tandai semua ${n} kata berakar (${r}) sebagai Dikuasai`,
     listen: 'Dengarkan',
     playing: 'Memutar...',
     rootsTitle: 'Penjelajah Akar Kata',
-    rootsDesc: 'Klik kata Arab mana saja untuk langsung melompat ke surah & ayatnya di Pembaca.',
+    rootsDesc: 'Klik kata Arab mana saja untuk langsung melompat ke surah dan ayatnya di Pembaca.',
     scopeCurrent: 'Surah Ini',
     scopeAllSurahs: 'Semua 23 Surah',
     scopeAllQuiz: 'Semua Surah + Tersimpan',
     searchPlaceholder: 'Cari akar kata, Arab, atau arti...',
-    noRoots: 'Tidak ada akar kata yang cocok.',
+    noRoots: 'Tidak ada akar kata yang cocok dengan pencarian Anda.',
     quizTitle: 'Kuis Kosakata Cepat',
-    quizDesc: 'Jawaban benar otomatis menandai kata sebagai Dikuasai.',
+    quizDesc: 'Jawaban benar otomatis menandai kata sebagai Dikuasai di semua surah.',
     quizModeAyah: 'Susun Arti Ayat',
     quizModeWord: 'Kuis Per Kata',
     scopeAllShort: 'Surah Pendek (Semua)',
@@ -579,11 +585,11 @@ const UI_TEXT = {
     ayahLenShort: '4–5 Kata',
     ayahLenFull: 'Ayat Penuh',
     showTranslit: 'Tampilkan Transliterasi',
-    ayahInstructions: 'Ketuk arti di bawah (atau seret & lepas) ke kotak di bawah kata Arab yang tepat dari kanan ke kiri.',
-    placeMeaning: 'Letakkan arti',
+    ayahInstructions: 'Ketuk arti di bawah (atau seret & lepas) ke bawah kata Arab yang sesuai dari kanan ke kiri.',
+    placeMeaning: 'Taruh arti',
     meaningBank: 'Pilihan Arti (Ketuk atau Seret)',
-    bankRemaining: (n) => `tersisa ${n}`,
-    bankAllPlaced: 'Semua arti terpasang — klik Periksa Jawaban!',
+    bankRemaining: (n) => `${n} tersisa`,
+    bankAllPlaced: 'Semua arti sudah terpasang — klik Periksa Jawaban!',
     checkAnswers: 'Periksa Jawaban',
     hintBtn: '💡 Petunjuk',
     resetSlotsBtn: 'Ulangi',
@@ -591,26 +597,26 @@ const UI_TEXT = {
     partLabel: (idx, count) => `Bagian ${idx} (${count} kata)`,
     hintPlaced: (ar, root, core) =>
       root
-        ? `Petunjuk: Arti "${ar}" dipasang · Akar (${root}): ${core || ''}`
-        : `Petunjuk: Arti "${ar}" dipasang`,
+        ? `Petunjuk: Arti untuk "${ar}" dipasang · Akar (${root}): ${core || ''}`
+        : `Petunjuk: Arti untuk "${ar}" dipasang`,
     ayahSolvedTitle: '🎉 MasyaAllah! Ayat Dikuasai — Semua kata ditandai Dikuasai',
-    ayahFixPrompt: (wrong) => `${wrong} kotak belum tepat. Klik kotak merah untuk mengganti jawabannya.`,
-    noAyahsInScope: 'Belum ada ayat di cakupan ini. Simpan ayat dulu atau ganti cakupan.',
+    ayahFixPrompt: (wrong) => `${wrong} kotak perlu diperiksa lagi. Klik kotak merah untuk menukar atau memperbaikinya.`,
+    noAyahsInScope: 'Belum ada ayat di cakupan ini. Simpan ayat atau ganti cakupan.',
     ayahSolvedProgress: (done, total) => `${done} / ${total} selesai`,
-    loadingMoreAyahs: 'Memuat lebih banyak ayat Juz Amma untuk kuis...',
-    scopeCompletedTitle: '🏆 MasyaAllah! Semua ayat di cakupan ini sudah kamu selesaikan!',
-    scopeCompletedDesc: 'Penguasaan kosakatamu sudah tersimpan. Mulai ronde baru untuk mengulang, atau ganti ke surah lain.',
+    loadingMoreAyahs: 'Memuat lebih banyak ayat Juz Amma untuk kuis Anda...',
+    scopeCompletedTitle: '🏆 MasyaAllah! Semua ayat pada sesi ini sudah selesai!',
+    scopeCompletedDesc: 'Penguasaan kosakata Anda tersimpan. Mulai ronde baru untuk mengulang, atau pindah ke surah lain.',
     restartRoundBtn: 'Latihan Lagi (Ronde Baru)',
     switchAllSurahsBtn: 'Kuis Semua 23 Surah',
     score: 'Skor',
     rootHint: 'Akar',
-    correctMsg: 'Benar! Ditandai Dikuasai di semua surah.',
+    correctMsg: 'Benar! Ditandai sebagai Dikuasai di semua surah.',
     wrongMsg: 'Kurang tepat — arti yang benar:',
     nextWord: 'Kata Berikutnya →',
     modalResetTitle: 'Atur Ulang Progres Belajar?',
-    modalResetBody: 'Semua status penguasaan kata akan dikembalikan ke Baru.',
+    modalResetBody: 'Ini akan mengatur ulang semua status penguasaan kata kembali ke Baru.',
     modalCancel: 'Batal',
-    modalConfirm: 'Atur Ulang',
+    modalConfirm: 'Atur Ulang Semua',
     versesWord: 'ayat',
     toastRoot: (r, n) => `Akar (${r}) dikuasai — ${n} kata ditandai Dikuasai`,
     toastReset: 'Progres diatur ulang ke 0%',
@@ -618,273 +624,359 @@ const UI_TEXT = {
 };
 
 /* =========================================================================
- * 2. COMPREHENSIVE JUZ AMMA ROOTS DICTIONARY (EN & ID)
+ * 2. BILINGUAL ARABIC ROOT DICTIONARY (Juz Amma 93–114 + Core Quranic Roots)
  * ========================================================================= */
 const ROOTS = {
-  'س م و': { en: 'to be high, elevated; name', id: 'tinggi, mulia; nama' },
-  'أ ل ه': { en: 'to worship; deity, God (Allah)', id: 'menyembah; sesembahan, Allah' },
-  'ر ح م': { en: 'mercy, compassion, tenderness', id: 'rahmat, kasih sayang' },
-  'ح م د': { en: 'praise, gratitude, commendation', id: 'pujian, syukur' },
-  'ر ب ب': { en: 'lord, nurturer, sustainer, master', id: 'tuhan, pemelihara, pendidik' },
-  'ع ل م': { en: 'to know; sign, worlds/creation', id: 'mengetahui; tanda, alam semesta' },
-  'م ل ك': { en: 'to own, possess, rule, king', id: 'memiliki, menguasai, raja' },
-  'ي و م': { en: 'day, era, appointed time', id: 'hari, masa' },
+  // Al-Fatihah & Core Roots
+  'س م و': { en: 'highness, name, sky/heavens', id: 'tinggi, nama, langit' },
+  'أ ل ه': { en: 'deity, worship, Allah', id: 'sesembahan, menyembah, Allah' },
+  'ر ح م': { en: 'mercy, compassion, womb', id: 'rahmat, kasih sayang' },
+  'ح م د': { en: 'praise, gratitude', id: 'pujian, syukur' },
+  'ر ب ب': { en: 'Lord, nurturer, sustainer', id: 'Tuhan, pemelihara, pendidik' },
+  'ع ل م': { en: 'knowledge, worlds, to know', id: 'ilmu, alam semesta, mengetahui' },
+  'ي و م': { en: 'day, era', id: 'hari, masa' },
   'د ي ن': { en: 'recompense, judgment, religion', id: 'pembalasan, agama, ketundukan' },
-  'ع ب د': { en: 'to worship, serve humbly', id: 'menyembah, mengabdi' },
-  'ع و ن': { en: 'to help, assist, support', id: 'menolong, membantu' },
-  'ه د ي': { en: 'to guide, show the way', id: 'memberi petunjuk, membimbing' },
-  'ص ر ط': { en: 'clear, straight path', id: 'jalan yang jelas dan lurus' },
-  'ق و م': { en: 'to stand upright, establish, people', id: 'berdiri tegak, lurus, kaum' },
-  'ن ع م': { en: 'blessing, favor, grace, ease', id: 'nikmat, karunia' },
-  'غ ي ر': { en: 'other than, different, not', id: 'selain, bukan' },
-  'غ ض ب': { en: 'anger, wrath, displeasure', id: 'murka, marah' },
+  'ع ب د': { en: 'to worship, serve, servant', id: 'menyembah, mengabdi, hamba' },
+  'ع و ن': { en: 'to help, assist', id: 'menolong, membantu' },
+  'ه د ي': { en: 'to guide, guidance', id: 'memberi petunjuk, hidayah' },
+  'ص ر ط': { en: 'clear straight path', id: 'jalan yang jelas' },
+  'ق و م': { en: 'to stand upright, straight, people', id: 'berdiri tegak, lurus, kaum' },
+  'ن ع م': { en: 'blessing, favor, bliss', id: 'nikmat, karunia, kesenangan' },
+  'غ ي ر': { en: 'other than, change', id: 'selain, bukan, berubah' },
+  'غ ض ب': { en: 'anger, wrath', id: 'murka, marah' },
   'ض ل ل': { en: 'to go astray, lose the way', id: 'sesat, kehilangan arah' },
-  'ض ح و': { en: 'morning brightness, forenoon', id: 'waktu dhuha, cahaya pagi' },
-  'ل ي ل': { en: 'night, nighttime', id: 'malam' },
-  'س ج و': { en: 'to be calm, still, cover with darkness', id: 'tenang, sunyi, gelap gulita' },
-  'و د ع': { en: 'to leave, forsake, bid farewell', id: 'meninggalkan, membiarkan' },
-  'ق ل ي': { en: 'to hate, detest, be displeased', id: 'membenci, murka' },
-  'أ خ ر': { en: 'after, last, Hereafter', id: 'akhir, akhirat, kemudian' },
-  'خ ي ر': { en: 'good, better, best, wealth', id: 'kebaikan, lebih baik, harta' },
-  'أ و ل': { en: 'first, beginning, prior', id: 'pertama, permulaan' },
-  'ع ط و': { en: 'to give, grant, bestow', id: 'memberi, mengaruniakan' },
-  'ر ض ي': { en: 'to be pleased, satisfied, content', id: 'ridha, puas, senang' },
-  'ج د د': { en: 'to find, discover (وَجَدَ)', id: 'mendapati, menemukan' },
-  'ي ت م': { en: 'orphan, solitary', id: 'yatim' },
-  'أ و ي': { en: 'to shelter, give refuge', id: 'melindungi, memberi tempat' },
-  'ع و ل': { en: 'to be poor, needy, dependent', id: 'kekurangan, miskin' },
-  'غ ن ي': { en: 'to enrich, be self-sufficient', id: 'mencukupkan, kaya' },
-  'ق ه ر': { en: 'to overpower, oppress, subdue', id: 'menindas, memaksa, berkuasa' },
-  'س أ ل': { en: 'to ask, beg, question', id: 'meminta, bertanya' },
-  'ن ه ر': { en: 'to rebuke, repulse; river, daytime', id: 'menghardik; sungai, siang' },
-  'ح د ث': { en: 'to speak of, proclaim, narrate', id: 'menceritakan, menyebut-nyebut' },
-  'ش ر ح': { en: 'to expand, open wide, relieve', id: 'melapangkan, membuka' },
-  'ص د ر': { en: 'chest, breast, heart', id: 'dada, lubuk hati' },
-  'و ض ع': { en: 'to put down, remove, relieve', id: 'meletakkan, menghilangkan' },
-  'و ز ر': { en: 'heavy burden, load', id: 'beban berat' },
-  'ن ق ض': { en: 'to weigh down, break, violate', id: 'memberatkan, merusak' },
+
+  // Juz Amma (93–114) Roots
+  'ض ح و': { en: 'morning brightness, forenoon', id: 'waktu dhuha, terang pagi' },
+  'ل ي ل': { en: 'night', id: 'malam' },
+  'س ج و': { en: 'stillness, calm darkness', id: 'sunyi, tenang gelap' },
+  'و د ع': { en: 'to leave, forsake', id: 'meninggalkan' },
+  'ق ل ي': { en: 'to detest, be displeased', id: 'membenci, tidak suka' },
+  'أ خ ر': { en: 'last, end, Hereafter', id: 'akhir, akhirat' },
+  'خ ي ر': { en: 'good, better, wealth', id: 'baik, lebih baik, harta' },
+  'أ و ل': { en: 'first, beginning', id: 'pertama, permulaan' },
+  'س و ف': { en: 'soon, in the future', id: 'kelak, akan' },
+  'ع ط و': { en: 'to give, grant', id: 'memberi, mengaruniakan' },
+  'ر ض ي': { en: 'pleased, satisfaction', id: 'ridha, puas' },
+  'ج د د': { en: 'to find; new, earnest', id: 'mendapati; sungguh-sungguh' },
+  'و ج د': { en: 'to find, discover', id: 'mendapati, menemukan' },
+  'ي ت م': { en: 'orphan', id: 'anak yatim' },
+  'أ و ي': { en: 'shelter, refuge', id: 'melindungi, tempat bernaung' },
+  'ع و ل': { en: 'poor, needy, dependent', id: 'kekurangan, fakir' },
+  'غ ن ي': { en: 'rich, self-sufficient, avail', id: 'kaya, mencukupkan, berguna' },
+  'ق ه ر': { en: 'to overpower, oppress', id: 'menindas, berkuasa penuh' },
+  'س أ ل': { en: 'to ask, question, petitioner', id: 'bertanya, meminta' },
+  'ن ه ر': { en: 'to scold, repulse; river, daytime', id: 'menghardik; sungai, siang' },
+  'ح د ث': { en: 'to speak of, report, new event', id: 'menceritakan, menyatakan' },
+  'ش ر ح': { en: 'to expand, open wide', id: 'melapangkan, membuka' },
+  'ص د ر': { en: 'chest, heart; to proceed', id: 'dada, hati; keluar' },
+  'و ض ع': { en: 'to place, put down, remove', id: 'meletakkan, menghilangkan' },
+  'و ز ر': { en: 'burden, heavy load', id: 'beban berat' },
+  'ن ق ض': { en: 'to weigh down, break', id: 'memberatkan, merusak' },
   'ظ ه ر': { en: 'back; to appear, manifest', id: 'punggung; tampak' },
-  'ر ف ع': { en: 'to raise, elevate, exalt', id: 'meninggikan, mengangkat' },
-  'ذ ك ر': { en: 'mention, remembrance, honor', id: 'sebutan, mengingat, peringatan' },
-  'ع س ر': { en: 'hardship, difficulty', id: 'kesulitan, kesukaran' },
-  'ي س ر': { en: 'ease, relief, facility', id: 'kemudahan, kelapangan' },
-  'ف ر غ': { en: 'to finish, complete, be free', id: 'selesai dari urusan' },
-  'ن ص ب': { en: 'to strive hard, stand up in worship', id: 'bekerja keras, bersungguh-sungguh' },
-  'ر غ ب': { en: 'to turn with longing, desire', id: 'berharap, condong dengan cinta' },
-  'ت ي ن': { en: 'fig, fig tree', id: 'buah tin' },
-  'ز ي ت': { en: 'olive, oil', id: 'buah zaitun, minyak' },
-  'ط و ر': { en: 'Mount Sinai, mountain', id: 'Gunung Sinai' },
-  'ب ل د': { en: 'city, land, territory', id: 'negeri, kota' },
-  'أ م ن': { en: 'safe, secure; to believe, trust', id: 'aman; beriman, percaya' },
-  'خ ل ق': { en: 'to create, shape, fashion', id: 'menciptakan, membentuk' },
+  'ر ف ع': { en: 'to raise, elevate', id: 'meninggikan, mengangkat' },
+  'ذ ك ر': { en: 'remembrance, mention, reminder', id: 'mengingat, sebutan, peringatan' },
+  'ع س ر': { en: 'hardship, difficulty', id: 'kesulitan' },
+  'ي س ر': { en: 'ease, facility', id: 'kemudahan' },
+  'ف ر غ': { en: 'to finish, be free', id: 'selesai, luang' },
+  'ن ص ب': { en: 'to strive hard, toil', id: 'bersungguh-sungguh, bekerja keras' },
+  'ر غ ب': { en: 'to long for, desire', id: 'berharap, condong' },
+  'ت ي ن': { en: 'fig', id: 'buah tin' },
+  'ز ي ت': { en: 'olive, oil', id: 'zaitun, minyak' },
+  'ط و ر': { en: 'mountain (Mount Sinai)', id: 'gunung (Thur Sinai)' },
+  'ب ل د': { en: 'city, land', id: 'negeri, kota' },
+  'أ م ن': { en: 'faith, safety, trust', id: 'iman, aman, percaya' },
+  'خ ل ق': { en: 'to create, creation', id: 'menciptakan, makhluk' },
   'أ ن س': { en: 'mankind, human being', id: 'manusia' },
-  'ح س ن': { en: 'best, most beautiful, excellence', id: 'terbaik, paling indah, kebaikan' },
-  'ت ق م': { en: 'form, stature, mold', id: 'bentuk, struktur' },
-  'ر د د': { en: 'to return, reduce, send back', id: 'mengembalikan' },
-  'س ف ل': { en: 'lowest, bottom, down', id: 'paling rendah, bawah' },
-  'ع م ل': { en: 'to do, work, perform deeds', id: 'berbuat, beramal' },
-  'ص ل ح': { en: 'righteous, good, sound', id: 'saleh, baik' },
-  'أ ج ر': { en: 'reward, wage, recompense', id: 'pahala, ganjaran' },
-  'م ن ن': { en: 'to cut off, diminish; favor', id: 'terputus; karunia' },
-  'ك ذ ب': { en: 'to deny, lie, reject as false', id: 'mendustakan, berdusta' },
-  'ح ك م': { en: 'judge, wisdom, rule', id: 'hakim, hikmah, hukum' },
-  'ق ر أ': { en: 'to read, recite, proclaim', id: 'membaca' },
-  'ع ل ق': { en: 'clinging clot, attachment', id: 'segumpal darah yang melekat' },
-  'ك ر م': { en: 'Most Generous, noble, honored', id: 'Maha Pemurah, mulia' },
+  'ر د د': { en: 'to return, repel', id: 'mengembalikan, menolak' },
+  'س ف ل': { en: 'low, lowest', id: 'rendah, serendah-rendah' },
+  'ع م ل': { en: 'to do, work, deed', id: 'berbuat, amal, pekerjaan' },
+  'ص ل ح': { en: 'righteous, sound, good', id: 'saleh, baik' },
+  'أ ج ر': { en: 'reward, wage', id: 'pahala, upah' },
+  'م ن ن': { en: 'favor, cut off, bestow', id: 'karunia, terputus' },
+  'ك ذ ب': { en: 'to deny, lie', id: 'mendustakan, berdusta' },
+  'ح ك م': { en: 'to judge, wisdom, justice', id: 'menghakimi, hikmah, adil' },
+  'ق ر أ': { en: 'to read, recite', id: 'membaca' },
+  'ع ل ق': { en: 'clinging clot, attach', id: 'segumpal darah, melekat' },
+  'ك ر م': { en: 'generous, noble, honor', id: 'mulia, pemurah' },
   'ق ل م': { en: 'pen', id: 'pena' },
   'ط غ ي': { en: 'to transgress, exceed bounds', id: 'melampaui batas' },
-  'ر أ ي': { en: 'to see, consider, perceive', id: 'melihat, memandang' },
-  'ر ج ع': { en: 'to return, go back', id: 'kembali' },
-  'ن ه ي': { en: 'to forbid, prohibit', id: 'melarang' },
-  'ص ل و': { en: 'prayer, salah, worship', id: 'sholat, doa' },
-  'ت ق و': { en: 'righteousness, taqwa, mindfulness', id: 'takwa, menjaga diri' },
+  'ر أ ي': { en: 'to see, observe', id: 'melihat, memperhatikan' },
+  'ر ج ع': { en: 'to return', id: 'kembali' },
+  'ن ه ي': { en: 'to forbid, prevent', id: 'melarang' },
+  'ص ل و': { en: 'prayer, connection', id: 'sholat, doa' },
+  'ت ق و': { en: 'God-consciousness, piety', id: 'ketakwaan' },
   'ت و ل': { en: 'to turn away', id: 'berpaling' },
-  'س ف ع': { en: 'to drag, seize by forelock', id: 'menarik dengan keras' },
-  'ن ص ي': { en: 'forelock, brow', id: 'ubun-ubun' },
-  'خ ط أ': { en: 'sinful, erring, mistake', id: 'berdosa, salah' },
-  'د ع و': { en: 'to call, summon, supplicate', id: 'memanggil, berdoa' },
-  'ن د و': { en: 'council, assembly, associates', id: 'golongan, perkumpulan' },
-  'ز ب ن': { en: 'angels of punishment (Zabaniyah)', id: 'malaikat Zabaniyah' },
-  'ط و ع': { en: 'to obey, comply willingly', id: 'menaati, patuh' },
-  'س ج د': { en: 'to prostrate in worship', id: 'bersujud' },
-  'ق ر ب': { en: 'to draw near, close', id: 'mendekatkan diri, dekat' },
-  'ن ز ل': { en: 'to send down, descend, reveal', id: 'menurunkan, turun' },
-  'ق د ر': { en: 'decree, power, majesty, measure', id: 'kemuliaan, takdir, kuasa' },
+  'س ف ع': { en: 'to seize, drag', id: 'menarik, menyeret' },
+  'ن ص ي': { en: 'forelock', id: 'ubun-ubun' },
+  'خ ط أ': { en: 'sin, error, mistake', id: 'dosa, salah, durhaka' },
+  'د ع و': { en: 'to call, invite, supplicate', id: 'memanggil, menyeru, berdoa' },
+  'ن د و': { en: 'council, gathering', id: 'golongan, perkumpulan' },
+  'ز ب ن': { en: 'angels of Hell (Zabaniyah)', id: 'malaikat Zabaniyah' },
+  'ط و ع': { en: 'to obey, comply', id: 'menaati, menuruti' },
+  'س ج د': { en: 'to prostrate', id: 'sujud' },
+  'ق ر ب': { en: 'to draw near, close', id: 'dekat, mendekatkan diri' },
+  'ن ز ل': { en: 'to send down, descend', id: 'menurunkan, turun' },
+  'ق د ر': { en: 'decree, majesty, power', id: 'kemuliaan, takdir, kuasa' },
   'د ر ي': { en: 'to know, comprehend', id: 'mengetahui' },
-  'أ ل ف': { en: 'thousand', id: 'seribu' },
+  'أ ل ف': { en: 'thousand; familiarity, unite', id: 'seribu; kebiasaan, persatuan' },
   'ش ه ر': { en: 'month', id: 'bulan' },
-  'م ل أ': { en: 'angels (Mala\'ikah)', id: 'malaikat' },
-  'ر و ح': { en: 'Spirit (Jibril), soul', id: 'Ruh (Jibril), jiwa' },
-  'أ ذ ن': { en: 'permission, leave; ear', id: 'izin; telinga' },
-  'أ م ر': { en: 'command, affair, matter', id: 'perintah, urusan' },
-  'س ل م': { en: 'peace, safety, soundness', id: 'kesejahteraan, kedamaian' },
-  'ط ل ع': { en: 'rising, emergence, dawn', id: 'terbit, muncul' },
-  'ف ج ر': { en: 'dawn, daybreak', id: 'fajar' },
-  'ك ف ر': { en: 'to disbelieve, cover truth, ungrateful', id: 'kafir, ingkar' },
-  'أ ه ل': { en: 'people, family, folk', id: 'ahli, keluarga, penduduk' },
-  'ك ت ب': { en: 'scripture, book, to write', id: 'kitab, menulis' },
-  'ش ر ك': { en: 'polytheists, associate partners', id: 'orang musyrik, menyekutukan' },
-  'ف ك ك': { en: 'to cease, desist, leave off', id: 'meninggalkan, berhenti' },
-  'ب ي ن': { en: 'clear proof, evidence', id: 'bukti yang nyata' },
-  'ر س ل': { en: 'messenger, to send', id: 'rasul, mengutus' },
-  'ت ل و': { en: 'to recite, read aloud', id: 'membacakan' },
-  'ص ح ف': { en: 'scriptures, pages, scrolls', id: 'lembaran-lembaran suci' },
-  'ط ه ر': { en: 'purified, pure, clean', id: 'yang disucikan' },
-  'ف ر ق': { en: 'to become divided, separate', id: 'terpecah belah' },
-  'خ ل ص': { en: 'sincere, pure devotion', id: 'ikhlas, memurnikan' },
-  'ح ن ف': { en: 'inclining to truth, upright monotheist', id: 'lurus, condong pada kebenaran' },
-  'ز ك و': { en: 'zakah, purity, growth', id: 'zakat, kesucian' },
+  'م ل أ': { en: 'angels, assembly, fill', id: 'malaikat, pemuka, memenuhi' },
+  'ر و ح': { en: 'spirit, soul (Jibril)', id: 'ruh (Jibril), jiwa' },
+  'أ ذ ن': { en: 'permission, ear, announce', id: 'izin, telinga, menyeru' },
+  'أ م ر': { en: 'command, matter, affair', id: 'perintah, urusan' },
+  'س ل م': { en: 'peace, safety, submission', id: 'sejahtera, damai, selamat' },
+  'ط ل ع': { en: 'to rise, ascend, reach', id: 'terbit, naik sampai' },
+  'ف ج ر': { en: 'dawn, break forth', id: 'fajar, memancar' },
+  'ك ف ر': { en: 'to disbelieve, cover truth', id: 'kafir, ingkar' },
+  'أ ه ل': { en: 'people, family, worthy', id: 'ahli, keluarga, penduduk' },
+  'ك ت ب': { en: 'book, scripture, write', id: 'kitab, menulis' },
+  'ش ر ك': { en: 'to associate partners', id: 'menyekutukan, syirik' },
+  'ف ك ك': { en: 'to cease, desist, free', id: 'meninggalkan, melepaskan' },
+  'ر س ل': { en: 'to send, Messenger', id: 'mengutus, Rasul' },
+  'ت ل و': { en: 'to recite, follow', id: 'membacakan, mengikuti' },
+  'ص ح ف': { en: 'scrolls, scriptures, pages', id: 'lembaran suci, kitab' },
+  'ط ه ر': { en: 'pure, purified', id: 'suci, disucikan' },
+  'ف ر ق': { en: 'to divide, distinguish', id: 'berpecah belah, membedakan' },
+  'خ ل ص': { en: 'sincere, pure devotion', id: 'ikhlas, murni' },
+  'ح ن ف': { en: 'upright in pure faith', id: 'lurus dalam tauhid' },
+  'ز ك و': { en: 'zakah, purity, growth', id: 'zakat, suci, tumbuh' },
   'ج ه ن م': { en: 'Hellfire (Jahannam)', id: 'neraka Jahanam' },
-  'خ ل د': { en: 'abiding eternally, immortal', id: 'kekal selama-lamanya' },
-  'ش ر ر': { en: 'worst, evil, harm', id: 'seburuk-buruk, kejahatan' },
-  'ب ر أ': { en: 'creation, creatures; to create', id: 'makhluk; menciptakan' },
-  'ج ز ي': { en: 'recompense, reward', id: 'balasan' },
-  'ج ن ن': { en: 'Gardens (Paradise), hidden, jinn', id: 'surga, tersembunyi, jin' },
-  'ع د ن': { en: 'perpetual residence (Eden)', id: 'tempat tinggal abadi (\'Adn)' },
-  'ج ر ي': { en: 'to flow, run', id: 'mengalir' },
-  'ت ح ت': { en: 'beneath, under', id: 'bawah' },
-  'خ ش ي': { en: 'to fear with awe and reverence', id: 'takut dengan penuh hormat' },
-  'ز ل ز ل': { en: 'to shake violently, earthquake', id: 'berguncang dahsyat, gempa' },
-  'خ ر ج': { en: 'to bring forth, expel, come out', id: 'mengeluarkan, keluar' },
-  'ث ق ل': { en: 'heavy burdens, loads', id: 'beban-beban berat' },
-  'ق و ل': { en: 'to say, speak', id: 'berkata' },
-  'خ ب ر': { en: 'news, tidings, reports', id: 'berita, kabar' },
-  'و ح ي': { en: 'to inspire, reveal', id: 'mewahyukan, mengilhamkan' },
-  'ص د ر': { en: 'to proceed, issue forth; chest', id: 'keluar berbondong; dada' },
+  'خ ل د': { en: 'eternal, abide forever', id: 'kekal, abadi' },
+  'ش ر ر': { en: 'evil, worst, harm', id: 'kejahatan, seburuk-buruk' },
+  'ب ر أ': { en: 'creation, free from', id: 'makhluk, berlepas diri' },
+  'ج ز ي': { en: 'recompense, reward', id: 'balasan, ganjaran' },
+  'ج ن ن': { en: 'garden (Paradise); hidden, jinn', id: 'surga; tersembunyi, jin' },
+  'ع د ن': { en: 'perpetual residence (\'Adn)', id: 'kekal (\'Adn)' },
+  'ج ر ي': { en: 'to flow, run', id: 'mengalir, berjalan' },
+  'ت ح ت': { en: 'beneath, underneath', id: 'di bawah' },
+  'خ ش ي': { en: 'to fear with awe, revere', id: 'takut penuh hormat' },
+  'ز ل ز ل': { en: 'earthquake, violent shaking', id: 'gempa, guncangan dahsyat' },
+  'خ ر ج': { en: 'to bring forth, exit', id: 'mengeluarkan, keluar' },
+  'ث ق ل': { en: 'weight, heavy burden', id: 'berat, beban' },
+  'ق و ل': { en: 'to say, speak', id: 'berkata, ucapan' },
+  'خ ب ر': { en: 'news, report, All-Aware', id: 'berita, Maha Mengetahui' },
+  'و ح ي': { en: 'revelation, inspire', id: 'wahyu, memerintahkan' },
+  'ن و س': { en: 'mankind, people', id: 'manusia' },
   'ش ت ت': { en: 'scattered, separate groups', id: 'bermacam-macam golongan' },
-  'م ث ل': { en: 'weight, likeness, equivalent', id: 'seberat, perumpamaan' },
-  'ذ ر ر': { en: 'atom, tiny speck, ant', id: 'biji zarah, butiran kecil' },
-  'ع د و': { en: 'to run, charge, gallop', id: 'berlari kencang' },
-  'ض ب ح': { en: 'panting, snorting breath', id: 'terengah-engah' },
+  'ذ ر ر': { en: 'atom, tiny speck', id: 'biji zarah, debu halus' },
+  'ع د و': { en: 'to run, charge; enemy', id: 'berlari kencang; musuh' },
+  'ض ب ح': { en: 'panting breath', id: 'terengah-engah' },
   'و ر ي': { en: 'to strike sparks of fire', id: 'memercikkan api' },
-  'ق د ح': { en: 'striking (sparks)', id: 'pukulan kuku kuda' },
-  'غ و ر': { en: 'to raid at dawn', id: 'menyerang di waktu subuh' },
-  'ص ب ح': { en: 'morning, dawn', id: 'waktu subuh / pagi' },
-  'أ ث ر': { en: 'to raise up (dust), trace', id: 'menerbangkan (debu), jejak' },
-  'ن ق ع': { en: 'cloud of dust', id: 'debu yang mengepul' },
-  'و س ط': { en: 'center, midst', id: 'tengah-tengah' },
-  'ج م ع': { en: 'throng, host, gathering', id: 'kumpulan, pasukan' },
-  'ك ن د': { en: 'ungrateful, thankless', id: 'sangat ingkar (tidak bersyukur)' },
-  'ش ه د': { en: 'witness, to testify', id: 'saksi, menyaksikan' },
-  'ح ب ب': { en: 'love, strong attachment', id: 'cinta' },
+  'ق د ح': { en: 'striking (sparks with hooves)', id: 'pukulan (memercikkan api)' },
+  'غ و ر': { en: 'to raid, attack', id: 'menyerang' },
+  'أ ث ر': { en: 'to stir up, trace', id: 'menerbangkan, bekas' },
+  'ن ق ع': { en: 'clouds of dust', id: 'debu yang mengepul' },
+  'و س ط': { en: 'middle, midst', id: 'tengah-tengah' },
+  'ج م ع': { en: 'to gather, throng, assemble', id: 'mengumpulkan, kumpulan' },
+  'ك ن د': { en: 'ungrateful', id: 'sangat ingkar' },
   'ش د د': { en: 'intense, strong, severe', id: 'sangat kuat, keras' },
-  'ب ع ث': { en: 'to scatter, raise up, resurrect', id: 'dibangkitkan, dikeluarkan' },
-  'ق ب ر': { en: 'graves, tombs', id: 'kubur' },
-  'ح ص ل': { en: 'to make apparent, bring out', id: 'ditampakkan, dilahirkan' },
-  'ق ر ع': { en: 'Striking Calamity (Al-Qari\'ah)', id: 'hari kiamat yang menggetarkan' },
-  'ف ر ش': { en: 'moths, scattered insects', id: 'anai-anai, laron' },
+  'ب ع ث': { en: 'to resurrect, raise, scatter', id: 'dibangkitkan, diutus' },
+  'ق ب ر': { en: 'grave', id: 'kubur' },
+  'ح ص ل': { en: 'to bring out, make apparent', id: 'ditampakkan, dikeluarkan' },
+  'ق ر ع': { en: 'striking calamity', id: 'hari kiamat yang menggetarkan' },
+  'ف ر ش': { en: 'moths; spread out', id: 'laron; hamparan' },
   'ب ث ث': { en: 'scattered, dispersed', id: 'bertebaran' },
-  'ج ب ل': { en: 'mountains', id: 'gunung-gunung' },
-  'ع ه ن': { en: 'dyed wool', id: 'bulu yang dihambur-hamburkan' },
-  'ن ف ش': { en: 'carded, fluffed up', id: 'berhamburan' },
-  'و ز ن': { en: 'scales, balance, weight', id: 'timbangan' },
+  'ج ب ل': { en: 'mountain', id: 'gunung' },
+  'ع ه ن': { en: 'dyed wool', id: 'bulu yang dihamburkan' },
+  'ن ف ش': { en: 'fluffed, carded', id: 'dihambur-hamburkan' },
+  'و ز ن': { en: 'scales, weight', id: 'timbangan, berat' },
   'ع ي ش': { en: 'life, living', id: 'kehidupan' },
-  'خ ف ف': { en: 'light (in weight)', id: 'ringan' },
-  'أ م م': { en: 'mother, abode, destination', id: 'ibu, tempat kembali' },
-  'ه و ي': { en: 'abyss, deep pit (Hawiyah)', id: 'jurang yang dalam (Hawiyah)' },
+  'خ ف ف': { en: 'light in weight', id: 'ringan' },
+  'أ م م': { en: 'mother, abode, community', id: 'ibu, tempat kembali, umat' },
+  'ه و ي': { en: 'abyss, fall, desire', id: 'neraka Hawiyah, jatuh' },
   'ح م ي': { en: 'blazing hot', id: 'sangat panas' },
-  'ن و ر': { en: 'fire; light', id: 'api; cahaya' },
-  'ل ه و': { en: 'to divert, distract', id: 'melalaikan' },
-  'ك ث ر': { en: 'competition for more, abundance', id: 'bermegah-megahan, banyak' },
+  'ل ه و': { en: 'distraction, diversion', id: 'melalaikan, permainan' },
+  'ك ث ر': { en: 'abundance, competition for more', id: 'banyak, bermegah-megahan' },
   'ز و ر': { en: 'to visit', id: 'mengunjungi, masuk' },
-  'ك ل ل': { en: 'no! nay! (كَلَّا)', id: 'sekali-kali tidak!' },
-  'س و ف': { en: 'soon, eventually', id: 'kelak' },
+  'ك ل ل': { en: 'no! nay! (reproof)', id: 'sekali-kali tidak!' },
   'ي ق ن': { en: 'certainty', id: 'keyakinan' },
-  'ج ح م': { en: 'Hellfire (Al-Jahim)', id: 'neraka Jahim' },
-  'ع ي ن': { en: 'eye, sight; spring', id: 'mata, penglihatan; mata air' },
+  'ج ح م': { en: 'blazing Hellfire', id: 'neraka Jahim' },
+  'ع ي ن': { en: 'eye, sight, spring', id: 'mata, penglihatan, mata air' },
   'ع ص ر': { en: 'time, era, afternoon', id: 'waktu, masa' },
   'خ س ر': { en: 'loss, ruin', id: 'kerugian' },
-  'و ص ي': { en: 'to advise, enjoin mutually', id: 'berwasiat, saling menasihati' },
+  'و ص ي': { en: 'to advise, enjoin', id: 'berwasiat, saling menasihati' },
   'ح ق ق': { en: 'truth, reality, right', id: 'kebenaran, hak' },
-  'ص ب ر': { en: 'patience, steadfastness', id: 'sabar, keteguhan' },
-  'و ي ل': { en: 'woe, destruction', id: 'celakalah' },
-  'ه م ز': { en: 'scorner, backbiter, slanderer', id: 'pengumpat' },
+  'ص ب ر': { en: 'patience, steadfastness', id: 'kesabaran, keteguhan' },
+  'و ي ل': { en: 'woe, destruction', id: 'celaka, kebinasaan' },
+  'ه م ز': { en: 'backbiter, scorner', id: 'pengumpat' },
   'ل م ز': { en: 'defamer, fault-finder', id: 'pencela' },
   'م و ل': { en: 'wealth, property', id: 'harta benda' },
-  'ع د د': { en: 'to count, tally', id: 'menghitung-hitung' },
-  'ح س ب': { en: 'to think, suppose, reckon', id: 'mengira, menyangka' },
-  'ن ب ذ': { en: 'to be thrown, flung', id: 'dilemparkan' },
-  'ح ط م': { en: 'Crusher (Al-Hutamah)', id: 'neraka Hutamah' },
-  'و ق د': { en: 'kindled, blazing', id: 'yang dinyalakan' },
-  'ط ل ع': { en: 'to mount up, reach', id: 'naik sampai ke' },
-  'ف أ د': { en: 'hearts, inner cores', id: 'hati' },
-  'أ ص د': { en: 'closed in, vaulted over', id: 'ditutup rapat' },
-  'ع م د': { en: 'columns, pillars', id: 'tiang-tiang' },
-  'م د د': { en: 'outstretched, extended', id: 'yang panjang' },
-  'ف ع ل': { en: 'to do, act, deal with', id: 'berbuat, bertindak' },
-  'ص ح ب': { en: 'companions, people of', id: 'pasukan, pemilik' },
+  'ع د د': { en: 'to count, number', id: 'menghitung' },
+  'ح س ب': { en: 'to think, reckon, suffice', id: 'mengira, menghitung' },
+  'ن ب ذ': { en: 'to throw, cast', id: 'dilemparkan' },
+  'ح ط م': { en: 'to crush (Al-Hutamah)', id: 'menghancurkan (Hutamah)' },
+  'و ق د': { en: 'to kindle, blaze', id: 'dinyalakan, menyala' },
+  'ف أ د': { en: 'heart, inner mind', id: 'hati, sanubari' },
+  'أ ص د': { en: 'closed in, vaulted', id: 'ditutup rapat' },
+  'ع م د': { en: 'pillar, column', id: 'tiang' },
+  'م د د': { en: 'to stretch, extend', id: 'memanjang, meluas' },
+  'ف ع ل': { en: 'to do, act', id: 'berbuat, bertindak' },
+  'ص ح ب': { en: 'companion, people of', id: 'sahabat, pasukan, pemilik' },
   'ف ي ل': { en: 'elephant', id: 'gajah' },
-  'ك ي د': { en: 'plot, scheme, plan', id: 'tipu daya' },
-  'ت ض ل': { en: 'astray, ruin', id: 'sia-sia, sesat' },
-  'ط ي ر': { en: 'birds, flock', id: 'burung' },
-  'أ ب ل': { en: 'flocks, swarms (Ababil)', id: 'berbondong-bondong (Ababil)' },
-  'ر م ي': { en: 'to pelt, throw', id: 'melempari' },
-  'ح ج ر': { en: 'stones', id: 'batu' },
-  'س ج ل': { en: 'baked clay (Sijjil)', id: 'tanah liat yang terbakar' },
-  'ج ع ل': { en: 'to make, render', id: 'menjadikan' },
-  'ع ص ف': { en: 'chaff, straw, leaves', id: 'daun-daun' },
-  'أ ك ل': { en: 'eaten, devoured', id: 'yang dimakan (ulat)' },
-  'أ ل ف': { en: 'familiarity, security, accord', id: 'kebiasaan, keamanan' },
+  'ج ع ل': { en: 'to make, appoint', id: 'menjadikan' },
+  'ك ي د': { en: 'plot, scheme', id: 'tipu daya' },
+  'ط ي ر': { en: 'bird', id: 'burung' },
+  'أ ب ل': { en: 'flocks, camels', id: 'berbondong-bondong' },
+  'ر م ي': { en: 'to throw, pelt', id: 'melempar' },
+  'ح ج ر': { en: 'stone', id: 'batu' },
+  'س ج ل': { en: 'baked clay', id: 'tanah liat terbakar' },
+  'ع ص ف': { en: 'chaff, dry leaves', id: 'daun-daun kering' },
+  'أ ك ل': { en: 'to eat, devour', id: 'makan, dimakan' },
   'ق ر ش': { en: 'Quraysh tribe', id: 'suku Quraisy' },
   'ر ح ل': { en: 'journey, caravan', id: 'perjalanan' },
   'ش ت و': { en: 'winter', id: 'musim dingin' },
   'ص ي ف': { en: 'summer', id: 'musim panas' },
   'ب ي ت': { en: 'house (Ka\'bah)', id: 'rumah (Ka\'bah)' },
-  'ط ع م': { en: 'to feed, food', id: 'memberi makan' },
+  'ط ع م': { en: 'food, to feed', id: 'makanan, memberi makan' },
   'ج و ع': { en: 'hunger', id: 'kelaparan' },
-  'خ و ف': { en: 'fear, danger', id: 'ketakutan' },
-  'ي ت م': { en: 'orphan', id: 'anak yatim' },
-  'د ع ع': { en: 'to push away, repulse harshly', id: 'menghardik, mendorong' },
-  'ح ض ض': { en: 'to encourage, urge', id: 'menganjurkan' },
-  'م س ك': { en: 'poor, needy (Miskin)', id: 'orang miskin' },
+  'خ و ف': { en: 'fear', id: 'ketakutan' },
+  'د ع ع': { en: 'to repulse harshly', id: 'menghardik' },
+  'ح ض ض': { en: 'to urge, encourage', id: 'menganjurkan' },
+  'م س ك': { en: 'poor, needy; hold', id: 'orang miskin; memegang' },
   'س ه و': { en: 'heedless, neglectful', id: 'lalai' },
-  'ر أ ي': { en: 'to show off (Yura\'un)', id: 'riya, pamer' },
-  'م ن ع': { en: 'to withhold, refuse', id: 'enggan memberikan' },
-  'م ع ن': { en: 'small kindnesses, necessities', id: 'bantuan yang berguna' },
-  'ك و ث ر': { en: 'abundance, Al-Kawthar', id: 'nikmat melimpah, Al-Kautsar' },
+  'م ن ع': { en: 'to withhold, prevent', id: 'enggan memberi, menahan' },
+  'م ع ن': { en: 'small kindnesses, aid', id: 'bantuan berguna' },
+  'ك و ث ر': { en: 'abundance (Al-Kawthar)', id: 'nikmat melimpah (Al-Kautsar)' },
   'ن ح ر': { en: 'to sacrifice', id: 'berkurban' },
-  'ش ن أ': { en: 'enemy, hater', id: 'yang membenci' },
+  'ش ن أ': { en: 'to hate, enemy', id: 'membenci, musuh' },
   'ب ت ر': { en: 'cut off', id: 'terputus' },
-  'ن ص ر': { en: 'help, victory', id: 'pertolongan' },
-  'ف ت ح': { en: 'conquest, opening', id: 'kemenangan' },
-  'ن و س': { en: 'people, mankind', id: 'manusia' },
+  'ن ص ر': { en: 'help, victory', id: 'pertolongan, kemenangan' },
+  'ف ت ح': { en: 'to open, conquest', id: 'membuka, kemenangan' },
   'د خ ل': { en: 'to enter', id: 'masuk' },
-  'ف و ج': { en: 'multitudes, crowds', id: 'berbondong-bondong' },
-  'س ب ح': { en: 'to glorify', id: 'bertasbih' },
-  'غ ف ر': { en: 'to forgive', id: 'mengampuni' },
-  'ت و ب': { en: 'repentance, relenting', id: 'tobat, penerima tobat' },
-  'ت ب ب': { en: 'to perish, be ruined', id: 'binasa' },
-  'ي د ي': { en: 'hands', id: 'kedua tangan' },
-  'ل ه ب': { en: 'flame, Abu Lahab', id: 'gejolak api, Abu Lahab' },
-  'ك س ب': { en: 'to earn, acquire', id: 'mengusahakan' },
-  'ص ل ي': { en: 'to burn in fire', id: 'masuk ke dalam api' },
-  'ح م ل': { en: 'carrier, to carry', id: 'pembawa' },
+  'ف و ج': { en: 'crowd, multitude', id: 'berbondong-bondong' },
+  'س ب ح': { en: 'to glorify, exalt', id: 'bertasbih, menyucikan' },
+  'غ ف ر': { en: 'to forgive, cover', id: 'mengampuni' },
+  'ت و ب': { en: 'to repent, accept repentance', id: 'bertobat, menerima tobat' },
+  'ت ب ب': { en: 'to perish, ruin', id: 'binasa' },
+  'ي د ي': { en: 'hand', id: 'tangan' },
+  'ل ه ب': { en: 'flame (Abu Lahab)', id: 'gejolak api (Lahab)' },
+  'ك س ب': { en: 'to earn, acquire', id: 'usahakan, peroleh' },
+  'ص ل ي': { en: 'to burn in Fire', id: 'masuk/terbakar api' },
+  'م ر أ': { en: 'person, wife, woman', id: 'orang, istri' },
+  'ح م ل': { en: 'to carry, bear', id: 'membawa, memikul' },
   'ح ط ب': { en: 'firewood', id: 'kayu bakar' },
   'ج ي د': { en: 'neck', id: 'leher' },
   'ح ب ل': { en: 'rope, cord', id: 'tali' },
-  'م س د': { en: 'twisted palm-fiber', id: 'sabut yang dipintal' },
-  'أ ح د': { en: 'one, unique', id: 'esa, satu' },
-  'ص م د': { en: 'eternal refuge', id: 'tempat bergantung' },
-  'و ل د': { en: 'to beget, be born', id: 'beranak, diperanakkan' },
-  'ك و ن': { en: 'to be, exist', id: 'ada, menjadi' },
-  'ك ف أ': { en: 'equivalent, equal', id: 'setara' },
+  'م س د': { en: 'palm-fiber', id: 'sabut' },
+  'أ ح د': { en: 'One, unique', id: 'Esa, satu' },
+  'ص م د': { en: 'Eternal Refuge, self-sufficient', id: 'tempat bergantung' },
+  'و ل د': { en: 'to beget, be born', id: 'melahirkan, dilahirkan' },
+  'ك و ن': { en: 'to be, exist', id: 'menjadi, ada' },
+  'ك ف أ': { en: 'equal, comparable', id: 'setara, sebanding' },
   'ع و ذ': { en: 'to seek refuge', id: 'berlindung' },
-  'ف ل ق': { en: 'daybreak, dawn', id: 'waktu subuh' },
-  'غ س ق': { en: 'darkness', id: 'malam yang gelap' },
+  'ف ل ق': { en: 'daybreak, split', id: 'waktu subuh, belahan' },
+  'غ س ق': { en: 'darkness of night', id: 'malam yang gelap' },
   'و ق ب': { en: 'to overspread, settle', id: 'gelap gulita' },
   'ن ف ث': { en: 'to blow', id: 'meniup' },
-  'ع ق د': { en: 'knots', id: 'buhul-buhul' },
-  'ح س د': { en: 'to envy', id: 'dengki' },
+  'ع ق د': { en: 'knots, ties', id: 'buhul-buhul, ikatan' },
+  'ح س د': { en: 'to envy', id: 'dengki, hasad' },
   'و س و س': { en: 'to whisper', id: 'membisikkan' },
-  'خ ن س': { en: 'retreating, sneaking', id: 'yang bersembunyi' },
-  'ص ل و': { en: 'prayer', id: 'sholat' },
+  'خ ن س': { en: 'to retreat, sneak', id: 'bersembunyi' },
   'ن س ك': { en: 'sacrifice, devotion', id: 'ibadah, kurban' },
-  'ح ي ي': { en: 'living, life', id: 'hidup' },
-  'م و ت': { en: 'dying, death', id: 'mati' },
+  'ح ي ي': { en: 'living, life, Ever-Living', id: 'hidup, Maha Hidup' },
+  'م و ت': { en: 'dying, death', id: 'mati, kematian' },
+  'أ ر ض': { en: 'earth, land, ground', id: 'bumi, tanah, negeri' },
+  'غ ي ب': { en: 'unseen, hidden, absent', id: 'gaib, tersembunyi' },
+  'ش ف ع': { en: 'to intercede, mediate', id: 'memberi syafaat, perantara' },
+  'ح ف ظ': { en: 'to guard, preserve, protect', id: 'menjaga, memelihara' },
+  'ع ظ م': { en: 'great, magnificent, supreme', id: 'agung, besar, Maha Agung' },
+  'ع ل و': { en: 'high, exalted, Most High', id: 'tinggi, Maha Tinggi' },
+  'ك ر س': { en: 'Kursi, footstool, throne of authority', id: 'Kursi, singgasana kekuasaan' },
+  'س ن ن': { en: 'drowsiness, slumber; way, law', id: 'rasa kantuk; sunnah, aturan' },
+  'ن و م': { en: 'sleep, slumber', id: 'tidur' },
+  'و س ع': { en: 'to encompass, extend over, vast', id: 'meliputi, luas' },
+  'أ و د': { en: 'to tire, burden, fatigue', id: 'memberatkan, melelahkan' },
+  'ح و ط': { en: 'to encompass, surround, comprehend', id: 'meliputi, mengelilingi' },
+  'ش ي أ': { en: 'to will, wish; thing', id: 'menghendaki; sesuatu' },
+  'خ ل ف': { en: 'behind, after, successor', id: 'belakang, sesudah, pengganti' },
+  'ب ي ن': { en: 'between, clear, manifest', id: 'antara, jelas, nyata' },
+  'أ خ ذ': { en: 'to seize, take, overtake', id: 'mengambil, menimpa' },
+  'ظ ل م': { en: 'darkness; wrongdoing, injustice', id: 'kegelapan; kezaliman' },
+  'ن و ر': { en: 'light; fire', id: 'cahaya; api' },
+  'ط ي ن': { en: 'clay, mud', id: 'tanah liat' },
+  'ق ض ي': { en: 'to decree, decide, fulfill', id: 'menetapkan, memutuskan' },
+  'أ ج ل': { en: 'appointed term, fixed time', id: 'ajal, batas waktu tertentu' },
+  'م ر ي': { en: 'to doubt, dispute', id: 'meragukan, berbantahan' },
+  'س ر ر': { en: 'secret, concealed; joy', id: 'rahasia; kegembiraan' },
+  'ج ه ر': { en: 'open, loud, public', id: 'terang-terangan, nyaring' },
+  'ب ر ر': { en: 'land; righteousness, dutiful', id: 'daratan; kebajikan' },
+  'ب ح ر': { en: 'sea, ocean', id: 'lautan, samudra' },
+  'س ق ط': { en: 'to fall, drop', id: 'jatuh, gugur' },
+  'و ر ق': { en: 'leaf, foliage', id: 'daun' },
+  'ح ب ب': { en: 'seed, grain; love', id: 'biji; cinta' },
+  'ر ط ب': { en: 'moist, fresh, green', id: 'basah, segar' },
+  'ي ب س': { en: 'dry, withered', id: 'kering' },
+  'خ ل ف': { en: 'alternation, difference, behind', id: 'pergantian, perbedaan, belakang' },
+  'أ ي ي': { en: 'sign, miracle, verse (Ayah)', id: 'tanda kebesaran, ayat' },
+  'ل ب ب': { en: 'intellect, deep understanding', id: 'akal sehat, pemahaman mendalam' },
+  'ق ع د': { en: 'to sit, remain', id: 'duduk' },
+  'ج ن ب': { en: 'side; to avoid', id: 'lambung/sisi; menjauhi' },
+  'ف ك ر': { en: 'to reflect, contemplate, ponder', id: 'memikirkan, merenungkan' },
+  'ب ط ل': { en: 'vain, false, without purpose', id: 'sia-sia, batil' },
+  'و ق ي': { en: 'to protect, shield, be mindful', id: 'melindungi, memelihara, bertakwa' },
+  'ع ذ ب': { en: 'punishment, torment', id: 'azab, siksaan' },
+  'س م ع': { en: 'to hear, listen, All-Hearing', id: 'mendengar, Maha Mendengar' },
+  'ب ص ر': { en: 'to see, sight, insight, All-Seeing', id: 'melihat, penglihatan, Maha Melihat' },
+  'ق ل ب': { en: 'heart; to turn over', id: 'hati; membalikkan' },
+  'ن ف س': { en: 'soul, self, person', id: 'jiwa, diri' },
+  'ع ق ل': { en: 'to reason, understand', id: 'berakal, memahami' },
+  'ف ق ه': { en: 'to comprehend deeply', id: 'memahami secara mendalam' },
+  'ذ ن ب': { en: 'sin, fault', id: 'dosa, kesalahan' },
+  'ص د ق': { en: 'truth, sincerity, charity', id: 'kebenaran, jujur, sedekah' },
+  'س ب ل': { en: 'way, path, cause', id: 'jalan' },
+  'و ج ه': { en: 'face, direction, countenance', id: 'wajah, arah' },
+  'ك ب ر': { en: 'great, big, arrogant', id: 'besar, agung, sombong' },
+  'ص غ ر': { en: 'small, humble', id: 'kecil, rendah' },
+  'ع ز ز': { en: 'mighty, honored, powerful', id: 'Maha Perkasa, mulia' },
+  'ف ض ل': { en: 'bounty, grace, favor', id: 'karunia, keutamaan' },
+  'ش ك ر': { en: 'gratitude, to be thankful', id: 'syukur, berterima kasih' },
+  'ب ر ك': { en: 'blessing, abundance', id: 'berkah, melimpah' },
+  'ق و ي': { en: 'strong, power, strength', id: 'kuat, perkasa' },
+  'و ل ي': { en: 'ally, protector, guardian, turn', id: 'pelindung, wali, berpaling' },
+  'و ك ل': { en: 'to rely upon, trust, disposer', id: 'bertawakal, mewakilkan' },
+  'أ ت ي': { en: 'to come, bring, give', id: 'datang, mendatangkan, memberi' },
+  'ج ي أ': { en: 'to come, arrive', id: 'datang, tiba' },
+  'ذ ه ب': { en: 'to go away, depart; gold', id: 'pergi, menghilangkan; emas' },
+  'ن ب أ': { en: 'news, tiding; prophet (Nabi)', id: 'berita; nabi' },
+  'ر ز ق': { en: 'provision, sustenance', id: 'rezeki, penghidupan' },
+  'ش ه د': { en: 'to witness, testify', id: 'menyaksikan, bersaksi' },
+  'ح س ن': { en: 'good, beauty, excellence', id: 'baik, indah, ihsan' },
+  'س و أ': { en: 'evil, bad, harm', id: 'buruk, kejahatan' },
+  'ق د م': { en: 'to send forth, advance, foot', id: 'mendahulukan, kaki' },
+  'ع ر ش': { en: 'Throne (\'Arsh)', id: 'Arsy, singgasana' },
+  'م ت ع': { en: 'enjoyment, provision', id: 'kesenangan, perbekalan' },
+  'و ع د': { en: 'promise, appointment', id: 'janji' },
+  'ن ذ ر': { en: 'to warn; vow', id: 'memberi peringatan; nazar' },
+  'ب ش ر': { en: 'glad tidings; human being', id: 'kabar gembira; manusia' },
+  'ج ه د': { en: 'to strive, struggle earnestly', id: 'berjihad, bersungguh-sungguh' },
+  'ن ف ق': { en: 'to spend; hypocrisy', id: 'menginfakkan; kemunafikan' },
+  'ق ت ل': { en: 'to fight, kill', id: 'memerangi, membunuh' },
+  'ع ه د': { en: 'covenant, pact, pledge', id: 'perjanjian, janji teguh' },
+  'و ف ي': { en: 'to fulfill completely, take souls', id: 'menyempurnakan, mewafatkan' },
+  'م ك ن': { en: 'to establish firmly, power', id: 'meneguhkan kedudukan, kuasa' },
+  'ح ل ل': { en: 'lawful (Halal); to alight', id: 'halal; turun, menempati' },
+  'ح ر م': { en: 'sacred, forbidden (Haram)', id: 'haram, suci' },
+  'ط ي ب': { en: 'good, pure, wholesome', id: 'baik, suci, halal' },
+  'ز و ج': { en: 'spouse, pair, mate', id: 'pasangan, suami/istri' },
+  'أ ب و': { en: 'father, forefather', id: 'ayah, bapak' },
+  'ب ن ي': { en: 'son, children; to build', id: 'anak, keturunan; membangun' },
+  'أ خ و': { en: 'brother, sister, sibling', id: 'saudara' },
+  'م ل ك': { en: 'king, kingdom; angel (Malak)', id: 'raja, kerajaan; malaikat' },
+  'ش ي ط ن': { en: 'Satan, devil', id: 'setan' },
+  'ق ر ن': { en: 'Quran; companion, generation', id: 'Al-Qur\'an; generasi, pendamping' },
+  'ص ب ح': { en: 'morning; to become', id: 'pagi; menjadi' },
+  'م س ي': { en: 'evening', id: 'petang, sore' },
+  'ش م س': { en: 'sun', id: 'matahari' },
+  'ق م ر': { en: 'moon', id: 'bulan' },
+  'ن ج م': { en: 'star', id: 'bintang' },
+  'م و ه': { en: 'water', id: 'air' },
+  'ش ج ر': { en: 'tree', id: 'pohon' },
+  'ث م ر': { en: 'fruit, produce', id: 'buah-buahan' },
 };
 
 /* =========================================================================
- * 3. NORMALIZED ARABIC ROOT & MORPHOLOGY LEXICON (Covers all 23 Surahs!)
+ * 3. QURANIC MORPHOLOGY ENGINE (Full 114-Surah Corpus + Curated Lexicon + Smart Fallback)
  * ========================================================================= */
 function normAr(str) {
   return (str || '')
@@ -895,7 +987,437 @@ function normAr(str) {
     .trim();
 }
 
-// Comprehensive lexical lookup by normalized Arabic word so EVERY word in Surahs 1 & 93–114 gets accurate root, POS, and morphology!
+// Helper: normalize hamza/alif variants when looking up root core meanings in ROOTS
+function lookupRootMeaning(spacedRoot, lang = state.lang) {
+  if (!spacedRoot) return null;
+  if (ROOTS[spacedRoot]) return ROOTS[spacedRoot][lang];
+  const alt1 = spacedRoot.replace(/[ءأإآا]/g, 'أ').replace(/ى/g, 'ي');
+  if (ROOTS[alt1]) return ROOTS[alt1][lang];
+  const alt2 = spacedRoot.replace(/[ءأإآا]/g, 'ا').replace(/ى/g, 'ي');
+  for (const [k, val] of Object.entries(ROOTS)) {
+    if (k.replace(/[ءأإآا]/g, 'ا').replace(/ى/g, 'ي') === alt2) return val[lang];
+  }
+  return null;
+}
+
+// Genuine Arabic Particles, Prepositions, Pronouns, Demonstratives & Relative Pronouns
+// Used as accurate offline fallback so regular nouns/verbs are NEVER mislabeled as particles.
+const PARTICLES = {
+  'في': ['Preposition', 'Huruf Jar'],
+  'من': ['Preposition / Pronoun', 'Huruf Jar / Isim Maushul'],
+  'الي': ['Preposition', 'Huruf Jar'],
+  'علي': ['Preposition', 'Huruf Jar'],
+  'عن': ['Preposition', 'Huruf Jar'],
+  'مع': ['Adverb / Preposition', 'Zharaf / Huruf Jar'],
+  'عند': ['Adverb of Place', 'Zharaf Makan'],
+  'بين': ['Adverb of Place', 'Zharaf Makan'],
+  'حتي': ['Preposition / Conjunction', 'Huruf Jar / Ghayah'],
+  'ان': ['Accusative / Conditional Particle', 'Huruf Taukid / Syarat'],
+  'انما': ['Restriction Particle', 'Huruf Hashr'],
+  'لا': ['Negation Particle', 'Huruf Nafi'],
+  'ما': ['Negation / Relative Particle', 'Huruf Nafi / Maushul'],
+  'لم': ['Negation Particle', 'Huruf Nafi & Jazm'],
+  'لن': ['Negation Particle', 'Huruf Nafi & Nashab'],
+  'الا': ['Exceptive Particle', 'Huruf Istitsna\''],
+  'قد': ['Particle of Certainty', 'Huruf Tahqiq'],
+  'لقد': ['Emphatic Particle', 'Huruf Taukid'],
+  'هل': ['Interrogative Particle', 'Huruf Istifham'],
+  'بل': ['Retraction Particle', 'Huruf Idhrab'],
+  'ثم': ['Conjunction', 'Huruf Athaf'],
+  'او': ['Conjunction', 'Huruf Athaf'],
+  'ام': ['Conjunction', 'Huruf Athaf'],
+  'اذ': ['Time Adverb', 'Zharaf Zaman'],
+  'اذا': ['Conditional / Time Adverb', 'Zharaf Syarat'],
+  'لو': ['Conditional Particle', 'Huruf Syarat'],
+  'لولا': ['Conditional Particle', 'Huruf Syarat'],
+  'لكن': ['Amendment Particle', 'Huruf Istidrak'],
+  'لعل': ['Particle of Hope', 'Huruf Tarajji'],
+  'كان': ['Auxiliary Verb / Particle', 'Fi\'il Naqish'],
+  'ليس': ['Negative Verb', 'Fi\'il Nafi'],
+  'كل': ['Quantifier Noun', 'Isim (Kull)'],
+  'يا': ['Vocative Particle', 'Huruf Nida\''],
+  'ايها': ['Vocative Particle', 'Huruf Nida\''],
+  'ياايها': ['Vocative Particle', 'Huruf Nida\''],
+  'هو': ['Pronoun (3rd Masc. Sg.)', 'Dhamir Munfashil'],
+  'هي': ['Pronoun (3rd Fem. Sg.)', 'Dhamir Munfashil'],
+  'هم': ['Pronoun (3rd Masc. Pl.)', 'Dhamir Munfashil'],
+  'هما': ['Pronoun (3rd Dual)', 'Dhamir Munfashil'],
+  'هن': ['Pronoun (3rd Fem. Pl.)', 'Dhamir Munfashil'],
+  'انت': ['Pronoun (2nd Sg.)', 'Dhamir Munfashil'],
+  'انتم': ['Pronoun (2nd Masc. Pl.)', 'Dhamir Munfashil'],
+  'انا': ['Pronoun (1st Sg.)', 'Dhamir Munfashil'],
+  'نحن': ['Pronoun (1st Pl.)', 'Dhamir Munfashil'],
+  'هذا': ['Demonstrative Pronoun', 'Isim Isyarah'],
+  'هذه': ['Demonstrative Pronoun', 'Isim Isyarah'],
+  'ذلك': ['Demonstrative Pronoun', 'Isim Isyarah'],
+  'تلك': ['Demonstrative Pronoun', 'Isim Isyarah'],
+  'اولئك': ['Demonstrative Pronoun', 'Isim Isyarah'],
+  'هؤلاء': ['Demonstrative Pronoun', 'Isim Isyarah'],
+  'الذي': ['Relative Pronoun', 'Isim Maushul'],
+  'التي': ['Relative Pronoun', 'Isim Maushul'],
+  'الذين': ['Relative Pronoun', 'Isim Maushul'],
+  'اللائي': ['Relative Pronoun', 'Isim Maushul'],
+  'كيف': ['Interrogative Adverb', 'Isim Istifham'],
+  'اين': ['Interrogative Adverb', 'Isim Istifham'],
+  'متي': ['Interrogative Adverb', 'Isim Istifham'],
+  'حيث': ['Adverb of Place', 'Zharaf Makan'],
+  'له': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'لها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'لهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'لكم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'لنا': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'لي': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'لك': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'به': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'بها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'بهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'بكم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'بنا': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'فيه': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'فيها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'فيهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'فيكم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'منه': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'منها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'منهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'منكم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عليه': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عليها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عليهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عليكم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'علينا': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'اليه': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'اليها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'اليهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'اليك': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'اليكم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عنه': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عنها': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'عنهم': ['Preposition + Pronoun', 'Huruf Jar + Dhamir'],
+  'انه': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'انها': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'انهم': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'انك': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'انكم': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'اني': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'انا': ['Accusative Particle + Pronoun', 'Huruf Taukid + Dhamir'],
+  'عندهم': ['Adverb + Pronoun', 'Zharaf + Dhamir'],
+  'عنده': ['Adverb + Pronoun', 'Zharaf + Dhamir'],
+  'الم': ['Interrogative + Negation', 'Istifham + Nafi'],
+  'اليس': ['Interrogative + Negative Verb', 'Istifham + Fi\'il Nafi'],
+  'اما': ['Conditional / Detail Particle', 'Huruf Syarat / Tafsil'],
+};
+
+/* ---------- FULL QURANIC ARABIC CORPUS MORPHOLOGY LOADER (All 114 Surahs) ---------- */
+const CORPUS_URLS = [
+  'https://cdn.jsdelivr.net/gh/mustafa0x/quran-morphology@master/quran-morphology.txt',
+  'https://raw.githubusercontent.com/mustafa0x/quran-morphology/master/quran-morphology.txt',
+];
+
+const corpusState = {
+  status: 'idle', // 'idle' | 'loading' | 'ready' | 'failed'
+  promise: null,
+  byVerse: new Map(), // Map<"surah:ayah", Array<Array<[segAr, tag, feats]>>>
+};
+
+const POS_TAG_LABELS = {
+  N:    ['Noun', 'Isim'],
+  PN:   ['Proper Noun', 'Isim Alam'],
+  V:    ['Verb', 'Fi\'il'],
+  NV:   ['Verbal Noun', 'Isim Fi\'il'],
+  PRON: ['Pronoun', 'Dhamir'],
+  DEM:  ['Demonstrative', 'Isim Isyarah'],
+  REL:  ['Relative Pronoun', 'Isim Maushul'],
+  T:    ['Time Adverb', 'Zharaf Zaman'],
+  LOC:  ['Place Adverb', 'Zharaf Makan'],
+  P:    ['Preposition', 'Huruf Jar'],
+  DET:  ['Definite Article', 'Al-Ta\'rif'],
+  CONJ: ['Conjunction', 'Huruf Athaf'],
+  REM:  ['Resumption Particle', 'Huruf Isti\'naf'],
+  NEG:  ['Negation Particle', 'Huruf Nafi'],
+  PRO:  ['Prohibition Particle', 'Huruf Nahi'],
+  ACC:  ['Accusative Particle', 'Huruf Taukid / Nashab'],
+  INTG: ['Interrogative', 'Huruf Istifham'],
+  COND: ['Conditional', 'Huruf Syarat'],
+  EMP:  ['Emphatic Particle', 'Huruf Taukid'],
+  FUT:  ['Future Particle', 'Huruf Istiqbal'],
+  VOC:  ['Vocative Particle', 'Huruf Nida\''],
+  SUB:  ['Subordinating Particle', 'Huruf Mashdariyah'],
+  RSLT: ['Result Particle', 'Fa\' Jawab'],
+  CAUS: ['Cause Particle', 'Huruf Ta\'lil'],
+  CERT: ['Particle of Certainty', 'Huruf Tahqiq'],
+  EXP:  ['Exceptive Particle', 'Huruf Istitsna\''],
+  RES:  ['Restriction Particle', 'Huruf Hashr'],
+  EXH:  ['Exhortation Particle', 'Huruf Tahdhidh'],
+  EXL:  ['Explanation Particle', 'Huruf Tafsil'],
+  INC:  ['Inceptive Particle', 'Huruf Ibtida\''],
+  AMD:  ['Amendment Particle', 'Huruf Istidrak'],
+  ANS:  ['Answer Particle', 'Huruf Jawab'],
+  AVR:  ['Aversion Particle', 'Huruf Rad\''],
+  PREV: ['Preventive Particle', 'Ma Kaffah'],
+  RET:  ['Retraction Particle', 'Huruf Idhrab'],
+  SUP:  ['Supplemental Particle', 'Huruf Za\'idah'],
+  SUR:  ['Surprise Particle', 'Huruf Fuja\'ah'],
+  EQ:   ['Equalization Particle', 'Huruf Taswiyah'],
+  COM:  ['Comitative Particle', 'Waw Ma\'iyah'],
+  INL:  ['Quranic Initials', 'Huruf Muqatta\'ah'],
+  ATT:  ['Attention Prefix', 'Huruf Tanbih'],
+  DIST: ['Distance Suffix', 'Lam Al-Bu\'d'],
+  ADDR: ['Address Suffix', 'Kaf Al-Khitab'],
+};
+
+const ROMAN_FORMS = {
+  '1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V',
+  '6': 'VI', '7': 'VII', '8': 'VIII', '9': 'IX', '10': 'X', '11': 'XI', '12': 'XII',
+};
+
+function describeSegmentTag(tag, featsStr, segAr) {
+  const feats = featsStr ? featsStr.split('|') : [];
+  const has = (f) => feats.includes(f);
+  const vfFeat = feats.find((f) => f.startsWith('VF:'));
+  const vfNum = vfFeat ? vfFeat.slice(3) : null;
+  const vfLabel = vfNum && vfNum !== '1' && ROMAN_FORMS[vfNum] ? ` (Form ${ROMAN_FORMS[vfNum]})` : '';
+  const vfLabelId = vfNum && vfNum !== '1' && ROMAN_FORMS[vfNum] ? ` (Wazan ${ROMAN_FORMS[vfNum]})` : '';
+
+  if (tag === 'V') {
+    const isPass = has('PASS');
+    if (has('PERF')) {
+      return isPass
+        ? [`Passive Past Verb${vfLabel}`, `Fi'il Madhi Majhul${vfLabelId}`]
+        : [`Past Verb${vfLabel}`, `Fi'il Madhi${vfLabelId}`];
+    }
+    if (has('IMPF')) {
+      return isPass
+        ? [`Passive Present Verb${vfLabel}`, `Fi'il Mudhari' Majhul${vfLabelId}`]
+        : [`Present Verb${vfLabel}`, `Fi'il Mudhari'${vfLabelId}`];
+    }
+    if (has('IMPV')) {
+      return [`Imperative Verb${vfLabel}`, `Fi'il Amr${vfLabelId}`];
+    }
+    return [`Verb${vfLabel}`, `Fi'il${vfLabelId}`];
+  }
+
+  if (tag === 'N') {
+    if (has('ACT_PCPL')) return ['Active Participle', 'Isim Fa\'il'];
+    if (has('PASS_PCPL')) return ['Passive Participle', 'Isim Maf\'ul'];
+    if (has('VN')) return ['Verbal Noun', 'Mashdar'];
+    if (has('ADJ')) return ['Adjective', 'Sifat'];
+    if (has('LOC')) return ['Adverb of Place', 'Zharaf Makan'];
+    if (has('T')) return ['Adverb of Time', 'Zharaf Zaman'];
+    if (has('MP') || has('FP') || has('P')) return ['Plural Noun', 'Isim Jamak'];
+    if (has('MD') || has('FD') || has('D')) return ['Dual Noun', 'Isim Mutsanna'];
+    return ['Noun', 'Isim'];
+  }
+
+  if (POS_TAG_LABELS[tag]) return POS_TAG_LABELS[tag];
+  return ['Word', 'Kata'];
+}
+
+function describeAffixGloss(tag, segAr) {
+  const n = normAr(segAr);
+  if (tag === 'DET') return ['the (definite)', 'al- (ma\'rifah)'];
+  if (tag === 'CONJ' || tag === 'REM') {
+    if (n === 'و') return ['and', 'dan'];
+    if (n === 'ف') return ['then / so', 'maka / lalu'];
+  }
+  if (tag === 'P') {
+    if (n === 'ب') return ['with / by / in', 'dengan / di'];
+    if (n === 'ل') return ['for / to', 'bagi / untuk'];
+    if (n === 'ك') return ['like / as', 'seperti'];
+    if (n === 'و' || n === 'ت') return ['by (oath)', 'demi (sumpah)'];
+  }
+  if (tag === 'FUT' && n === 'س') return ['will (future)', 'akan (kelak)'];
+  if (tag === 'EMP' && n === 'ل') return ['surely (emphatic)', 'sungguh (taukid)'];
+  if (tag === 'INTG' && n === 'ا') return ['is / do? (question)', 'apakah?'];
+  if (tag === 'PRON') {
+    const pronMap = {
+      'ه': ['him / his', 'nya (lk)'],
+      'ها': ['her / its', 'nya (pr)'],
+      'هم': ['them / their', 'mereka'],
+      'هما': ['both of them', 'mereka berdua'],
+      'هن': ['them / their (f.)', 'mereka (pr)'],
+      'ك': ['you / your', 'mu'],
+      'كم': ['you / your (pl.)', 'kalian'],
+      'كما': ['you two', 'kalian berdua'],
+      'نا': ['us / our / we', 'kami / kita'],
+      'ي': ['me / my', 'ku'],
+      'ني': ['me', 'ku'],
+      'وا': ['they (subject)', 'mereka (subjek)'],
+      'ت': ['you / I (subject)', 'kamu / aku'],
+      'تم': ['you pl. (subject)', 'kalian (subjek)'],
+      'ون': ['plural subject', 'jamak (subjek)'],
+      'ين': ['plural/fem. subject', 'subjek'],
+    };
+    if (pronMap[n]) return pronMap[n];
+  }
+  const [enLbl, idLbl] = POS_TAG_LABELS[tag] || ['Affix', 'Imbuhan'];
+  return [enLbl, idLbl];
+}
+
+function parseCorpusText(rawText) {
+  const byVerse = new Map();
+  const lines = rawText.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line || line[0] === '#') continue;
+    const parts = line.split('\t');
+    if (parts.length < 4) continue;
+    const loc = parts[0].replace(/[()]/g, '');
+    const locParts = loc.split(':');
+    if (locParts.length < 3) continue;
+    const verseKey = `${locParts[0]}:${locParts[1]}`;
+    const wordIdx = Number(locParts[2]) - 1;
+    if (wordIdx < 0 || Number.isNaN(wordIdx)) continue;
+
+    let verseArr = byVerse.get(verseKey);
+    if (!verseArr) {
+      verseArr = [];
+      byVerse.set(verseKey, verseArr);
+    }
+    if (!verseArr[wordIdx]) verseArr[wordIdx] = [];
+    verseArr[wordIdx].push([parts[1], parts[2], parts[3]]);
+  }
+  corpusState.byVerse = byVerse;
+}
+
+async function ensureCorpusLoaded() {
+  if (corpusState.status === 'ready') return true;
+  if (corpusState.promise) return corpusState.promise;
+
+  corpusState.status = 'loading';
+  corpusState.promise = (async () => {
+    for (const url of CORPUS_URLS) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const text = await res.text();
+        if (text && text.length > 50000) {
+          parseCorpusText(text);
+          corpusState.status = 'ready';
+          reEnrichAllLoadedVerses();
+          renderAll();
+          return true;
+        }
+      } catch (e) {
+        // Try next mirror
+      }
+    }
+    corpusState.status = 'failed';
+    corpusState.promise = null;
+    renderInspector();
+    return false;
+  })();
+
+  return corpusState.promise;
+}
+
+function buildMetadataFromCorpusSegments(segs, enGloss, idGloss) {
+  let root = null;
+  let lemma = null;
+  let stemSeg = null;
+  const prefixes = [];
+  const suffixes = [];
+
+  for (const seg of segs) {
+    const [segAr, tag, featsStr] = seg;
+    const feats = featsStr ? featsStr.split('|') : [];
+    const rootFeat = feats.find((f) => f.startsWith('ROOT:'));
+    const lemFeat = feats.find((f) => f.startsWith('LEM:'));
+
+    if (rootFeat && !root) {
+      const rawRoot = rootFeat.slice(5).replace(/\s+/g, '');
+      if (rawRoot) root = rawRoot.split('').join(' ');
+    }
+    if (lemFeat && !lemma) {
+      lemma = lemFeat.slice(4);
+    }
+
+    if (feats.includes('PREFIX')) {
+      prefixes.push(seg);
+    } else if (feats.includes('SUFFIX')) {
+      suffixes.push(seg);
+    } else if (!stemSeg || rootFeat) {
+      stemSeg = seg;
+    }
+  }
+
+  if (!stemSeg) stemSeg = segs[0];
+  const [stemEn, stemId] = describeSegmentTag(stemSeg[1], stemSeg[2], stemSeg[0]);
+
+  // Build concise combined POS (omitting definite article DET from headline POS)
+  const posPartsEn = [];
+  const posPartsId = [];
+  const nonDetPrefix = prefixes.find((p) => p[1] !== 'DET' && p[1] !== 'ATT');
+  if (nonDetPrefix && nonDetPrefix[1] !== stemSeg[1]) {
+    const [pEn, pId] = POS_TAG_LABELS[nonDetPrefix[1]] || [];
+    if (pEn) {
+      posPartsEn.push(pEn);
+      posPartsId.push(pId);
+    }
+  }
+  posPartsEn.push(stemEn);
+  posPartsId.push(stemId);
+  const pronSuffix = suffixes.find((s) => s[1] === 'PRON');
+  if (pronSuffix && stemSeg[1] !== 'PRON') {
+    posPartsEn.push('Pronoun');
+    posPartsId.push('Dhamir');
+  }
+
+  // Build clean segment-by-segment morphological breakdown
+  const morph = segs.map(([segAr, tag, featsStr]) => {
+    const feats = featsStr ? featsStr.split('|') : [];
+    if (feats.includes('PREFIX') || feats.includes('SUFFIX')) {
+      const [gEn, gId] = describeAffixGloss(tag, segAr);
+      return { ar: segAr, en: gEn, id: gId };
+    }
+    const [tEn, tId] = describeSegmentTag(tag, featsStr, segAr);
+    return {
+      ar: segAr,
+      en: segs.length === 1 ? (enGloss || tEn) : `${tEn}`,
+      id: segs.length === 1 ? (idGloss || enGloss || tId) : `${tId}`,
+    };
+  });
+
+  const isParticle =
+    !root &&
+    !['N', 'PN', 'V'].includes(stemSeg[1]);
+
+  return {
+    root,
+    lemma,
+    isParticle,
+    pos: { en: posPartsEn.join(' + '), id: posPartsId.join(' + ') },
+    morph,
+  };
+}
+
+function lookupCorpusWord(verseKey, wordNum, arText) {
+  if (corpusState.status !== 'ready' || !verseKey) return null;
+  const verseWords = corpusState.byVerse.get(verseKey);
+  if (!verseWords || !verseWords.length) return null;
+
+  const targetNorm = normAr(arText);
+  const idx = (wordNum || 1) - 1;
+
+  const matchesNorm = (segs) => {
+    if (!segs) return false;
+    const joined = normAr(segs.map((s) => s[0]).join(''));
+    return joined === targetNorm || joined.includes(targetNorm) || targetNorm.includes(joined);
+  };
+
+  if (verseWords[idx] && matchesNorm(verseWords[idx])) {
+    return verseWords[idx];
+  }
+  // Search adjacent positions in case of minor Uthmani word-splitting differences
+  for (let delta = 1; delta <= 4; delta++) {
+    if (verseWords[idx - delta] && matchesNorm(verseWords[idx - delta])) return verseWords[idx - delta];
+    if (verseWords[idx + delta] && matchesNorm(verseWords[idx + delta])) return verseWords[idx + delta];
+  }
+  // Fall back to exact index if present
+  return verseWords[idx] || null;
+}
+
+// Comprehensive lexical lookup by normalized Arabic word so Juz Amma words work immediately offline
 const LEXICON = {
   // Al-Fatihah (1)
   'بسم': { r: 'س م و', pos: ['Preposition + Noun', 'Huruf Jar + Isim'], m: [['بِـ', 'in/with', 'dengan'], ['اسْمِ', 'name', 'nama']] },
@@ -1311,222 +1833,411 @@ const LEXICON = {
   'ومماتي': { r: 'م و ت', pos: ['Noun + Pronoun', 'Isim + Dhamir'], m: [['مَمَاتِ', 'dying/death', 'mati'], ['ي', 'my', 'ku']] },
 };
 
-function enrichWordMetadata(arText, enGloss, idGloss) {
+function lookupAffixStrippedLexicon(norm) {
+  if (LEXICON[norm]) return LEXICON[norm];
+  // Try stripping common single-letter prefixes (و, ف, ب, ل, ك, س) and definite article (ال)
+  const candidates = [];
+  if (norm.length > 3 && /^[وفبلكس]/.test(norm)) candidates.push(norm.slice(1));
+  if (norm.length > 4 && norm.startsWith('ال')) candidates.push(norm.slice(2));
+  if (norm.length > 5 && /^[وفبلك]ال/.test(norm)) {
+    candidates.push(norm.slice(1));
+    candidates.push(norm.slice(3));
+  }
+  for (const c of candidates) {
+    if (LEXICON[c]) return LEXICON[c];
+    if (c.length > 4 && (c.endsWith('هم') || c.endsWith('كم') || c.endsWith('نا') || c.endsWith('ها'))) {
+      const stem = c.slice(0, -2);
+      if (LEXICON[stem]) return LEXICON[stem];
+    }
+  }
+  return null;
+}
+
+function enrichWordMetadata(arText, enGloss, idGloss, verseKey = null, wordNum = null) {
   const norm = normAr(arText);
-  const entry = LEXICON[norm];
+
+  // Layer 1: Authoritative full-Quran morphology corpus (all 114 surahs / 77,429 words)
+  const corpusSegs = lookupCorpusWord(verseKey, wordNum, arText);
+  if (corpusSegs) {
+    const corpusMeta = buildMetadataFromCorpusSegments(corpusSegs, enGloss, idGloss);
+    // If we also have curated Juz Amma glosses in LEXICON, use those rich morpheme labels
+    const curEntry = LEXICON[norm];
+    if (curEntry && curEntry.m && curEntry.m.length) {
+      return {
+        ...corpusMeta,
+        root: curEntry.r || corpusMeta.root,
+        morph: curEntry.m.map(([segAr, segEn, segId]) => ({ ar: segAr, en: segEn, id: segId })),
+      };
+    }
+    return corpusMeta;
+  }
+
+  // Layer 2: Curated local lexicon (exact + affix-stripped)
+  const entry = lookupAffixStrippedLexicon(norm);
   if (entry) {
     return {
       root: entry.r,
+      lemma: null,
+      isParticle: entry.r === null,
       pos: { en: entry.pos[0], id: entry.pos[1] },
       morph: entry.m.map(([segAr, segEn, segId]) => ({ ar: segAr, en: segEn, id: segId })),
     };
   }
-  // Fallback for particles / prepositions / pronouns
+
+  // Layer 3: Explicit Arabic particle/pronoun dictionary (including وَ/فَ prefixed variants)
+  const pMatch = PARTICLES[norm] || (norm.length > 2 && /^[وف]/.test(norm) && PARTICLES[norm.slice(1)]);
+  if (pMatch) {
+    const hasConj = !PARTICLES[norm] && /^[وف]/.test(norm);
+    return {
+      root: null,
+      lemma: null,
+      isParticle: true,
+      pos: {
+        en: hasConj ? `Conjunction + ${pMatch[0]}` : pMatch[0],
+        id: hasConj ? `Huruf Athaf + ${pMatch[1]}` : pMatch[1],
+      },
+      morph: [{ ar: arText, en: enGloss || '—', id: idGloss || enGloss || '—' }],
+    };
+  }
+
+  // Layer 4: Smart offline heuristic (NEVER falsely label content words as "Particle / Pronoun")
+  const hasTanween = /[\u064B\u064C\u064D]/.test(arText || '');
+  const isLikelyNoun = /^(ال|[وفبلك]ال)/.test(norm) || (norm.endsWith('ه') && arText.includes('ة')) || hasTanween;
   return {
     root: null,
-    pos: { en: 'Particle / Pronoun', id: 'Huruf / Kata Ganti' },
+    lemma: null,
+    isParticle: false,
+    pos: isLikelyNoun
+      ? { en: 'Noun', id: 'Isim' }
+      : { en: 'Content Word', id: 'Kata' },
     morph: [{ ar: arText, en: enGloss || '—', id: idGloss || enGloss || '—' }],
   };
 }
 
+function reEnrichVerseList(verses) {
+  if (!Array.isArray(verses)) return;
+  for (const v of verses) {
+    if (!v || !Array.isArray(v.words)) continue;
+    v.words = v.words.map((w, idx) => ({
+      ...w,
+      ...enrichWordMetadata(w.ar, w.en, w.idm, v.key, idx + 1),
+    }));
+  }
+}
+
+function reEnrichAllLoadedVerses() {
+  Object.values(state.surahCache).forEach(reEnrichVerseList);
+  reEnrichVerseList(state.savedVerses);
+  reEnrichVerseList(state.lookupResults);
+  if (state.selectedWord) {
+    const sw = state.selectedWord;
+    state.selectedWord = {
+      ...sw,
+      ...enrichWordMetadata(sw.ar, sw.en, sw.idm, sw.verseKey, (sw.idx ?? 0) + 1),
+    };
+  }
+}
+
 /* =========================================================================
- * 4. ALL 23 SURAHS METADATA (Surah 1 + All 22 Final Surahs 93–114)
+ * 4. SURAH CATALOG (23 SURAHS), OFFLINE SEED DATA & APP STATE
  * ========================================================================= */
 const SURAH_LIST = [
-  { id: 1,   name: 'Al-Fatihah',  meaningEn: 'The Opening',          meaningId: 'Pembukaan',              ar: 'الفاتحة',   verseCount: 7  },
-  { id: 93,  name: 'Ad-Duha',     meaningEn: 'The Morning Hours',    meaningId: 'Waktu Dhuha',            ar: 'الضحى',     verseCount: 11 },
-  { id: 94,  name: 'Ash-Sharh',   meaningEn: 'The Relief',           meaningId: 'Kelapangan',             ar: 'الشرح',     verseCount: 8  },
-  { id: 95,  name: 'At-Tin',      meaningEn: 'The Fig',              meaningId: 'Buah Tin',               ar: 'التين',     verseCount: 8  },
-  { id: 96,  name: "Al-'Alaq",    meaningEn: 'The Clot',             meaningId: 'Segumpal Darah',         ar: 'العلق',     verseCount: 19 },
-  { id: 97,  name: 'Al-Qadr',     meaningEn: 'The Power / Decree',   meaningId: 'Kemuliaan',              ar: 'القدر',     verseCount: 5  },
-  { id: 98,  name: 'Al-Bayyinah', meaningEn: 'The Clear Proof',      meaningId: 'Bukti yang Nyata',       ar: 'البينة',    verseCount: 8  },
-  { id: 99,  name: 'Az-Zalzalah', meaningEn: 'The Earthquake',       meaningId: 'Guncangan',              ar: 'الزلزلة',   verseCount: 8  },
-  { id: 100, name: "Al-'Adiyat",  meaningEn: 'The Courser',          meaningId: 'Kuda Perang',            ar: 'العاديات',  verseCount: 11 },
-  { id: 101, name: "Al-Qari'ah",  meaningEn: 'The Calamity',         meaningId: 'Hari Kiamat',            ar: 'القارعة',   verseCount: 11 },
-  { id: 102, name: 'At-Takathur', meaningEn: 'The Rivalry',          meaningId: 'Bermegah-megahan',       ar: 'التكاثر',   verseCount: 8  },
-  { id: 103, name: "Al-'Asr",     meaningEn: 'The Declining Day',    meaningId: 'Masa',                   ar: 'العصر',     verseCount: 3  },
-  { id: 104, name: 'Al-Humazah',  meaningEn: 'The Traducer',         meaningId: 'Pengumpat',              ar: 'الهمزة',    verseCount: 9  },
-  { id: 105, name: 'Al-Fil',      meaningEn: 'The Elephant',         meaningId: 'Gajah',                  ar: 'الفيل',     verseCount: 5  },
-  { id: 106, name: 'Quraysh',     meaningEn: 'Quraysh',              meaningId: 'Suku Quraisy',           ar: 'قريش',      verseCount: 4  },
-  { id: 107, name: "Al-Ma'un",    meaningEn: 'The Small Kindnesses', meaningId: 'Barang yang Berguna',    ar: 'الماعون',   verseCount: 7  },
-  { id: 108, name: 'Al-Kawthar',  meaningEn: 'The Abundance',        meaningId: 'Nikmat yang Banyak',     ar: 'الكوثر',    verseCount: 3  },
-  { id: 109, name: 'Al-Kafirun',  meaningEn: 'The Disbelievers',     meaningId: 'Orang-Orang Kafir',      ar: 'الكافرون',  verseCount: 6  },
-  { id: 110, name: 'An-Nasr',     meaningEn: 'The Divine Support',   meaningId: 'Pertolongan',            ar: 'النصر',     verseCount: 3  },
-  { id: 111, name: 'Al-Masad',    meaningEn: 'The Palm Fiber',       meaningId: 'Gejolak Api',            ar: 'المسد',     verseCount: 5  },
-  { id: 112, name: 'Al-Ikhlas',   meaningEn: 'The Sincerity',        meaningId: 'Kemurnian Keesaan',      ar: 'الإخلاص',   verseCount: 4  },
-  { id: 113, name: 'Al-Falaq',    meaningEn: 'The Daybreak',         meaningId: 'Waktu Subuh',            ar: 'الفلق',     verseCount: 5  },
-  { id: 114, name: 'An-Nas',      meaningEn: 'Mankind',              meaningId: 'Manusia',                ar: 'الناس',     verseCount: 6  },
+  { id: 1, name: 'Al-Fatihah', ar: 'الفاتحة', verseCount: 7 },
+  { id: 93, name: 'Ad-Duha', ar: 'الضحى', verseCount: 11 },
+  { id: 94, name: 'Ash-Sharh', ar: 'الشرح', verseCount: 8 },
+  { id: 95, name: 'At-Tin', ar: 'التين', verseCount: 8 },
+  { id: 96, name: 'Al-\'Alaq', ar: 'العلق', verseCount: 19 },
+  { id: 97, name: 'Al-Qadr', ar: 'القدر', verseCount: 5 },
+  { id: 98, name: 'Al-Bayyinah', ar: 'البينة', verseCount: 8 },
+  { id: 99, name: 'Az-Zalzalah', ar: 'الزلزلة', verseCount: 8 },
+  { id: 100, name: 'Al-\'Adiyat', ar: 'العاديات', verseCount: 11 },
+  { id: 101, name: 'Al-Qari\'ah', ar: 'القارعة', verseCount: 11 },
+  { id: 102, name: 'At-Takathur', ar: 'التكاثر', verseCount: 8 },
+  { id: 103, name: 'Al-\'Asr', ar: 'العصر', verseCount: 3 },
+  { id: 104, name: 'Al-Humazah', ar: 'الهمزة', verseCount: 9 },
+  { id: 105, name: 'Al-Fil', ar: 'الفيل', verseCount: 5 },
+  { id: 106, name: 'Quraysh', ar: 'قريش', verseCount: 4 },
+  { id: 107, name: 'Al-Ma\'un', ar: 'الماعون', verseCount: 7 },
+  { id: 108, name: 'Al-Kawthar', ar: 'الكوثر', verseCount: 3 },
+  { id: 109, name: 'Al-Kafirun', ar: 'الكافرون', verseCount: 6 },
+  { id: 110, name: 'An-Nasr', ar: 'النصر', verseCount: 3 },
+  { id: 111, name: 'Al-Masad', ar: 'المسد', verseCount: 5 },
+  { id: 112, name: 'Al-Ikhlas', ar: 'الإخلاص', verseCount: 4 },
+  { id: 113, name: 'Al-Falaq', ar: 'الفلق', verseCount: 5 },
+  { id: 114, name: 'An-Nas', ar: 'الناس', verseCount: 6 },
 ];
 
-// Pre-seeded Saved Ayah from Surah Al-An'am (6:162)
-const DEFAULT_SAVED_VERSES = [
+const QUIZ_PRELOAD_ORDER = [
+  112, 113, 114, 108, 103, 110, 109, 106, 105, 111, 107, 97, 104, 102, 99, 95, 94, 93, 101, 100, 98, 96, 1,
+];
+
+const OFFLINE_AL_FATIHAH = [
   {
-    key: '6:162',
-    en: 'Say, "Indeed, my prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds."',
-    id: 'Katakanlah, "Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan seluruh alam."',
+    key: '1:1',
+    en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
+    id: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.',
     words: [
-      { ar: 'قُلْ', tr: 'Qul', en: 'Say', idm: 'Katakanlah', ...enrichWordMetadata('قُلْ', 'Say', 'Katakanlah') },
-      { ar: 'إِنَّ', tr: 'Inna', en: 'Indeed', idm: 'Sesungguhnya', ...enrichWordMetadata('إِنَّ', 'Indeed', 'Sesungguhnya') },
-      { ar: 'صَلَاتِي', tr: 'Ṣalātī', en: 'my prayer', idm: 'sholatku', ...enrichWordMetadata('صَلَاتِي', 'my prayer', 'sholatku') },
-      { ar: 'وَنُسُكِي', tr: 'Wa-nusukī', en: 'and my sacrifice', idm: 'dan ibadahku', ...enrichWordMetadata('وَنُسُكِي', 'and my sacrifice', 'dan ibadahku') },
-      { ar: 'وَمَحْيَايَ', tr: 'Wa-maḥyāya', en: 'and my living', idm: 'dan hidupku', ...enrichWordMetadata('وَمَحْيَايَ', 'and my living', 'dan hidupku') },
-      { ar: 'وَمَمَاتِي', tr: 'Wa-mamātī', en: 'and my dying', idm: 'dan matiku', ...enrichWordMetadata('وَمَمَاتِي', 'and my dying', 'dan matiku') },
-      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'are for Allah', idm: 'untuk Allah', ...enrichWordMetadata('لِلَّهِ', 'are for Allah', 'untuk Allah') },
-      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ', 'Lord', 'Tuhan') },
-      { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', ...enrichWordMetadata('الْعَالَمِينَ', 'of the worlds', 'seluruh alam') },
+      { ar: 'بِسْمِ', tr: 'Bismi', en: 'In the name', idm: 'Dengan nama', audioUrl: null },
+      { ar: 'اللَّهِ', tr: 'Allāhi', en: 'of Allah', idm: 'Allah', audioUrl: null },
+      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'the Most Gracious', idm: 'Maha Pengasih', audioUrl: null },
+      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Most Merciful', idm: 'Maha Penyayang', audioUrl: null },
+    ],
+  },
+  {
+    key: '1:2',
+    en: 'All praise is due to Allah, Lord of the worlds.',
+    id: 'Segala puji bagi Allah, Tuhan seluruh alam.',
+    words: [
+      { ar: 'الْحَمْدُ', tr: 'Al-ḥamdu', en: 'All praise', idm: 'Segala puji', audioUrl: null },
+      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'is for Allah', idm: 'bagi Allah', audioUrl: null },
+      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', audioUrl: null },
+      { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', audioUrl: null },
+    ],
+  },
+  {
+    key: '1:3',
+    en: 'The Entirely Merciful, the Especially Merciful.',
+    id: 'Yang Maha Pengasih, Maha Penyayang.',
+    words: [
+      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'The Most Gracious', idm: 'Yang Maha Pengasih', audioUrl: null },
+      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Most Merciful', idm: 'Maha Penyayang', audioUrl: null },
+    ],
+  },
+  {
+    key: '1:4',
+    en: 'Sovereign of the Day of Recompense.',
+    id: 'Pemilik hari pembalasan.',
+    words: [
+      { ar: 'مَالِكِ', tr: 'Māliki', en: 'Master', idm: 'Pemilik', audioUrl: null },
+      { ar: 'يَوْمِ', tr: 'Yawmi', en: 'of the Day', idm: 'Hari', audioUrl: null },
+      { ar: 'الدِّينِ', tr: 'Ad-dīni', en: 'of Judgment', idm: 'Pembalasan', audioUrl: null },
+    ],
+  },
+  {
+    key: '1:5',
+    en: 'It is You we worship and You we ask for help.',
+    id: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.',
+    words: [
+      { ar: 'إِيَّاكَ', tr: 'Iyyāka', en: 'You alone', idm: 'Hanya kepada-Mu', audioUrl: null },
+      { ar: 'نَعْبُدُ', tr: 'Naʿbudu', en: 'we worship', idm: 'kami menyembah', audioUrl: null },
+      { ar: 'وَإِيَّاكَ', tr: 'Wa-iyyāka', en: 'and You alone', idm: 'dan hanya kepada-Mu', audioUrl: null },
+      { ar: 'نَسْتَعِينُ', tr: 'Nastaʿīnu', en: 'we ask for help', idm: 'kami mohon pertolongan', audioUrl: null },
+    ],
+  },
+  {
+    key: '1:6',
+    en: 'Guide us to the straight path.',
+    id: 'Tunjukilah kami jalan yang lurus.',
+    words: [
+      { ar: 'اهْدِنَا', tr: 'Ihdinā', en: 'Guide us', idm: 'Tunjukilah kami', audioUrl: null },
+      { ar: 'الصِّرَاطَ', tr: 'Aṣ-ṣirāṭa', en: 'to the path', idm: 'jalan', audioUrl: null },
+      { ar: 'الْمُسْتَقِيمَ', tr: 'Al-mustaqīma', en: 'the straight', idm: 'yang lurus', audioUrl: null },
+    ],
+  },
+  {
+    key: '1:7',
+    en: 'The path of those upon whom You have bestowed favor, not of those who have evoked anger nor of those who are astray.',
+    id: '(Yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.',
+    words: [
+      { ar: 'صِرَاطَ', tr: 'Ṣirāṭa', en: 'The path', idm: 'Jalan', audioUrl: null },
+      { ar: 'الَّذِينَ', tr: 'Alladhīna', en: 'of those who', idm: 'orang-orang yang', audioUrl: null },
+      { ar: 'أَنْعَمْتَ', tr: 'Anʿamta', en: 'You bestowed favor', idm: 'Engkau beri nikmat', audioUrl: null },
+      { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'kepada mereka', audioUrl: null },
+      { ar: 'غَيْرِ', tr: 'Ghayri', en: 'not of', idm: 'bukan', audioUrl: null },
+      { ar: 'الْمَغْضُوبِ', tr: 'Al-maghḍūbi', en: 'those who earned wrath', idm: 'yang dimurkai', audioUrl: null },
+      { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'atas mereka', audioUrl: null },
+      { ar: 'وَلَا', tr: 'Wa-lā', en: 'and not', idm: 'dan bukan', audioUrl: null },
+      { ar: 'الضَّالِّينَ', tr: 'Aḍ-ḍāllīna', en: 'those who go astray', idm: 'yang sesat', audioUrl: null },
     ],
   },
 ];
 
-// Offline fallback verses for Surah 1 (Al-Fatihah 1:1–7) so first render is instant even offline
-const OFFLINE_FATIHAH = [
-  { key: '1:1', en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.', id: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.',
+const DEFAULT_SAVED_VERSES = [
+  {
+    key: '6:162',
+    en: 'Say, "Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds."',
+    id: 'Katakanlah, "Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan seluruh alam."',
     words: [
-      { ar: 'بِسْمِ', tr: 'Bismi', en: 'In the name', idm: 'Dengan nama', ...enrichWordMetadata('بِسْمِ') },
-      { ar: 'اللَّهِ', tr: 'Allāhi', en: 'of Allah', idm: 'Allah', ...enrichWordMetadata('اللَّهِ') },
-      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'the Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
-      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
-    ] },
-  { key: '1:2', en: 'All praise is due to Allah, Lord of the worlds.', id: 'Segala puji bagi Allah, Tuhan seluruh alam.',
-    words: [
-      { ar: 'الْحَمْدُ', tr: 'Al-ḥamdu', en: 'All praise', idm: 'Segala puji', ...enrichWordMetadata('الْحَمْدُ') },
-      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'is for Allah', idm: 'bagi Allah', ...enrichWordMetadata('لِلَّهِ') },
-      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', ...enrichWordMetadata('رَبِّ') },
-      { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', ...enrichWordMetadata('الْعَالَمِينَ') },
-    ] },
-  { key: '1:3', en: 'The Entirely Merciful, the Especially Merciful.', id: 'Yang Maha Pengasih, Maha Penyayang.',
-    words: [
-      { ar: 'الرَّحْمَٰنِ', tr: 'Ar-Raḥmāni', en: 'The Entirely Merciful', idm: 'Maha Pengasih', ...enrichWordMetadata('الرَّحْمَٰنِ') },
-      { ar: 'الرَّحِيمِ', tr: 'Ar-Raḥīmi', en: 'the Especially Merciful', idm: 'Maha Penyayang', ...enrichWordMetadata('الرَّحِيمِ') },
-    ] },
-  { key: '1:4', en: 'Sovereign of the Day of Recompense.', id: 'Pemilik Hari Pembalasan.',
-    words: [
-      { ar: 'مَالِكِ', tr: 'Māliki', en: 'Master', idm: 'Pemilik', ...enrichWordMetadata('مَالِكِ') },
-      { ar: 'يَوْمِ', tr: 'Yawmi', en: 'of the Day', idm: 'Hari', ...enrichWordMetadata('يَوْمِ') },
-      { ar: 'الدِّينِ', tr: 'Ad-dīni', en: 'of Recompense', idm: 'Pembalasan', ...enrichWordMetadata('الدِّينِ') },
-    ] },
-  { key: '1:5', en: 'It is You we worship and You we ask for help.', id: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.',
-    words: [
-      { ar: 'إِيَّاكَ', tr: 'Iyyāka', en: 'You alone', idm: 'Hanya kepada-Mu', ...enrichWordMetadata('إِيَّاكَ') },
-      { ar: 'نَعْبُدُ', tr: 'Naʿbudu', en: 'we worship', idm: 'kami menyembah', ...enrichWordMetadata('نَعْبُدُ') },
-      { ar: 'وَإِيَّاكَ', tr: 'Wa-iyyāka', en: 'and You alone', idm: 'dan hanya kepada-Mu', ...enrichWordMetadata('وَإِيَّاكَ') },
-      { ar: 'نَسْتَعِينُ', tr: 'Nastaʿīnu', en: 'we ask for help', idm: 'kami mohon pertolongan', ...enrichWordMetadata('نَسْتَعِينُ') },
-    ] },
-  { key: '1:6', en: 'Guide us to the straight path.', id: 'Tunjukilah kami jalan yang lurus.',
-    words: [
-      { ar: 'اهْدِنَا', tr: 'Ihdinā', en: 'Guide us', idm: 'Tunjukilah kami', ...enrichWordMetadata('اهْدِنَا') },
-      { ar: 'الصِّرَاطَ', tr: 'Aṣ-ṣirāṭa', en: 'to the path', idm: 'jalan', ...enrichWordMetadata('الصِّرَاطَ') },
-      { ar: 'الْمُسْتَقِيمَ', tr: 'Al-mustaqīma', en: 'the straight', idm: 'yang lurus', ...enrichWordMetadata('الْمُسْتَقِيمَ') },
-    ] },
-  { key: '1:7', en: 'The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray.', id: '(Yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.',
-    words: [
-      { ar: 'صِرَاطَ', tr: 'Ṣirāṭa', en: 'The path', idm: 'Jalan', ...enrichWordMetadata('صِرَاطَ') },
-      { ar: 'الَّذِينَ', tr: 'Alladhīna', en: 'of those who', idm: 'orang-orang yang', ...enrichWordMetadata('الَّذِينَ') },
-      { ar: 'أَنْعَمْتَ', tr: 'Anʿamta', en: 'You bestowed favor', idm: 'Engkau beri nikmat', ...enrichWordMetadata('أَنْعَمْتَ') },
-      { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'kepada mereka', ...enrichWordMetadata('عَلَيْهِمْ') },
-      { ar: 'غَيْرِ', tr: 'Ghayri', en: 'not [of]', idm: 'bukan', ...enrichWordMetadata('غَيْرِ') },
-      { ar: 'الْمَغْضُوبِ', tr: 'Al-maghḍūbi', en: 'those who earned anger', idm: 'yang dimurkai', ...enrichWordMetadata('الْمَغْضُوبِ') },
-      { ar: 'عَلَيْهِمْ', tr: 'ʿAlayhim', en: 'upon them', idm: 'atas mereka', ...enrichWordMetadata('عَلَيْهِمْ') },
-      { ar: 'وَلَا', tr: 'Wa-lā', en: 'and not', idm: 'dan bukan', ...enrichWordMetadata('وَلَا') },
-      { ar: 'الضَّالِّينَ', tr: 'Aḍ-ḍāllīna', en: 'those who go astray', idm: 'yang sesat', ...enrichWordMetadata('الضَّالِّينَ') },
-    ] },
+      { ar: 'قُلْ', tr: 'Qul', en: 'Say', idm: 'Katakanlah', audioUrl: null },
+      { ar: 'إِنَّ', tr: 'Inna', en: 'Indeed', idm: 'Sesungguhnya', audioUrl: null },
+      { ar: 'صَلَاتِي', tr: 'Ṣalātī', en: 'my prayer', idm: 'sholatku', audioUrl: null },
+      { ar: 'وَنُسُكِي', tr: 'Wa-nusukī', en: 'and my sacrifice', idm: 'dan ibadahku', audioUrl: null },
+      { ar: 'وَمَحْيَايَ', tr: 'Wa-maḥyāya', en: 'and my living', idm: 'dan hidupku', audioUrl: null },
+      { ar: 'وَمَمَاتِي', tr: 'Wa-mamātī', en: 'and my dying', idm: 'dan matiku', audioUrl: null },
+      { ar: 'لِلَّهِ', tr: 'Lillāhi', en: 'are for Allah', idm: 'untuk Allah', audioUrl: null },
+      { ar: 'رَبِّ', tr: 'Rabbi', en: 'Lord', idm: 'Tuhan', audioUrl: null },
+      { ar: 'الْعَالَمِينَ', tr: 'Al-ʿālamīna', en: 'of the worlds', idm: 'seluruh alam', audioUrl: null },
+    ],
+  },
 ];
 
-/* =========================================================================
- * 5. STATE, CACHE & QURAN.COM API v4 LOADER (All 23 Surahs Complete!)
- * ========================================================================= */
-const STORAGE_MASTERY = 'qae_juzamma_mastery_v1';
-const STORAGE_SAVED   = 'qae_juzamma_saved_v1';
-const STORAGE_CACHE   = 'qae_juzamma_surah_cache_v1';
-const STORAGE_PREFS   = 'qae_juzamma_prefs_v1';
-const STORAGE_SOLVED  = 'qae_juzamma_solved_ayahs_v1';
-
-// Beginner-friendly preload order (shortest Juz Amma surahs first) for All Surahs quiz mode
-const QUIZ_PRELOAD_ORDER = [112, 113, 114, 108, 103, 110, 109, 105, 106, 107, 111, 102, 97, 94, 95, 99, 104, 101, 100, 93, 98, 96];
-
-let state = {
-  lang: 'en',
-  tab: 'surahs',           // 'surahs' | 'lookup' | 'roots' | 'quiz'
-  surahId: 1,
-  surahCache: { 1: OFFLINE_FATIHAH }, // { [surahId]: Verse[] }
-  loadingSurahId: null,
-  surahErrorId: null,
-  mastery: {},              // { [normAr]: 'learning' | 'known' }
-  solvedAyahKeys: [],       // Persisted verse keys answered correctly in Match Ayah Meanings
-  loadingMoreQuiz: false,
-  quizPreloadFailed: false,
-  savedVerses: DEFAULT_SAVED_VERSES,
-  lookupResults: [],
-  selectedWord: null,       // { ...word, verseKey, idx, surahId }
-  prefs: { showGloss: true, showTrans: true },
-  rootsScope: 'current',    // 'current' | 'all'
-  quizMode: 'ayah',         // 'ayah' (default) | 'word'
-  quizScope: 'all_surahs',  // 'all_surahs' | 'current' | 'saved'
-  quiz: { score: 0, streak: 0, currentWord: null, options: [], answered: false, chosen: null, recentAr: [] },
-  ayahQuiz: {
-    verse: null,
-    surahName: '',
-    words: [],              // slice of words for this challenge
-    partIndex: null,        // 1-based part if sliced
-    isSliced: false,
-    fullAyahMode: false,    // false = 4–5 words, true = Full Ayah
-    showTranslit: false,
-    bankIds: [],            // shuffled indices [0..words.length-1] still in bank
-    slots: [],              // array of length words.length: null or wordIndex
-    activeSlotIdx: 0,
-    checked: false,
-    slotResults: [],        // null | 'correct' | 'wrong'
-    solved: false,
-    hintNote: '',
-    recentKeys: [],         // Prevents skipped ayahs from immediately repeating
-    scopeCompleted: false,  // True when every ayah in the current scope has been solved
-  },
-};
-
+const STORAGE_KEY = 'quran_arabic_explorer_v4';
+const CACHE_KEY = 'quran_arabic_surah_cache_v4';
 let activeAudio = null;
 let playingWordKey = null;
 
+const state = {
+  lang: 'en',
+  tab: 'surahs',
+  surahId: 1,
+  mastery: {},
+  savedVerses: [],
+  lookupResults: [],
+  surahCache: {},
+  selectedWord: null,
+  prefs: { showGloss: true, showTrans: true },
+  rootsScope: 'current',
+  quizScope: 'all_surahs',
+  quizMode: 'ayah',
+  solvedAyahKeys: [],
+  loadingSurahId: null,
+  surahErrorId: null,
+  loadingMoreQuiz: false,
+  quizPreloadFailed: false,
+  quiz: {
+    score: 0,
+    streak: 0,
+    currentWord: null,
+    options: [],
+    answered: false,
+    chosen: null,
+    recentAr: [],
+  },
+  ayahQuiz: {
+    verse: null,
+    surahName: '',
+    words: [],
+    isSliced: false,
+    partIndex: null,
+    fullAyahMode: false,
+    showTranslit: false,
+    bankIds: [],
+    slots: [],
+    activeSlotIdx: 0,
+    checked: false,
+    slotResults: [],
+    solved: false,
+    hintNote: '',
+    recentKeys: [],
+    scopeCompleted: false,
+  },
+};
+
+function cleanHtml(str) {
+  return (str || '').replace(/<sup[^>]*>.*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').trim();
+}
+
 function loadStorage() {
   try {
-    const m = localStorage.getItem(STORAGE_MASTERY);
-    if (m) state.mastery = JSON.parse(m) || {};
-    const sa = localStorage.getItem(STORAGE_SOLVED);
-    if (sa) state.solvedAyahKeys = Array.isArray(JSON.parse(sa)) ? JSON.parse(sa) : [];
-    const s = localStorage.getItem(STORAGE_SAVED);
-    if (s) state.savedVerses = JSON.parse(s) || DEFAULT_SAVED_VERSES;
-    const c = localStorage.getItem(STORAGE_CACHE);
-    if (c) state.surahCache = { 1: OFFLINE_FATIHAH, ...(JSON.parse(c) || {}) };
-    const p = localStorage.getItem(STORAGE_PREFS);
-    if (p) {
-      const parsed = JSON.parse(p);
-      if (parsed.lang === 'en' || parsed.lang === 'id') state.lang = parsed.lang;
-      if (SURAH_LIST.some((x) => x.id === parsed.surahId)) state.surahId = parsed.surahId;
-      if (typeof parsed.showGloss === 'boolean') state.prefs.showGloss = parsed.showGloss;
-      if (typeof parsed.showTrans === 'boolean') state.prefs.showTrans = parsed.showTrans;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.lang === 'en' || saved.lang === 'id') state.lang = saved.lang;
+      if (saved.surahId && SURAH_LIST.some((s) => s.id === saved.surahId)) state.surahId = saved.surahId;
+      if (saved.mastery && typeof saved.mastery === 'object') state.mastery = saved.mastery;
+      if (Array.isArray(saved.savedVerses)) state.savedVerses = saved.savedVerses;
+      if (saved.prefs && typeof saved.prefs === 'object') state.prefs = { ...state.prefs, ...saved.prefs };
+      if (Array.isArray(saved.solvedAyahKeys)) state.solvedAyahKeys = saved.solvedAyahKeys;
     }
-  } catch (e) {}
+    const rawCache = localStorage.getItem(CACHE_KEY);
+    if (rawCache) {
+      const parsedCache = JSON.parse(rawCache);
+      if (parsedCache && typeof parsedCache === 'object') state.surahCache = parsedCache;
+    }
+  } catch (e) {
+    // Ignore storage read errors
+  }
+
+  if (!state.surahCache[1] || !state.surahCache[1].length) {
+    state.surahCache[1] = OFFLINE_AL_FATIHAH.map((v) => ({ ...v, words: v.words.map((w) => ({ ...w })) }));
+  }
+  if (!state.savedVerses || !state.savedVerses.length) {
+    state.savedVerses = DEFAULT_SAVED_VERSES.map((v) => ({ ...v, words: v.words.map((w) => ({ ...w })) }));
+  }
 }
 
 function persistStorage() {
   try {
-    localStorage.setItem(STORAGE_MASTERY, JSON.stringify(state.mastery));
-    localStorage.setItem(STORAGE_SOLVED, JSON.stringify(state.solvedAyahKeys));
-    localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedVerses));
-    localStorage.setItem(STORAGE_CACHE, JSON.stringify(state.surahCache));
     localStorage.setItem(
-      STORAGE_PREFS,
+      STORAGE_KEY,
       JSON.stringify({
         lang: state.lang,
         surahId: state.surahId,
-        showGloss: state.prefs.showGloss,
-        showTrans: state.prefs.showTrans,
+        mastery: state.mastery,
+        savedVerses: state.savedVerses,
+        prefs: state.prefs,
+        solvedAyahKeys: state.solvedAyahKeys,
       })
     );
-  } catch (e) {}
+    localStorage.setItem(CACHE_KEY, JSON.stringify(state.surahCache));
+  } catch (e) {
+    // Ignore storage quota errors
+  }
 }
 
-function cleanHtml(str) {
-  return (str || '').replace(/<sup[^>]*>.*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function selectFirstWordOfSurah(surahId) {
+  const verses = state.surahCache[surahId];
+  if (verses && verses[0] && verses[0].words && verses[0].words[0]) {
+    if (!state.selectedWord || state.selectedWord.surahId !== surahId) {
+      state.selectedWord = { ...verses[0].words[0], verseKey: verses[0].key, idx: 0, surahId };
+    }
+  }
+}
+
+/* =========================================================================
+ * 5. QURAN.COM API V4 LOADER (Surahs & Silent Quiz Preloading)
+ * ========================================================================= */
+async function ensureSurahLoaded(surahId, force = false) {
+  const meta = getSurahMeta(surahId);
+  const cached = state.surahCache[surahId];
+  if (!force && cached && cached.length === meta.verseCount) {
+    if (surahId === state.surahId) {
+      selectFirstWordOfSurah(surahId);
+      renderAll();
+    }
+    return true;
+  }
+
+  state.loadingSurahId = surahId;
+  state.surahErrorId = null;
+  renderShortSurahReader();
+
+  const enUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=en&words=true&word_fields=text_uthmani&translations=131&per_page=50`;
+  const idUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=id&words=true&word_fields=text_uthmani&translations=33&per_page=50`;
+
+  try {
+    const [enRes, idRes] = await Promise.all([fetch(enUrl), fetch(idUrl)]);
+    if (!enRes.ok) throw new Error('API error');
+    const [enData, idData] = await Promise.all([
+      enRes.json(),
+      idRes.ok ? idRes.json() : Promise.resolve({ verses: [] }),
+    ]);
+    const idMap = new Map((idData.verses || []).map((v) => [v.verse_key, v]));
+    const verses = (enData.verses || []).map((vEn) => parseApiVersePair(vEn, idMap.get(vEn.verse_key)));
+    if (!verses.length) throw new Error('Empty verses');
+
+    state.surahCache[surahId] = verses;
+    state.loadingSurahId = null;
+    state.surahErrorId = null;
+    persistStorage();
+
+    if (surahId === state.surahId) {
+      selectFirstWordOfSurah(surahId);
+    }
+    renderAll();
+    if (state.tab === 'quiz') {
+      if (state.quizMode === 'ayah' && !state.ayahQuiz.verse) initAyahQuiz();
+      else if (state.quizMode === 'word' && !state.quiz.currentWord) initQuizQuestion();
+    }
+    return true;
+  } catch (err) {
+    state.loadingSurahId = null;
+    if (!state.surahCache[surahId]) {
+      state.surahErrorId = surahId;
+    }
+    renderShortSurahReader();
+    return false;
+  }
 }
 
 function parseApiVersePair(vEn, vId) {
@@ -1548,7 +2259,7 @@ function parseApiVersePair(vEn, vId) {
       en: enG,
       idm: idG,
       audioUrl,
-      ...enrichWordMetadata(ar, enG, idG),
+      ...enrichWordMetadata(ar, enG, idG, vEn.verse_key, idx + 1),
     };
   });
 
@@ -1558,67 +2269,6 @@ function parseApiVersePair(vEn, vId) {
     id: cleanHtml(idTrans ? idTrans.text : (enTrans ? enTrans.text : '')),
     words,
   };
-}
-
-// Fetch ALL verses of any Surah (1 or 93–114) cleanly in one call (max 19 verses in Al-Alaq, per_page=50 gets 100% of every verse!)
-async function ensureSurahLoaded(surahId, forceRefresh = false) {
-  const meta = SURAH_LIST.find((s) => s.id === surahId);
-  if (!meta) return;
-
-  // Check if cached AND has the full verse count + audioUrl
-  const cached = state.surahCache[surahId];
-  if (!forceRefresh && cached && cached.length === meta.verseCount && (surahId !== 1 || cached[0]?.words[0]?.audioUrl)) {
-    state.surahErrorId = null;
-    selectFirstWordOfSurah(surahId);
-    renderAll();
-    return;
-  }
-
-  // If Surah 1 is offline-cached, keep rendering it immediately while upgrading with audio URLs in background
-  if (surahId !== 1 || !cached) {
-    state.loadingSurahId = surahId;
-    state.surahErrorId = null;
-    renderAll();
-  }
-
-  const enUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=en&words=true&word_fields=text_uthmani&translations=131&per_page=50`;
-  const idUrl = `https://api.quran.com/api/v4/verses/by_chapter/${surahId}?language=id&words=true&word_fields=text_uthmani&translations=33&per_page=50`;
-
-  try {
-    const [enRes, idRes] = await Promise.all([fetch(enUrl), fetch(idUrl)]);
-    if (!enRes.ok) throw new Error('Failed to load surah');
-    const [enData, idData] = await Promise.all([enRes.json(), idRes.ok ? idRes.json() : Promise.resolve({ verses: [] })]);
-
-    const idMap = new Map((idData.verses || []).map((v) => [v.verse_key, v]));
-    const verses = (enData.verses || []).map((vEn) => parseApiVersePair(vEn, idMap.get(vEn.verse_key)));
-
-    if (verses.length > 0) {
-      state.surahCache[surahId] = verses;
-      persistStorage();
-    }
-    state.loadingSurahId = null;
-    state.surahErrorId = null;
-    selectFirstWordOfSurah(surahId);
-    renderAll();
-    if (state.tab === 'quiz' && state.quizScope === 'current') {
-      if (state.quizMode === 'ayah') initAyahQuiz();
-      else initQuizQuestion();
-    }
-  } catch (err) {
-    state.loadingSurahId = null;
-    if (!state.surahCache[surahId]) {
-      state.surahErrorId = surahId;
-    }
-    selectFirstWordOfSurah(surahId);
-    renderAll();
-  }
-}
-
-function selectFirstWordOfSurah(surahId) {
-  const verses = state.surahCache[surahId];
-  if (!verses || !verses.length || !verses[0].words.length) return;
-  if (state.selectedWord && state.selectedWord.surahId === surahId) return;
-  state.selectedWord = { ...verses[0].words[0], verseKey: verses[0].key, idx: 0, surahId };
 }
 
 // Silently fetch a surah into cache for quiz variety without altering the active Reader surah
@@ -2032,10 +2682,21 @@ function renderInspector() {
 
   const txt = t();
   const st = getStatus(w.ar);
-  const rootInfo = w.root && ROOTS[w.root] ? ROOTS[w.root][state.lang] : null;
+  const rootInfo = lookupRootMeaning(w.root, state.lang);
   const wordKey = `${w.verseKey}:${w.idx}`;
   const isPlaying = playingWordKey === wordKey;
   const rootMatchesCount = w.root ? getAllStudyPoolWords().filter((x) => x.root === w.root).length : 0;
+
+  let rootDisplayHtml = '';
+  if (w.root) {
+    rootDisplayHtml = `<span dir="rtl" class="font-arabic text-2xl font-bold text-goldBrand tracking-wide leading-none">${w.root}</span>`;
+  } else if (w.isParticle) {
+    rootDisplayHtml = `<span class="text-xs text-inkMuted">${txt.particleLabel}</span>`;
+  } else if (corpusState.status === 'loading') {
+    rootDisplayHtml = `<span class="text-xs text-inkMuted animate-pulse">${txt.loadingMorph}</span>`;
+  } else {
+    rootDisplayHtml = `<span class="text-xs text-inkMuted">${txt.rootUnavailable}</span>`;
+  }
 
   panel.innerHTML = `
     <div class="p-5 sm:p-6 space-y-5">
@@ -2058,9 +2719,12 @@ function renderInspector() {
       <div class="grid grid-cols-2 gap-2.5">
         <div class="bg-surfaceAlt rounded-xl p-3">
           <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">${txt.rootLabel}</div>
-          <div class="mt-1 font-semibold text-sm text-ink">
-            ${w.root ? `<span dir="rtl" class="font-arabic text-2xl font-bold text-goldBrand tracking-wide leading-none">${w.root}</span>` : `<span class="text-xs text-inkMuted">${txt.particleLabel}</span>`}
-          </div>
+          <div class="mt-1 font-semibold text-sm text-ink">${rootDisplayHtml}</div>
+          ${
+            w.lemma
+              ? `<div class="mt-1.5 text-[11px] text-inkMuted">${txt.lemmaLabel}: <span dir="rtl" class="font-arabic text-base font-bold text-ink">${w.lemma}</span></div>`
+              : ''
+          }
         </div>
         <div class="bg-surfaceAlt rounded-xl p-3">
           <div class="text-[10px] font-bold uppercase tracking-wider text-inkMuted">${txt.posLabel}</div>
@@ -2440,7 +3104,7 @@ function useAyahHint() {
   if (chipToUse === undefined) chipToUse = targetSlot;
 
   placeChipInSlot(chipToUse, targetSlot);
-  const rootCore = targetWord.root && ROOTS[targetWord.root] ? ROOTS[targetWord.root][state.lang] : '';
+  const rootCore = lookupRootMeaning(targetWord.root, state.lang) || '';
   aq.hintNote = t().hintPlaced(targetWord.ar, targetWord.root, rootCore);
   renderAyahQuiz();
 }
@@ -2839,15 +3503,16 @@ function renderRoots() {
   const query = (document.getElementById('root-search')?.value || '').trim().toLowerCase();
   const pool = state.rootsScope === 'current' ? getCurrentSurahWords() : getAllStudyPoolWords();
 
-  const rootKeys = [...new Set(pool.map((w) => w.root).filter((r) => r && ROOTS[r]))];
+  const rootKeys = [...new Set(pool.map((w) => w.root).filter(Boolean))];
   const filtered = rootKeys.filter((r) => {
     if (!query) return true;
-    const info = ROOTS[r];
+    const coreEn = lookupRootMeaning(r, 'en') || '';
+    const coreId = lookupRootMeaning(r, 'id') || '';
     const words = pool.filter((w) => w.root === r);
     return (
       r.includes(query) ||
-      info.en.toLowerCase().includes(query) ||
-      info.id.toLowerCase().includes(query) ||
+      coreEn.toLowerCase().includes(query) ||
+      coreId.toLowerCase().includes(query) ||
       words.some((w) => normAr(w.ar).includes(normAr(query)) || getMeaning(w).toLowerCase().includes(query))
     );
   });
@@ -2859,7 +3524,6 @@ function renderRoots() {
 
   grid.innerHTML = filtered
     .map((r) => {
-      const info = ROOTS[r];
       const matches = pool.filter((w) => w.root === r);
       const uniqueForms = [];
       const seen = new Set();
@@ -2870,6 +3534,12 @@ function renderRoots() {
           uniqueForms.push(m);
         }
       });
+      const coreDesc =
+        lookupRootMeaning(r, state.lang) ||
+        uniqueForms
+          .slice(0, 3)
+          .map((w) => getMeaning(w))
+          .join(' · ');
       const knownCount = uniqueForms.filter((w) => getStatus(w.ar) === 'known').length;
       const allKnown = knownCount === uniqueForms.length;
 
@@ -2882,7 +3552,7 @@ function renderRoots() {
                 allKnown ? 'bg-emeraldTint text-emeraldBrand border border-emeraldEdge' : 'bg-white text-inkMuted border border-borderSoft'
               }">${knownCount} / ${uniqueForms.length}</span>
             </div>
-            <p class="text-xs sm:text-sm text-ink font-medium mt-1.5 leading-snug">${info[state.lang]}</p>
+            <p class="text-xs sm:text-sm text-ink font-medium mt-1.5 leading-snug">${coreDesc}</p>
           </div>
           <div dir="rtl" class="flex flex-wrap gap-1.5 pt-2 border-t border-borderSoft/70">
             ${uniqueForms
@@ -2960,8 +3630,13 @@ async function handleLookup(rawQuery) {
     for (let a = start; a <= end; a++) keys.push(`${surah}:${a}`);
 
     try {
-      const verses = await Promise.all(keys.map(fetchSingleVerseByKey));
+      // Load Quranic Arabic Corpus morphology in parallel (non-blocking after 2.5s) so looked-up ayahs show roots & POS immediately
+      const [verses] = await Promise.all([
+        Promise.all(keys.map(fetchSingleVerseByKey)),
+        Promise.race([ensureCorpusLoaded(), new Promise((r) => setTimeout(r, 2500))]),
+      ]);
       state.lookupResults = verses.filter(Boolean);
+      reEnrichVerseList(state.lookupResults);
       if (!state.lookupResults.length) {
         statusEl.textContent = t().notFound;
         return;
@@ -3201,9 +3876,11 @@ document.getElementById('ayah-toggle-translit').addEventListener('change', (e) =
 // Boot
 window.addEventListener('DOMContentLoaded', () => {
   loadStorage();
+  reEnrichAllLoadedVerses();
   selectFirstWordOfSurah(state.surahId);
   renderAll();
   ensureSurahLoaded(state.surahId);
+  ensureCorpusLoaded();
 });
 </script>
 </body>
